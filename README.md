@@ -4,7 +4,7 @@
 
 # Ultimate RC tools — Chrome extension
 
-Current version: **4.0.0**. Requires **Chrome 116 or newer**.
+Current version: **4.5.0**. Requires **Chrome 116 or newer**.
 
 Ultimate RC tools customizes EduNext's appearance, recovers original message text
 when available, provides local Vietnamese/English OCR, adds background music,
@@ -20,7 +20,7 @@ may display Vietnamese labels. The Vietnamese section uses those labels.
 ### 1. Download and extract
 
 1. Open the [GitHub Releases page](https://github.com/DCmee-eemCD/Ultimate-RC-tool/releases).
-2. Under the release's **Assets**, download **Ultimate-RC-tools-v4.0.0-unpacked.zip**
+2. Under the release's **Assets**, download **Ultimate-RC-tools-v4.5.0-unpacked.zip**
    (or the equivalent unpacked ZIP for a newer version).
 3. Extract the downloaded archive into a permanent folder, such as
    `Documents/Ultimate-RC-tools`. Keep this folder
@@ -75,6 +75,10 @@ API key. The optional AI assistant needs your own provider settings; see
 OCR redraws simple tables with complete row and column borders as selectable
 cells. Copy includes the cells in row order, separated by tabs. Unrecognized or
 unsupported grids keep the usual OCR/image fallback; merged cells are not rebuilt.
+OCR also uses bundled emoji references at multiple small raster sizes, so common
+colored emojis such as 🎉, 🔥, 💪, 📝 and 💌 in the lesson screenshot can remain
+selectable text. A glyph that does not match a reference keeps the image fallback;
+other emoji-like or letter-like pixels may still be recognized incorrectly.
 Whole-page screenshots with a dark wallpaper can also use that fallback; use the
 original answer image for best results.
 Reload the extension and refresh EduNext before scanning to use this behavior.
@@ -184,7 +188,14 @@ prevents a pending answer from being sent; the provider request may still incur
 a charge. Existing drafts are preserved, changed questions cancel stale results,
 and a question already submitted by this feature is not sent again on that page.
 
-Only extracted question text is sent to the configured API provider. Image-based
+The provider question also includes the first earlier assistant (bot) message as
+opening background information: facts and constraints are carried into the latest
+question when that opening message is loaded in the chat. Hidden UI text and user
+messages are excluded, and the latest assistant question remains the current
+question. If the opening message is not loaded in the chat, it cannot be included.
+
+Only extracted opening context, the current question, and visible hints from the
+current assistant message are sent to the configured API provider. Image-based
 questions need readable text from source recovery/OCR first; questions containing
 diagrams are not supported by this text-only feature. Model answers can be wrong.
 The feature uses your API balance and does not use a ChatGPT subscription.
@@ -253,8 +264,12 @@ API calls run in the extension background, not through the page's message bridge
 
 OCR is local, using bundled Vietnamese/English Tesseract workers in an offscreen
 document. Rust/WASM accelerates pixel operations; it is not a new recognition
-model. Emoji, math and ordinary text may still be recognized incorrectly. Original
-React source recovery is best effort. Image observation order can differ from
+model. Bundled emoji references at multiple small raster sizes recover common
+colored emojis such as 🎉, 🔥, 💪, 📝 and 💌 as selectable text; a glyph that does
+not match a reference keeps the image fallback, while other emoji-like or
+letter-like pixels may still be recognized incorrectly. Math and ordinary text
+may still be recognized incorrectly. Original React source recovery is best effort.
+Image observation order can differ from
 chat chronology: the latest observed image is not necessarily the newest message.
 Source recovery requires an unambiguous matching assistant message and nonempty
 content; it does not reconstruct missing original text. Signed-in EduNext and
@@ -331,6 +346,7 @@ npm ci
 npm run build
 npm run check
 npm test
+npm run test:ocr-emoji
 ```
 
 Load the repository's `extension/` folder at `chrome://extensions`.
@@ -354,7 +370,9 @@ file map, browser-test setup, and release caveats.
 
 `npm run check` checks script syntax; `npm test` runs only Node source-first
 fixtures. `npm run test:ocr-tables` checks grid detection, safe fallback, local
-OCR, selectable cells, copying order, and narrow-screen layout.
+OCR, selectable cells, copying order, and narrow-screen layout. `npm run
+test:ocr-emoji` checks bundled emoji-reference recovery from the lesson screenshot
+and preserves colored words and numbers in OCR lines.
 `npm run test:byok` checks AI/provider fixtures and
 `node tests/updates.cjs` checks the updater. Browser tests require separately
 installed Playwright and Chrome for Testing; `npm ci` installs CSS build
@@ -367,7 +385,7 @@ music streaming, or paid-provider behavior.
 
 # Ultimate RC tools — tiện ích Chrome
 
-Phiên bản hiện tại: **4.0.0**. Yêu cầu **Chrome 116 trở lên**.
+Phiên bản hiện tại: **4.5.0**. Yêu cầu **Chrome 116 trở lên**.
 
 Ultimate RC tools tùy biến giao diện EduNext, khôi phục văn bản tin nhắn gốc khi
 có thể, cung cấp OCR tiếng Việt/Anh cục bộ, thêm nhạc nền và tự động trả lời câu
@@ -381,7 +399,7 @@ Tài liệu này dành cho người dùng và nhà phát triển. AI hỗ trợ 
 ### 1. Tải xuống và giải nén
 
 1. Mở [trang GitHub Releases](https://github.com/DCmee-eemCD/Ultimate-RC-tool/releases).
-2. Trong **Tài sản** của bản phát hành, tải **Ultimate-RC-tools-v4.0.0-unpacked.zip**
+2. Trong **Tài sản** của bản phát hành, tải **Ultimate-RC-tools-v4.5.0-unpacked.zip**
    (hoặc ZIP unpacked tương đương của phiên bản mới hơn).
 3. Giải nén archive đã tải vào một thư mục cố định, chẳng hạn
    `Documents/Ultimate-RC-tools`.
@@ -432,6 +450,10 @@ OCR dựng lại bảng đơn giản có đầy đủ đường kẻ hàng/cột
 chữ. Khi sao chép, các ô được xếp theo hàng và ngăn bằng tab. Bảng không nhận
 dạng được hoặc có ô gộp vẫn dùng cách đọc/giữ ảnh thông thường. Tải lại tiện ích
 và làm mới EduNext trước khi quét để dùng tính năng này.
+OCR cũng dùng các mẫu emoji có sẵn ở nhiều kích thước raster nhỏ, nên các emoji
+màu phổ biến như 🎉, 🔥, 💪, 📝 và 💌 trong ảnh bài học có thể vẫn là văn bản có
+thể chọn. Glyph không khớp mẫu vẫn giữ phương án dự phòng bằng ảnh; các pixel
+giống emoji hoặc chữ khác vẫn có thể được nhận dạng sai.
 Ảnh chụp cả trang có hình nền tối cũng có thể dùng phương án dự phòng; nên quét
 ảnh câu trả lời gốc để có kết quả tốt nhất.
 
@@ -560,9 +582,16 @@ Câu hỏi thất bại không được tự động thử lại cho đến khi 
 Bản nháp hiện có được giữ lại, câu hỏi thay đổi sẽ hủy kết quả cũ và câu hỏi đã
 được tính năng này gửi trên trang đó sẽ không được gửi lại.
 
-Chỉ phần văn bản câu hỏi đã trích xuất được gửi đến nhà cung cấp API đã cấu hình.
-Câu hỏi dạng hình ảnh trước hết cần văn bản có thể đọc được từ khôi phục nguồn/OCR;
-tính năng chỉ xử lý văn bản này không hỗ trợ câu hỏi có sơ đồ.
+Câu hỏi gửi đến nhà cung cấp cũng bao gồm tin nhắn trợ lý (bot) đầu tiên ở phía
+trước làm thông tin nền mở đầu: các sự kiện và ràng buộc được đưa vào câu hỏi
+mới nhất khi tin nhắn mở đầu đó đã được tải trong chat. Văn bản UI bị ẩn và tin
+nhắn người dùng bị loại bỏ; câu hỏi trợ lý mới nhất vẫn là câu hỏi hiện tại.
+Nếu tin nhắn mở đầu chưa được tải trong chat thì không thể đưa vào.
+
+Chỉ phần thông tin mở đầu, câu hỏi hiện tại và gợi ý hiển thị trong tin nhắn trợ
+lý hiện tại đã trích xuất được gửi đến nhà cung cấp API đã cấu hình. Câu hỏi dạng
+hình ảnh trước hết cần văn bản có thể đọc được từ khôi phục nguồn/OCR; tính năng
+chỉ xử lý văn bản này không hỗ trợ câu hỏi có sơ đồ.
 Câu trả lời của model có thể sai.
 Tính năng dùng số dư API của bạn và không dùng gói đăng ký ChatGPT.
 
@@ -644,7 +673,11 @@ trang.
 OCR chạy cục bộ, dùng worker Tesseract tiếng Việt/Anh được đóng gói trong một
 tài liệu offscreen.
 Rust/WASM tăng tốc thao tác pixel; đây không phải model nhận dạng mới.
-Emoji, công thức và văn bản thông thường vẫn có thể được nhận dạng sai.
+Các mẫu emoji có sẵn ở nhiều kích thước raster nhỏ giúp khôi phục các emoji màu
+phổ biến như 🎉, 🔥, 💪, 📝 và 💌 thành văn bản có thể chọn; glyph không khớp mẫu
+vẫn giữ phương án dự phòng bằng ảnh, còn các pixel giống emoji hoặc chữ khác vẫn
+có thể được nhận dạng sai. Công thức và văn bản thông thường vẫn có thể được
+nhận dạng sai.
 Khôi phục nguồn React là nỗ lực tốt nhất.
 Thứ tự quan sát ảnh có thể khác thứ tự thời gian của cuộc trò chuyện: ảnh được
 quan sát gần nhất không nhất thiết là ảnh của tin nhắn mới nhất.
@@ -732,6 +765,7 @@ npm ci
 npm run build
 npm run check
 npm test
+npm run test:ocr-emoji
 ```
 
 Nạp thư mục `extension/` của dự án tại `chrome://extensions`.
@@ -755,7 +789,9 @@ thiết lập kiểm thử trình duyệt và lưu ý phát hành.
 
 `npm run check` kiểm tra cú pháp; `npm test` chỉ chạy kiểm thử ưu tiên nguồn trên
 Node. `npm run test:ocr-tables` kiểm tra nhận dạng đường kẻ, phương án dự phòng,
-OCR cục bộ, ô có thể chọn chữ, thứ tự sao chép và bố cục màn hình hẹp.
+OCR cục bộ, ô có thể chọn chữ, thứ tự sao chép và bố cục màn hình hẹp. `npm run
+test:ocr-emoji` kiểm tra khôi phục emoji bằng mẫu emoji có sẵn từ ảnh bài học
+và giữ nguyên các từ cùng chữ số có màu trong dòng OCR.
 `npm run test:byok` kiểm tra AI/nhà cung cấp bằng dữ liệu mô phỏng và
 `node tests/updates.cjs` kiểm tra cập nhật. Kiểm thử trình duyệt cần cài riêng
 Playwright và Chrome for Testing; `npm ci` chỉ cài phụ thuộc build CSS.

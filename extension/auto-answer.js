@@ -41,7 +41,7 @@
     return clone.textContent.replace(/^\s*Câu hỏi\s*:?\s*/i, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n/g, '\n\n').trim();
   }
 
-  function messageHints(message) {
+  function messageHints(message, includeQuestion = false) {
     // Read only the current bot message: feedback can be above or below the
     // repeated question, with multiple hints or without an explicit hint label.
     const clone = message.cloneNode(true);
@@ -53,8 +53,16 @@
       const style = getComputedStyle(el);
       if (el.hidden || style.display === 'none' || style.visibility === 'hidden') copies[index].remove();
     });
-    clone.querySelectorAll('.exercise-question-block, .rc-qbox, button, [role="button"], textarea, input, select, time, img, canvas').forEach(el => el.remove());
+    if (!includeQuestion) clone.querySelectorAll('.exercise-question-block, .rc-qbox').forEach(el => el.remove());
+    clone.querySelectorAll('button, [role="button"], textarea, input, select, time, img, canvas').forEach(el => el.remove());
     return questionText(clone);
+  }
+
+  function firstMessageContext(messages, currentMessage) {
+    // DOM order preserves the opening bot message even when scrolled offscreen.
+    // Read afresh for each snapshot so switching chats cannot reuse old context.
+    const first = messages.find(message => message.matches('.message-assistant'));
+    return first && first !== currentMessage ? messageHints(first, true) : '';
   }
 
   function snapshot(composer) {
@@ -82,7 +90,11 @@
     if ([...box.querySelectorAll('img, canvas')].some(visible)) throw new Error('Câu hỏi có hình. Hiện chỉ hỗ trợ câu hỏi bằng chữ.');
     const text = questionText(box);
     const hints = messageHints(message);
-    const question = text + (hints ? '\n\nGợi ý / phản hồi từ chatbot:\n' + hints : '');
+    const currentQuestion = text + (hints ? '\n\nGợi ý / phản hồi từ chatbot:\n' + hints : '');
+    const context = firstMessageContext(messages, message);
+    const question = context
+      ? 'Use relevant facts, definitions, and constraints from the opening message to answer the current question. Do not answer the opening message separately.\n\nOpening chatbot message (background information):\n' + context + '\n\nCurrent question:\n' + currentQuestion
+      : currentQuestion;
     if (!text || question.length > 24000) throw new Error('Câu hỏi trống hoặc quá dài.');
     const submit = composer.querySelector('button[data-intent="SUBMIT_ANSWER"]') || composer.querySelector('button.w-send-btn');
     if (!submit || !visible(submit)) throw new Error('Không tìm thấy nút Nộp câu trả lời.');

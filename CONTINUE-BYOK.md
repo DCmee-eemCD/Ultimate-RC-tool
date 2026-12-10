@@ -2,6 +2,20 @@
 
 ## Current status (supersedes the checkpoint below)
 
+Updated for **v4.5.0**, 2026-12-04: automatic answering includes the first
+loaded bot message as background for the current question and its hints. It
+excludes user messages and hidden controls, avoids duplicating the current
+message, and rechecks context before submitting. No older history is fetched.
+The combined question/context limit remains 24,000 characters. Automatic mode
+and manual retries are available; older one-click-only notes below are historical.
+`node tests/auto-answer.cjs` passed with opening-context coverage and mocked
+provider calls. No live provider call was made.
+
+OCR now also uses offline Noto emoji references; `npm run test:ocr-emoji` verifies
+the supplied screenshot and colored-text safeguards. See AGENT_README.md for
+reference regeneration and license details. Reload the extension and refresh
+EduNext after updating. This local version change does not publish a release.
+
 Latest UI update: API settings now open inside the AI console in an isolated
 extension-origin iframe (same save/clear form, no separate tab). AI opening uses
 an 180ms fade/slide, with a short fade only for reduced motion. Scoped web-accessible
@@ -30,7 +44,8 @@ API key was collected and no paid API call or live course answer was submitted.
   and change events are allowlisted so `rcLlmConfig` never reaches MAIN world.
 - Drafts, stale questions, cancellation, duplicates, page-script clicks and
   incomplete/refused model responses are guarded. Text/KaTeX/options are extracted;
-  diagrams are unsupported. Continuous mode and native Gemini API are not included.
+  diagrams are unsupported. Native Gemini API is not included; automatic mode
+  was added after the original checkpoint.
 - README contains usage, key handling, billing disclosure and testing scope.
 
 Passed: `npm run build`, `npm run check`, `npm run test:byok`,

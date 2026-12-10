@@ -6,7 +6,14 @@ const fixture = `<!doctype html>
 <html><body>
   <div class="chat-window">
     <div class="chat-messages">
+      <div class="message-container message-user">
+        <p>User setup text that must stay out of the answer context.</p>
+      </div>
       <div class="message-container message-assistant">
+        <p>Opening constraint: Keep every answer under three sentences.</p>
+        <p hidden>Hidden opening decoy that must never be sent.</p>
+      </div>
+      <div class="message-container message-assistant" data-rc-fixture-current="true">
         <div class="exercise-question-block">
           <div>Câu hỏi:</div>
           <p>Giải phương trình <span class="katex"><annotation encoding="application/x-tex">x^2 = 1</annotation><span class="katex-html" aria-hidden="true">x² = 1</span></span></p>
@@ -171,7 +178,12 @@ async function main() {
     await waitFor(async () => (await calls()).length === 1, 'automatic initial backend request');
     await waitFor(async () => (await page.evaluate(() => __rcFixture.submits)) === 1, 'automatic initial submit');
     const firstQuestion = (await calls())[0];
-    assert.equal(firstQuestion, 'Giải phương trình $x^2 = 1$ \n\n A. x = 1\n\n B. x = -1');
+    assert.match(firstQuestion, /Opening chatbot message \(background information\):/);
+    assert.match(firstQuestion, /Opening constraint: Keep every answer under three sentences\./);
+    assert.match(firstQuestion, /Current question:/);
+    assert.equal(firstQuestion.includes('Giải phương trình $x^2 = 1$ \n\n A. x = 1\n\n B. x = -1'), true);
+    assert.equal(firstQuestion.includes('Hidden opening decoy that must never be sent.'), false);
+    assert.equal(firstQuestion.includes('User setup text that must stay out of the answer context.'), false);
     assert.equal(firstQuestion.includes('Câu hỏi'), false);
     assert.equal(firstQuestion.includes('not-question'), false);
     assert.equal(firstQuestion.includes('x²'), false);
@@ -302,7 +314,7 @@ async function main() {
     await answer.click();
     await waitFor(async () => (await page.evaluate(() => __rcFixture.submits)) === 4, 'answer before hint');
     await page.evaluate(() => {
-      const message = document.querySelector('.message-assistant');
+      const message = document.querySelector('[data-rc-fixture-current="true"]');
       const hint = document.createElement('p');
       hint.id = 'retry-hint';
       hint.textContent = 'Gợi ý 1: Xét cả nghiệm âm. Gợi ý 2: Kiểm tra lại kết quả.';
