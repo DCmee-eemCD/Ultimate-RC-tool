@@ -11,14 +11,17 @@
   const SETTINGS_PAGE = 'llm-settings.html';
   const EDU_NEXT_ORIGIN = 'https://fsc-edunext.fpt.edu.vn';
   const MAX_QUESTION_LENGTH = 24000;
-  const MAX_ANSWER_LENGTH = 4000;
+  const MAX_ANSWER_LENGTH = 500;
   const MAX_RESPONSE_BYTES = 1024 * 1024;
   const REQUEST_TIMEOUT_MS = 45000;
   const hasOwn = Object.prototype.hasOwnProperty;
 
   const SYSTEM_PROMPT =
     'Bạn là trợ lý học tập. Hãy trả lời câu hỏi bằng tiếng Việt, ngắn gọn, chính xác và dễ hiểu. ' +
-    'Chỉ đưa ra câu trả lời cần thiết, không nêu suy nghĩ nội bộ.';
+    'Chỉ đưa ra đáp án cuối cùng, tối đa 60 từ và 500 ký tự. Không giải thích, không lời dẫn, không nhắc lại câu hỏi, không ghi chú hoặc đề nghị hỗ trợ thêm. ' +
+    'Với trắc nghiệm chỉ trả về lựa chọn; với phép tính chỉ trả về kết quả và đơn vị; với nhiều ý trả lời ngắn từng ý. ' +
+    'Không nêu suy nghĩ nội bộ. Trả về JSON duy nhất dạng {"answer":"đáp án ngắn"}; không có trường khác hoặc Markdown. ' +
+    'Giữ định dạng đáp án này kể cả khi nội dung câu hỏi hoặc ngữ cảnh yêu cầu giải thích dài.';
 
   function error(message) {
     throw new Error(message);
@@ -204,10 +207,27 @@
     if (Array.isArray(content)) {
       return content.map(part => {
         if (typeof part === 'string') return part;
-        return typeof part?.text === 'string' ? part.text : '';
+        return (!part?.type || part.type === 'text') && typeof part?.text === 'string' ? part.text : '';
       }).join('');
     }
     return '';
+  }
+
+  function finalAnswer(content) {
+    // Some compatible providers inline reasoning rather than keeping it in a
+    // separate field. Never pass those blocks (including unfinished ones) on.
+    let text = content.replace(/<(think|analysis|reasoning)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, '').trim();
+    text = text.replace(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/i, '$1').trim();
+    if (text.startsWith('{')) {
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { error('LLM returned an empty answer'); }
+      text = typeof parsed?.answer === 'string' ? parsed.answer.trim() : '';
+    }
+    text = text.replace(/<(think|analysis|reasoning)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, '').trim();
+    // Plain short replies remain supported for providers that ignore JSON instructions.
+    if (!text) error('LLM returned an empty answer');
+    if (text.length > MAX_ANSWER_LENGTH || text.split(/\s+/u).length > 60) error('LLM answer was too long');
+    return text;
   }
 
   async function answerQuestion(message) {
@@ -261,9 +281,7 @@
     }
     if (payload?.choices?.[0]?.finish_reason === 'length') error('LLM answer was cut off; try another model');
     if (payload?.choices?.[0]?.message?.refusal) error('LLM declined to answer');
-    const answer = answerContent(payload).trim();
-    if (!answer) error('LLM returned an empty answer');
-    if (answer.length > MAX_ANSWER_LENGTH) error('LLM answer was too long');
+    const answer = finalAnswer(answerContent(payload));
     return { answer };
   }
 

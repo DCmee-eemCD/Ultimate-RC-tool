@@ -18,6 +18,12 @@ function extensionRuntime(p) {
                 im.src = new URLSearchParams(location.hash.slice(1)).get('src');
                 await im.decode();`);
   p.all('Tesseract.createWorker(langs)', 'Tesseract.createWorker(langs, 1, RC.workerOptions)');
+  // Cell retries pass per-job segmentation options; Tesseract restores its
+  // parameters after each recognition, keeping other pooled jobs unchanged.
+  p.once("async c => (await w.recognize(c, {}, { blocks: true, text: true })).data",
+    "async (c, options = {}) => (await w.recognize(c, options, { blocks: true, text: true })).data");
+  p.once("async c => (await sched.addJob('recognize', c, {}, { blocks: true, text: true })).data",
+    "async (c, options = {}) => (await sched.addJob('recognize', c, options, { blocks: true, text: true })).data");
   // Prevent an empty scheduler from waiting forever when worker initialization fails.
   p.once('if (adds.length) await Promise.all(adds);',
     "if (adds.length) await Promise.all(adds);\n                if (!workers) throw new Error('Không khởi tạo được OCR worker');");

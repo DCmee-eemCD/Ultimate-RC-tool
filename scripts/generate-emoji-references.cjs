@@ -18,7 +18,7 @@ const {launchExtension} = require('../tests/lib/browser.cjs');
       const result = {};
       for (const text of new Set(emojiSamples.map(s => s.text))) {
         result[text] = [];
-        for (const size of [16, 18, 20, 22, 24, 28, 32, 40]) {
+        for (const size of [14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 28, 32, 40]) {
           const canvas = document.createElement('canvas'); canvas.width = canvas.height = 72;
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 72, 72);
@@ -26,9 +26,10 @@ const {launchExtension} = require('../tests/lib/browser.cjs');
           ctx.fillText(text, 8, 8);
           // OCR upscales small input images before glyph repair. Preserve the
           // interpolation of small raster glyphs, not just larger font renders.
-          for (const scale of [1, 2]) {
+          for (const [scale, quality] of [[1, 'low'], [2, 'low'], [2, 'high']]) {
             const raster = document.createElement('canvas'); raster.width = raster.height = 72 * scale;
-            raster.getContext('2d').drawImage(canvas, 0, 0, raster.width, raster.height);
+            const rx = raster.getContext('2d'); rx.imageSmoothingQuality = quality;
+            rx.drawImage(canvas, 0, 0, raster.width, raster.height);
             const signature = emojiSignature(raster);
             if (signature) result[text].push(btoa(String.fromCharCode(...signature.map(v => Math.round(v * 255)))));
           }

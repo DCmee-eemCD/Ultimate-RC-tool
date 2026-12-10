@@ -19,6 +19,7 @@ const fixture = `<!doctype html>
           <p>Giải phương trình <span class="katex"><annotation encoding="application/x-tex">x^2 = 1</annotation><span class="katex-html" aria-hidden="true">x² = 1</span></span></p>
           <p>A. x = 1</p>
           <p>B. x = -1</p>
+          <table><caption>Measurements</caption><tr><th rowspan="2">Item</th><th colspan="2">Values</th></tr><tr><th>Before</th><th>After</th></tr><tr><td>A</td><td>12</td><td>34</td></tr><tr><td>B</td><td></td><td>5</td></tr></table>
           <style>.not-question { display: none }</style>
         </div>
       </div>
@@ -187,6 +188,8 @@ async function main() {
     assert.equal(firstQuestion.includes('Câu hỏi'), false);
     assert.equal(firstQuestion.includes('not-question'), false);
     assert.equal(firstQuestion.includes('x²'), false);
+    assert.match(firstQuestion, /Measurements\n\| Item \| Values \| Values \|\n\| Item \| Before \| After \|/);
+    assert.match(firstQuestion, /\| A \| 12 \| 34 \|\n\| B \| \| 5 \|/);
     assert.equal(await page.evaluate(() => __rcFixture.hints), 0, 'active hint must not be clicked');
     assert.equal(await editor.inputValue(), '');
     assert.equal(await submit.isDisabled(), true);

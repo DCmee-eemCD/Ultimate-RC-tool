@@ -118,6 +118,17 @@ function makeFixture() {
   assert.deepEqual([...grids[0].yLines], fixture.ys);
   assert.equal(grids[0].header, true, 'pale first-row fill is reported as a header');
 
+  // Browser tables often use a very light #e8e8e8 rule.  It is intentionally
+  // close to white, so a detector that only treats dark pixels as ink misses
+  // the grid and leaves the assistant with no cell text.
+  const paleRules = makeFixture();
+  for (const x of paleRules.xs) vertical(paleRules.canvas, x, paleRules.ys[0], paleRules.ys[paleRules.ys.length - 1], [232, 232, 232, 255]);
+  for (const y of paleRules.ys) horizontal(paleRules.canvas, y, paleRules.xs[0], paleRules.xs[paleRules.xs.length - 1], [232, 232, 232, 255]);
+  const paleGrids = context.detectOcrTableGrids(paleRules.canvas);
+  assert.equal(paleGrids.length, 1, 'light anti-aliased rules must still expose the table');
+  assert.deepEqual([...paleGrids[0].xLines], paleRules.xs);
+  assert.deepEqual([...paleGrids[0].yLines], paleRules.ys);
+
   const merged = makeFixture();
   for (let y = merged.ys[0] + 1; y < merged.ys[1]; y++) merged.canvas.setPixel(merged.xs[1], y, [255, 255, 255, 255]);
   assert.equal(context.detectOcrTableGrids(merged.canvas).length, 0, 'merged header edge must fail closed');
@@ -135,6 +146,11 @@ function makeFixture() {
   assert.equal(tables[0].header, true);
   assert.deepEqual([tables[0].x0, tables[0].y0, tables[0].x1, tables[0].y1], [20, 20, 160, 110]);
   assert.ok(peak <= 4, `cell OCR concurrency must stay <= 4, got ${peak}`);
+
+  const paleTables = await context.extractOcrTables(paleRules.canvas, paleRules.canvas,
+    async () => ({text: 'cell'}), 1, 8);
+  assert.equal(paleTables.length, 1, 'light rules must still produce an assistant-readable table');
+  assert.deepEqual(JSON.parse(JSON.stringify(paleTables[0].rows)), [['cell', 'cell'], ['cell', 'cell'], ['cell', '']]);
 
   const rejected = await context.extractOcrTables(fixture.canvas, fixture.canvas, async () => ({text: ''}), 1, 8);
   assert.equal(rejected.length, 0, 'a visible unreadable cell rejects the whole table');

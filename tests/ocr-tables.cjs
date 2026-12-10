@@ -29,7 +29,7 @@ const {launchExtension} = require('./lib/browser.cjs');
           [['Product','Application'],['Gasoline','Engine fuel'],['Diesel','Diesel engine'],['Paraffin','Wax']].forEach((row,r) => row.forEach((t,col) => c.fillText(t,30+col*380,92+r*50)));
           c.fillText('After the table',20,302);
         }
-        return await core.ocrPipeline(im, async c => (await scheduler.addJob('recognize', c.toDataURL(), {}, {blocks:true,text:true})).data, 2);
+        return await core.ocrPipeline(im, async (c, options = {}) => (await scheduler.addJob('recognize', c.toDataURL(), options, {blocks:true,text:true})).data, 2);
       } finally { await scheduler.terminate(); }
     }, input);
     const tables = result.segments.filter(s => s.type === 'table');
@@ -42,11 +42,25 @@ const {launchExtension} = require('./lib/browser.cjs');
     }
     assert.equal(tables.length, 1, 'reconstruct one table instead of an image');
     assert.equal(tables[0].rows[0].length, 2);
-    assert.equal(tables[0].rows.length, input ? 10 : 4);
-    assert.match(tables[0].rows[0][0], input ? /Phân đoạn/i : /Product/i, 'shaded header remains readable');
-    assert.match(tables[0].rows[0][1], input ? /Ứng dụng/i : /Application/i, 'second header remains readable');
+    const matching = process.argv.includes('--matching');
+    assert.equal(tables[0].rows.length, matching ? 5 : input ? 10 : 4);
+    assert.match(tables[0].rows[0][0], matching ? /^A$/ : input ? /Phân đoạn/i : /Product/i, 'shaded header remains readable');
+    assert.match(tables[0].rows[0][1], matching ? /^B$/ : input ? /Ứng dụng/i : /Application/i, 'second header remains readable');
+    if (matching) assert.deepEqual(tables[0].rows.map(row => row.map(cell => cell.replace(/^(\d+)\.\s*/, '$1. '))), [
+      ['A', 'B'], ['1. ideal', 'a. food'], ['2. natural', 'b. tourism'],
+      ['3. shopping', 'c. destination'], ['4. local', 'd. beauty'],
+    ]);
+    if (matching) {
+      // Exercise the actual offscreen scheduler adapter as well as the core:
+      // missing per-job options here would silently break the header retry.
+      const background = await page.evaluate(async url => {
+        try { return await run({url, langs: 'vie+eng', threads: 2}); }
+        finally { await dispose(); }
+      }, input);
+      assert.deepEqual(background.segments.filter(s => s.type === 'table').map(s => s.rows), [tables[0].rows]);
+    }
     assert.ok(tables[0].text.includes('\t'), 'copy keeps column boundaries');
-    assert.match(result.text, input ? /diesel/i : /Gasoline/);
+    assert.match(result.text, matching ? /destination/i : input ? /diesel/i : /Gasoline/);
     if (!input) {
       assert.ok(result.text.indexOf('Before') < result.text.indexOf('Product'), result.text);
       assert.ok(result.text.indexOf('Wax') < result.text.indexOf('After'), result.text);
@@ -62,6 +76,17 @@ const {launchExtension} = require('./lib/browser.cjs');
     assert.equal(dom.rows, tables[0].rows.length);
     assert.equal(dom.cells, tables[0].rows.length * 2);
     assert.equal(dom.focus, 0);
+    if (matching) {
+      const assistant = fs.readFileSync('source/auto-answer.js', 'utf8');
+      const reader = assistant.slice(assistant.indexOf('  function questionText('), assistant.indexOf('  function messageHints('));
+      const question = await page.evaluate(reader => {
+        const read = new Function(reader + '; return questionText;')();
+        return read(document.body);
+      }, reader);
+      assert.match(question, /\| A \| B \|/);
+      assert.match(question, /\| 1\.\s*ideal \| a\. food \|/);
+      assert.match(question, /\| 4\. local \| d\. beauty \|/);
+    }
     const safe = await page.evaluate(() => {
       const body = document.createElement('div');
       renderOcrTable(body, {rows:[['<img src=x onerror=alert(1)>', '']],header:false});

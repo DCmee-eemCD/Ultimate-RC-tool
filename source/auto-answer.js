@@ -38,6 +38,27 @@
     clone.querySelectorAll('.katex-html').forEach(el => el.remove());
     clone.querySelectorAll('br').forEach(el => el.replaceWith('\n'));
     clone.querySelectorAll('p, div, li, tr').forEach(el => el.append('\n'));
+    // Preserve column boundaries, including empty cells and merged headers.
+    // Work inside-out so nested tables do not lose their own row separators.
+    [...clone.querySelectorAll('table')].reverse().forEach(table => {
+      const rows = [];
+      for (const [r, row] of [...table.rows].entries()) {
+        rows[r] ||= [];
+        let c = 0;
+        for (const cell of row.cells) {
+          while (rows[r][c] !== undefined) c++;
+          const value = cell.textContent.replace(/\s+/g, ' ').trim();
+          const height = cell.rowSpan === 0 ? table.rows.length - r : cell.rowSpan;
+          for (let dy = 0; dy < Math.min(height, table.rows.length - r); dy++) {
+            rows[r + dy] ||= [];
+            for (let dx = 0; dx < Math.min(cell.colSpan, 100); dx++) rows[r + dy][c + dx] = value;
+          }
+          c += Math.min(cell.colSpan, 100);
+        }
+      }
+      const caption = table.caption?.textContent.trim();
+      table.replaceWith('\n' + (caption ? caption + '\n' : '') + rows.map(row => '| ' + row.map(value => (value || '').replace(/\|/g, '\\|')).join(' | ') + ' |').join('\n') + '\n');
+    });
     return clone.textContent.replace(/^\s*Câu hỏi\s*:?\s*/i, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n/g, '\n\n').trim();
   }
 

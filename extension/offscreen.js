@@ -45,10 +45,10 @@ async function run(job){
     let timer;
     const activeScheduler=scheduler;
     let result;
-    try { result=await Promise.race([core.ocrPipeline(bmp,async canvas=>{
+    try { result=await Promise.race([core.ocrPipeline(bmp,async (canvas,options={})=>{
       // Explicit Blob encoding with a failure path; the bundled loader also supports Blob.
       const image=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Canvas encoding failed')),'image/png'));
-      return (await activeScheduler.addJob('recognize',image,{}, {blocks:true,text:true})).data;
+      return (await activeScheduler.addJob('recognize',image,options, {blocks:true,text:true})).data;
     },workers),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('OCR quá lâu (>120s)')),120000);})]);
     } finally {clearTimeout(timer);}
     result.ms={...result.ms,load:Math.round(loaded-start),pool:Math.round(ready-loaded),total:Math.round(performance.now()-start),workers,backend:core.backend,cached:false};

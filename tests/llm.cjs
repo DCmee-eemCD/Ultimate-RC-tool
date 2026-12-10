@@ -159,6 +159,20 @@ async function main() {
   assert.equal(requestBody.messages[1].content, 'Câu hỏi thử nghiệm?');
   console.log('PASS answer uses the appended chat-completions URL and bearer auth');
 
+  for (const content of [
+    '{"answer":"x = 2","explanation":"Extra information must not be sent."}',
+    '<think>Private reasoning</think>```json\n{"answer":"x = 2"}\n```',
+    [{type:'reasoning', text:'Private reasoning'}, {type:'text', text:'{"answer":"x = 2"}'}],
+  ]) {
+    fetchImpl = async () => jsonResponse({choices:[{message:{content}}]});
+    assert.equal((await llm.handle({op:'llm-answer', question:'Solve x + 1 = 3'}, pageSender)).answer, 'x = 2');
+  }
+  fetchImpl = async () => jsonResponse({choices:[{message:{content:'<think>Unfinished reasoning'}}]});
+  await assert.rejects(() => llm.handle({op:'llm-answer', question:'x'}, pageSender), /empty answer/);
+  fetchImpl = async () => jsonResponse({choices:[{message:{content:JSON.stringify({answer:'word '.repeat(61)})}}]});
+  await assert.rejects(() => llm.handle({op:'llm-answer', question:'x'}, pageSender), /answer was too long/);
+  console.log('PASS answer-only payload excludes reasoning and extra fields, rejects verbose answers');
+
   store.rcLlmConfig.endpoint = 'https://api.example.test/v1/chat/completions';
   fetchImpl = async url => {
     assert.equal(url, 'https://api.example.test/v1/chat/completions');

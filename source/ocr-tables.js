@@ -11,6 +11,8 @@
     const TABLE_MAX_CELLS = 120;
     const TABLE_MAX_AREA = 16 * 1024 * 1024;
     const BORDER_LUMA = 220;
+    const PALE_BORDER_LUMA = 245;
+    const PALE_BORDER_CENTER_CONTRAST = 1;
     const MIN_LINE_RUN = 24;
 
     function imageDataOf(canvas) {
@@ -27,12 +29,51 @@
         }
     }
 
+    function pixelLuma(pixels, width, height, x, y) {
+        if (x < 0 || y < 0 || x >= width || y >= height) return 255;
+        const i = (y * width + x) * 4;
+        if ((pixels[i + 3] ?? 255) < 32) return 255;
+        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+        return 0.299 * r + 0.587 * g + 0.114 * b;
+    }
+
     function isInk(pixels, width, x, y) {
         if (x < 0 || y < 0 || x >= width) return false;
         const i = (y * width + x) * 4;
         if ((pixels[i + 3] ?? 255) < 32) return false;
         const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
         return 0.299 * r + 0.587 * g + 0.114 * b <= BORDER_LUMA;
+    }
+
+    // A pale rule can be nearly the same color as a cell fill and must not be
+    // promoted to ink merely because the whole cell is tinted.  Count it only
+    // where the pixel has a visible edge against its immediate neighbours.
+    function paleEdge(pixels, width, height, x, y, horizontal) {
+        const luma = pixelLuma(pixels, width, height, x, y);
+        if (luma > PALE_BORDER_LUMA) return false;
+        const before = horizontal
+            ? pixelLuma(pixels, width, height, x, y - 1)
+            : pixelLuma(pixels, width, height, x - 1, y);
+        const after = horizontal
+            ? pixelLuma(pixels, width, height, x, y + 1)
+            : pixelLuma(pixels, width, height, x + 1, y);
+        // Do not mistake the edge of a pale fill next to a dark ruled line
+        // for a second rule.  The actual dark line is already accepted by
+        // isInk; this guard keeps centerRun anchored on it.
+        if (luma > BORDER_LUMA && (before <= BORDER_LUMA || after <= BORDER_LUMA)) return false;
+        const centered = Math.min(Math.abs(luma - before), Math.abs(luma - after));
+        // A rule over a tinted header can differ from both neighbours by only
+        // a few levels.  Requiring a difference on both sides still excludes
+        // the one-sided edge where the fill meets a darker rule.
+        return centered >= PALE_BORDER_CENTER_CONTRAST;
+    }
+
+    function isVerticalLineInk(pixels, width, height, x, y) {
+        return isInk(pixels, width, x, y) || paleEdge(pixels, width, height, x, y, false);
+    }
+
+    function isHorizontalLineInk(pixels, width, height, x, y) {
+        return isInk(pixels, width, x, y) || paleEdge(pixels, width, height, x, y, true);
     }
 
     function lineRuns(values, threshold, gap = 1) {
@@ -59,9 +100,10 @@
         return best;
     }
 
-    function nearInk(pixels, width, x, y) {
-        return isInk(pixels, width, x - 1, y) || isInk(pixels, width, x, y)
-            || isInk(pixels, width, x + 1, y);
+    function nearVerticalLine(pixels, width, height, x, y) {
+        return isVerticalLineInk(pixels, width, height, x - 1, y)
+            || isVerticalLineInk(pixels, width, height, x, y)
+            || isVerticalLineInk(pixels, width, height, x + 1, y);
     }
 
     function sampleHeader(pixels, width, height, xLines, yLines) {
@@ -96,7 +138,7 @@
         const colInk = new Uint32Array(width);
         const rowInk = new Uint32Array(height);
         for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-            if (!isInk(data, width, x, y)) continue;
+            if (!isVerticalLineInk(data, width, height, x, y)) continue;
             colInk[x]++;
             rowInk[y]++;
         }
@@ -114,7 +156,7 @@
         const common = new Uint8Array(height);
         for (let y = 0; y < height; y++) {
             let active = 0;
-            for (const x of verticals) if (nearInk(data, width, x, y)) active++;
+            for (const x of verticals) if (nearVerticalLine(data, width, height, x, y)) active++;
             common[y] = active >= 3 ? 1 : 0;
         }
         const commonRuns = lineRuns(common, 1, 2).filter(run => run.end - run.start + 1 >= MIN_LINE_RUN);
@@ -123,7 +165,7 @@
             const runLength = commonRun.end - commonRun.start + 1;
             const xLines = verticals.filter(x => {
                 let count = 0;
-                for (let y = commonRun.start; y <= commonRun.end; y++) if (nearInk(data, width, x, y)) count++;
+                for (let y = commonRun.start; y <= commonRun.end; y++) if (nearVerticalLine(data, width, height, x, y)) count++;
                 // A merged cell or a decorative stroke must not be accepted as
                 // a column rule.  Every table rule should be present through
                 // essentially the whole candidate table height.
@@ -143,15 +185,15 @@
             // table row is not lost when the line itself is pale.
             const extents = xLines.map(x => {
                 let start = commonRun.start, end = commonRun.end;
-                while (start > 0 && nearInk(data, width, x, start - 1)) start--;
-                while (end + 1 < height && nearInk(data, width, x, end + 1)) end++;
+                while (start > 0 && nearVerticalLine(data, width, height, x, start - 1)) start--;
+                while (end + 1 < height && nearVerticalLine(data, width, height, x, end + 1)) end++;
                 return { start, end };
             });
             const scanStart = Math.max(0, Math.min(...extents.map(v => v.start)) - 3);
             const scanEnd = Math.min(height - 1, Math.max(...extents.map(v => v.end)) + 3);
             for (let y = scanStart; y <= scanEnd; y++) {
                 let count = 0;
-                for (let x = x0; x <= x1; x++) if (isInk(data, width, x, y)) count++;
+                for (let x = x0; x <= x1; x++) if (isHorizontalLineInk(data, width, height, x, y)) count++;
                 horizontalScore[y] = count / span;
             }
             const horizontalRuns = lineRuns(horizontalScore, 0.45, 2)
@@ -168,7 +210,7 @@
             for (const x of xLines) for (let i = 0; i < yLines.length - 1 && complete; i++) {
                 const start = yLines[i], end = yLines[i + 1];
                 let count = 0;
-                for (let y = start; y <= end; y++) if (nearInk(data, width, x, y)) count++;
+                for (let y = start; y <= end; y++) if (nearVerticalLine(data, width, height, x, y)) count++;
                 if (count <= (end - start + 1) * 0.9) complete = false;
             }
             if (!complete) continue;
@@ -272,7 +314,15 @@
                 const job = jobs[index];
                 try {
                     const value = await recognize(job.crop);
-                    const text = cleanCellText(value);
+                    let text = cleanCellText(value);
+                    // Short cells (especially a single header glyph) can be
+                    // rejected by automatic layout even when readable.
+                    // Retry only empty results with a per-job line-layout
+                    // hint so concurrent OCR does not mutate shared state.
+                    if (!text) {
+                        const retry = await recognize(job.crop, {tessedit_pageseg_mode: '7'});
+                        text = cleanCellText(retry);
+                    }
                     if (!text) failed = true;
                     else rows[job.row][job.col] = text;
                 } catch (_) {
