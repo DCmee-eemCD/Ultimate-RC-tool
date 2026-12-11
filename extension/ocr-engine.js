@@ -985,7 +985,7 @@ const { createOcrPipeline } = __m1;
   await RC.ready;
   const kernels = await RCWasm.ready;
   RC.pixelBackend = kernels ? 'rust' : 'javascript';
-  const HUB_VER = "4.5.0";
+  const HUB_VER = "4.6.0";
   const log = (...a) => console.log('%c[RC]', 'color:#f59e0b', ...a);
 
   const {ocrPipeline} = createOcrPipeline({

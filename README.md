@@ -4,7 +4,7 @@
 
 # Ultimate RC tools — Chrome extension
 
-Current version: **4.5.0**. Requires **Chrome 116 or newer**.
+Current version: **4.6.0**. Requires **Chrome 116 or newer**.
 
 Ultimate RC tools customizes EduNext's appearance, recovers original message text
 when available, provides local Vietnamese/English OCR, adds background music,
@@ -20,7 +20,7 @@ may display Vietnamese labels. The Vietnamese section uses those labels.
 ### 1. Download and extract
 
 1. Open the [GitHub Releases page](https://github.com/DCmee-eemCD/Ultimate-RC-tool/releases).
-2. Under the release's **Assets**, download **Ultimate-RC-tools-v4.5.0-unpacked.zip**
+2. Under the release's **Assets**, download **Ultimate-RC-tools-v4.6.0-unpacked.zip**
    (or the equivalent unpacked ZIP for a newer version).
 3. Extract the downloaded archive into a permanent folder, such as
    `Documents/Ultimate-RC-tools`. Keep this folder
@@ -387,7 +387,7 @@ music streaming, or paid-provider behavior.
 
 # Ultimate RC tools — tiện ích Chrome
 
-Phiên bản hiện tại: **4.5.0**. Yêu cầu **Chrome 116 trở lên**.
+Phiên bản hiện tại: **4.6.0**. Yêu cầu **Chrome 116 trở lên**.
 
 Ultimate RC tools tùy biến giao diện EduNext, khôi phục văn bản tin nhắn gốc khi
 có thể, cung cấp OCR tiếng Việt/Anh cục bộ, thêm nhạc nền và tự động trả lời câu
@@ -401,7 +401,7 @@ Tài liệu này dành cho người dùng và nhà phát triển. AI hỗ trợ 
 ### 1. Tải xuống và giải nén
 
 1. Mở [trang GitHub Releases](https://github.com/DCmee-eemCD/Ultimate-RC-tool/releases).
-2. Trong **Tài sản** của bản phát hành, tải **Ultimate-RC-tools-v4.5.0-unpacked.zip**
+2. Trong **Tài sản** của bản phát hành, tải **Ultimate-RC-tools-v4.6.0-unpacked.zip**
    (hoặc ZIP unpacked tương đương của phiên bản mới hơn).
 3. Giải nén archive đã tải vào một thư mục cố định, chẳng hạn
    `Documents/Ultimate-RC-tools`.

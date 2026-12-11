@@ -6,20 +6,20 @@
     "semantic_hash": ""
   },
   "extension/app.js": {
-    "mtime": 1796996959.3866858,
-    "seen": 1796997699.8631675,
-    "ast_hash": "4ddc235b8b6833735d03e5cc1927bb06",
+    "mtime": 1796998989.9454658,
+    "seen": 1796999024.9437737,
+    "ast_hash": "e740d2ad8857f65b292bb09d348162b4",
     "semantic_hash": ""
   },
   "extension/auto-answer.js": {
-    "mtime": 1796996959.3571043,
-    "seen": 1796997699.863172,
+    "mtime": 1796998989.7812867,
+    "seen": 1796999024.9437804,
     "ast_hash": "c9f1f752f29d897058214998e9d880f3",
     "semantic_hash": ""
   },
   "extension/background.js": {
-    "mtime": 1796996959.3758929,
-    "seen": 1796997699.8631744,
+    "mtime": 1796998989.8112218,
+    "seen": 1796999024.9437842,
     "ast_hash": "5eb3dd343591d9a8f7dedab8b6ace296",
     "semantic_hash": ""
   },
@@ -48,21 +48,21 @@
     "semantic_hash": ""
   },
   "extension/manifest.json": {
-    "mtime": 1796369503.8996723,
-    "seen": 1796369653.016775,
-    "ast_hash": "f3461b5c079adef892e43ebc1918d107",
+    "mtime": 1796998976.8072698,
+    "seen": 1796999024.943802,
+    "ast_hash": "d48a76bd572074787c34965a3e2c2bab",
     "semantic_hash": ""
   },
   "extension/ocr-core.js": {
-    "mtime": 1796996959.3686836,
-    "seen": 1796997699.8631861,
+    "mtime": 1796998989.7989051,
+    "seen": 1796999024.9438055,
     "ast_hash": "88ddeb42a0ea341b06913c744d1064b3",
     "semantic_hash": ""
   },
   "extension/ocr-engine.js": {
-    "mtime": 1796996959.3738925,
-    "seen": 1796997699.8631876,
-    "ast_hash": "e29caca3f7bb9d88d996e6b2908c0f78",
+    "mtime": 1796998989.8058686,
+    "seen": 1796999024.9438083,
+    "ast_hash": "cfe63d5810f080b3da55817a1f7aa700",
     "semantic_hash": ""
   },
   "extension/ocr-runtime.js": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "tests/results/RUST-TEST-RESULTS.json": {
-    "mtime": 1796996962.3742168,
-    "seen": 1796997699.8634062,
-    "ast_hash": "f6f9c87c872c5c48153a80ce555f739f",
+    "mtime": 1796998993.0688848,
+    "seen": 1796999024.9441605,
+    "ast_hash": "64a25a09991e2f0ed9971510378e4d37",
     "semantic_hash": ""
   },
   "tests/results/TEST-RESULTS.json": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796996783.4658227,
-    "seen": 1796996942.377981,
-    "ast_hash": "287a2c85df987b7779204c3a1c4fba82",
+    "mtime": 1796998976.90462,
+    "seen": 1796999024.944181,
+    "ast_hash": "2b9a0421caf99e9fe4d847f8d387cfdd",
     "semantic_hash": ""
   },
   "extension/DAISYUI-LICENSE.txt": {
