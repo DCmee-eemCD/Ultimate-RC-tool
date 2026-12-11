@@ -1,12 +1,14 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "check": "node --check extension/app.js && node --check extension/ocr-core.js && node --check extension/ocr-engine.js && node --check extension/auto-answer.js && node --check extension/llm-endpoint.js && node --check extension/llm.js && node --check extension/llm-settings.js && node --check extension/background.js && node --check extension/bridge.js && node --check extension/runtime.js && node --check extension/update-release.js && node --check extension/updates.js",
-    "test": "node tests/source-first.cjs",
-    "test:ocr-emoji": "node tests/ocr-glyphs.cjs && node tests/ocr-emoji-screenshot.cjs",
-    "test:ocr-tables": "node tests/ocr-tables-detect.cjs && node tests/ocr-tables.cjs && node tests/ocr-tables.cjs tests/fixtures/matching-table.png --matching && node tests/ocr-table-style.cjs",
-    "test:byok": "node tests/llm.cjs && node tests/bridge-secrets.cjs && node tests/auto-answer.cjs && node tests/ai-panel.cjs && node tests/ai-preview.cjs && node tests/llm-settings.cjs && node tests/embedded-api.cjs"
+    "test": "node tests/architecture-boundaries.cjs --strict-cleanup && node src/features/source-first/tests/source-first.cjs",
+    "test:unit": "node tests/architecture-boundaries.cjs --strict-cleanup && node src/core/bridge/tests/bridge-secrets.cjs && node src/core/wasm/tests/rust-parity.cjs && node src/features/source-first/tests/source-first.cjs && node src/features/ocr/tests/ocr-tables-detect.cjs && node src/features/ocr/tests/ocr-labels.cjs && node src/features/ocr/tests/ocr-recovery.cjs && node src/features/ocr/tests/ocr-reset.cjs && node src/features/assistant/tests/llm.cjs",
+    "test:ocr-emoji": "node src/features/ocr/tests/ocr-glyphs.cjs && node src/features/ocr/tests/ocr-emoji-screenshot.cjs",
+    "test:ocr-tables": "node src/features/ocr/tests/ocr-tables-detect.cjs && node src/features/ocr/tests/ocr-tables.cjs && node src/features/ocr/tests/ocr-tables.cjs tests/fixtures/matching-table.png --matching && node src/features/ocr/tests/ocr-table-style.cjs",
+    "test:byok": "node src/features/assistant/tests/llm.cjs && node src/core/bridge/tests/bridge-secrets.cjs && node src/features/assistant/tests/auto-answer.cjs && node src/features/assistant/tests/ai-panel.cjs && node src/features/assistant/tests/ai-preview.cjs && node src/features/assistant/tests/llm-settings.cjs && node src/features/assistant/tests/embedded-api.cjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

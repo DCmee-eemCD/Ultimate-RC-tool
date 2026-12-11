@@ -29,7 +29,7 @@
   ],
   "timings": {
     "pixels": 1260000,
-    "rustWithCopiesMs": 8.605600000000095,
-    "originalJsMs": 15.533500000000004
+    "rustWithCopiesMs": 7.967700000000036,
+    "originalJsMs": 15.007999999999925
   }
 }

@@ -1,24 +1,15 @@
-// Builds the extension's generated files from the unchanged 5.14 userscript:
-//   extension/console.css   Tailwind/daisyUI output of source/console.css
-//   extension/ocr-engine.js legacy image-tab OCR engine
-//   extension/ocr-core.js   active shared OCR pipeline
-//   extension/app.js        page UI and behavior
+// Builds the loadable MV3 extension/ folder from the feature-isolated src/ tree.
 // Run with `npm run build` (works from any working directory).
 import {execFileSync} from 'node:child_process';
-import {ROOT, readText, readBase64, writeText, copy} from './scripts/lib/project.mjs';
-import {buildOcrEngine} from './scripts/transforms/ocr-engine.mjs';
-import {buildOcrCore} from './scripts/transforms/ocr-core.mjs';
-import {buildPageBase} from './scripts/transforms/page-base.mjs';
-import {applyPageTransforms} from './scripts/transforms/index.mjs';
-import {replaceOnce} from './scripts/lib/patch.mjs';
-
-const USERSCRIPT = 'source/Ultimate-RC-tools-5.14.txt';
-const FEATURE_BOUNDARY = '    // =====================================================================\n    // 1.';
+import {ROOT, resolve, readText, readBase64, writeText, copy} from './scripts/lib/project.mjs';
+import {bundleEsm} from './scripts/lib/bundle-esm.mjs';
 
 function buildConsoleCss() {
   execFileSync(process.execPath, [
     'node_modules/@tailwindcss/cli/dist/index.mjs',
-    '-i', 'source/console.css', '-o', 'extension/console.css', '--minify',
+    '-i', 'src/core/styles/console.css',
+    '-o', 'extension/console.css',
+    '--minify',
   ], {cwd: ROOT, stdio: 'inherit'});
   return Promise.all([
     copy('node_modules/daisyui/LICENSE', 'extension/DAISYUI-LICENSE.txt'),
@@ -26,30 +17,88 @@ function buildConsoleCss() {
   ]);
 }
 
-/** Split the userscript body into its OCR engine half and page-feature half. */
-function splitUserscript(source) {
-  const start = source.indexOf('(function () {');
-  if (start < 0) throw new Error('Userscript: missing IIFE start');
-  const body = source.slice(start);
-  const split = body.indexOf(FEATURE_BOUNDARY);
-  if (split < 0) throw new Error('Userscript: missing feature boundary');
-  return {engineSource: body.slice(0, split), features: body.slice(split)};
+async function copyStaticSources() {
+  const files = [
+    ['src/core/runtime/runtime.js', 'extension/runtime.js'],
+    ['src/core/bridge/bridge.js', 'extension/bridge.js'],
+    ['src/core/wasm/wasm-kernels.js', 'extension/wasm-kernels.js'],
+    ['src/features/ocr/offscreen/offscreen.html', 'extension/offscreen.html'],
+    ['src/features/ocr/offscreen/offscreen-runtime.js', 'extension/offscreen-runtime.js'],
+    ['src/features/ocr/offscreen/offscreen.js', 'extension/offscreen.js'],
+    ['src/features/ocr/offscreen/ocr.html', 'extension/ocr.html'],
+    ['src/features/ocr/offscreen/ocr-runtime.js', 'extension/ocr-runtime.js'],
+    ['src/features/assistant/shared/llm-endpoint.js', 'extension/llm-endpoint.js'],
+    ['src/features/assistant/background/llm.js', 'extension/llm.js'],
+    ['src/features/assistant/settings/llm-settings.html', 'extension/llm-settings.html'],
+    ['src/features/assistant/settings/llm-settings.js', 'extension/llm-settings.js'],
+    ['src/features/assistant/settings/llm-settings.css', 'extension/llm-settings.css'],
+    ['src/features/updates/update-release.js', 'extension/update-release.js'],
+    ['src/features/updates/updates.html', 'extension/updates.html'],
+    ['src/features/updates/updates.js', 'extension/updates.js'],
+    ['src/features/updates/updates.css', 'extension/updates.css'],
+  ];
+  await Promise.all(files.map(([from, to]) => copy(from, to)));
 }
 
 await buildConsoleCss();
-// The isolated answer UI uses the same bundled components in its shadow root.
-await writeText('extension/auto-answer.js', replaceOnce(await readText('source/auto-answer.js'),
-  '/* RC_ANSWER_CSS */', JSON.stringify((await readText('extension/console.css')) + '\n' + (await readText('source/assistant.css'))), 'assistant styles'));
+await copyStaticSources();
+
 const {version} = JSON.parse(await readText('extension/manifest.json'));
-const {engineSource, features} = splitUserscript(await readText(USERSCRIPT));
-const fidelitySource = await readText('source/ocr-fidelity.js');
-const tableSource = await readText('source/ocr-tables.js');
+const consoleCss = await readText('extension/console.css');
+const assistantCss = await readText('src/features/assistant/panel/assistant.css');
+const gearIconB64 = await readBase64('extension/icons/icon-48.png');
 
-const engine = buildOcrEngine(engineSource, version, fidelitySource, tableSource);
-await writeText('extension/ocr-engine.js', engine);
-await writeText('extension/ocr-core.js', buildOcrCore(engine));
+// Isolated AI assistant bundle (injects compiled console + assistant CSS into shadow root).
+const autoAnswerSrc = await readText('src/features/assistant/panel/auto-answer.js');
+if (!autoAnswerSrc.includes('/* RC_ANSWER_CSS */')) {
+  throw new Error('assistant styles marker /* RC_ANSWER_CSS */ not found');
+}
+await writeText(
+  'extension/auto-answer.js',
+  autoAnswerSrc.replace('/* RC_ANSWER_CSS */', () => JSON.stringify(consoleCss + '\n' + assistantCss))
+);
 
-const ctx = {version, readText, readBase64};
-await writeText('extension/app.js', await applyPageTransforms(buildPageBase(features, version), ctx));
+// OCR pipelines (shared fidelity + table modules prepended inside their IIFE scope).
+const fidelitySource = await readText('src/features/ocr/engine/ocr-fidelity.js');
+const tableSource = await readText('src/features/ocr/engine/ocr-tables.js');
+const ocrHelpersPrelude = `${tableSource}\n\n${fidelitySource}\n`;
 
-console.log(`Built extension ${version} from the unchanged 5.14 source.`);
+const ocrCore = await bundleEsm(resolve('src/features/ocr/engine/ocr-core-entry.js'), {
+  banner: '// Generated from src/features/ocr/engine/ by build.mjs',
+  wrapIife: true,
+});
+await writeText(
+  'extension/ocr-core.js',
+  ocrCore.replace("'use strict';", () => `'use strict';\n${ocrHelpersPrelude}`)
+);
+
+const ocrEngine = await bundleEsm(resolve('src/features/ocr/engine/ocr-engine-entry.js'), {
+  define: {__HUB_VER__: JSON.stringify(version)},
+  banner: '// Generated from src/features/ocr/engine/ by build.mjs',
+  wrapIife: true,
+});
+await writeText(
+  'extension/ocr-engine.js',
+  ocrEngine.replace("'use strict';", () => `'use strict';\n${ocrHelpersPrelude}`)
+);
+
+// Service worker bundle.
+const backgroundBundle = await bundleEsm(resolve('src/entries/background.js'), {
+  banner: '// Generated from src/entries/background.js by build.mjs',
+  wrapIife: true,
+});
+await writeText('extension/background.js', backgroundBundle);
+
+// MAIN-world page app bundle.
+const appBundle = await bundleEsm(resolve('src/entries/app.js'), {
+  define: {
+    __HUB_VER__: JSON.stringify(version),
+    __CONSOLE_CSS__: JSON.stringify(consoleCss),
+    __GEAR_ICON_B64__: JSON.stringify(gearIconB64),
+  },
+  banner: '// Generated from src/entries/app.js by build.mjs',
+  wrapIife: true,
+});
+await writeText('extension/app.js', appBundle);
+
+console.log(`Built extension ${version} from modular src/ architecture.`);

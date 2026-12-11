@@ -7,7 +7,7 @@ const {launchExtension} = require('../tests/lib/browser.cjs');
   const context = await launchExtension('emoji-references');
   try {
     const page = await context.newPage(); await page.goto('about:blank');
-    const source = fs.readFileSync('source/ocr-fidelity.js', 'utf8');
+    const source = fs.readFileSync('src/features/ocr/engine/ocr-fidelity.js', 'utf8');
     await page.addScriptTag({content: source});
     const references = await page.evaluate(async base64 => {
       const font = new FontFace('RCNotoReference', `url(data:font/ttf;base64,${base64})`);
@@ -38,7 +38,7 @@ const {launchExtension} = require('../tests/lib/browser.cjs');
       return result;
     }, fs.readFileSync(process.argv[2]).toString('base64'));
     const block = '// BEGIN NOTO REFERENCES\n    const notoEmojiReferences = ' + JSON.stringify(references) + ';\n    // END NOTO REFERENCES';
-    fs.writeFileSync('source/ocr-fidelity.js', source.replace(/\/\/ BEGIN NOTO REFERENCES[\s\S]*?\/\/ END NOTO REFERENCES/, block));
+    fs.writeFileSync('src/features/ocr/engine/ocr-fidelity.js', source.replace(/\/\/ BEGIN NOTO REFERENCES[\s\S]*?\/\/ END NOTO REFERENCES/, block));
     console.log(`Generated ${Object.keys(references).length} offline emoji references.`);
   } finally { await context.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

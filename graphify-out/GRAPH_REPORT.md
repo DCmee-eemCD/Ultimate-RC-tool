@@ -1,29 +1,29 @@
-# Graph Report - Ultimate RC Tool  (2026-12-10)
+# Graph Report - Ultimate RC Tool  (2026-12-11)
 
 ## Corpus Check
-- 111 files · ~114,637 words
+- 137 files · ~121,609 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 21 file(s) not represented in the graph (top: .css 8, (none) 5, .wasm 5)
+- Unclassified: 25 file(s) not represented in the graph (top: .css 12, (none) 5, .wasm 5)
 
 ## Summary
-- 2038 nodes · 3675 edges · 117 communities (72 shown, 45 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 399 edges (avg confidence: 0.85)
+- 2198 nodes · 4282 edges · 117 communities (85 shown, 32 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 464 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d208a9a`
+- Built from commit: `3f4de708`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - i
-- index.mjs
+- theme/index.js
 - i
 - tesseract-core-lstm.wasm.js
 - tesseract-core-simd-lstm.wasm.js
 - V
 - V
-- app.js
+- extension/app.js
 - J
 - J
 - browser.cjs
@@ -38,14 +38,14 @@
 - O
 - O
 - Ultimate RC tools — Chrome extension
-- ref_node_fs
+- entries/app.js
 - llm-settings.js
 - O
 - O
 - ocr-engine.js
 - Nb
 - Nb
-- rust-parity.cjs
+- palette-mode.js
 - manifest.json
 - ocr-core.js
 - ji
@@ -54,78 +54,73 @@
 - Ob
 - ji
 - ji
-- music.js
 - ocr-tables-detect.cjs
+- background/llm.js
 - J
-- z
+- ocr-tables.js
 - J
-- z
+- ref_node_path
 - llm.js
 - music.cjs
-- console-ui.js
+- config.js
 - package.json
 - ocr-recovery.cjs
 - lib.rs
-- ocr-tables.js
+- ocr-queue.js
 - Lh
 - Lh
 - Ab
 - Lh
 - Ab
 - Lh
+- createOcrQueue
+- settings/llm-settings.js
+- cfg
+- entries/background.js
 - llm.cjs
-- source-first.cjs
-- console-size.js
-- ai-panel.cjs
-- bridge-secrets.cjs
 - background.js
 - offscreen.js
 - $a
 - $a
-- theme-modes.cjs
+- rust-parity.cjs
 - K
-- Q
+- createOcrPipeline
 - K
-- Q
-- ref_node_path
-- dashboard-theme.js
-- panel-layout.js
-- Patch
+- BYOK short-answer assistant — completed
+- ref_node_fs
+- bridge-secrets.cjs
+- fidelity.cjs
+- architecture-boundaries.cjs
 - extension/auto-answer.js
-- source/auto-answer.js
-- theme-transfer.js
+- page/index.js
+- offscreen/offscreen.js
+- source-first/index.js
+- .Gg
+- .Gg
+- theme-modes.cjs
+- video-csp.cjs
+- ai-panel.cjs
+- panel/auto-answer.js
 - auto-answer.cjs
-- .Gg
-- .Gg
-- di
-- di
-- ocr-fidelity.js
-- text-source.js
-- updates.cjs
 - update-release.js
 - updates.js
-- nav-icons.js
+- ocr-fidelity.js
 - build.mjs
+- ocr-emoji-pool.cjs
+- ai-preview.cjs
+- updates.cjs
+- updates/update-release.js
+- updates/updates.js
 - ii
-- ii
-- ci
-- ci
-- Wh
-- Wh
-- ocr-labels.cjs
 - THIRD-PARTY-NOTICES.md
 - BUILD.md
 - rc_kernels
-- video-csp.cjs
-- ai-preview.cjs
-- ocr-core.mjs
-- ii
 
 ## God Nodes (most connected - your core abstractions)
-1. `X()` - 66 edges
-2. `X()` - 66 edges
-3. `V()` - 66 edges
-4. `V()` - 66 edges
+1. `V()` - 66 edges
+2. `V()` - 66 edges
+3. `X()` - 66 edges
+4. `X()` - 66 edges
 5. `L()` - 47 edges
 6. `L()` - 47 edges
 7. `L()` - 47 edges
@@ -134,53 +129,53 @@
 10. `n()` - 38 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Architecture decided` --references--> `clearKey()`  [INFERRED]
-  CONTINUE-BYOK.md → extension/llm-settings.js
-- `Live DOM verified through Browser MCP` --references--> `findSendTarget()`  [INFERRED]
-  CONTINUE-BYOK.md → extension/app.js
-- `t()` --indirect_call--> `F()`  [INFERRED]
-  extension/vendor/core/tesseract-core-lstm.wasm.js → extension/vendor/worker.min.js
-- `t()` --indirect_call--> `F()`  [INFERRED]
-  extension/vendor/core/tesseract-core-simd-lstm.wasm.js → extension/vendor/worker.min.js
-- `t()` --indirect_call--> `F()`  [INFERRED]
-  extension/vendor/core/tesseract-core-simd.wasm.js → extension/vendor/worker.min.js
+- `mountConsoleInner()` --indirect_call--> `paintRange()`  [INFERRED]
+  extension/app.js → src/core/utils/dom.js
+- `buildConsoleCss()` --calls--> `copy()`  [EXTRACTED]
+  build.mjs → scripts/lib/project.mjs
+- `copyStaticSources()` --calls--> `copy()`  [EXTRACTED]
+  build.mjs → scripts/lib/project.mjs
+- `main()` --calls--> `launchExtension()`  [EXTRACTED]
+  src/features/assistant/tests/auto-answer.cjs → tests/lib/browser.cjs
+- `main()` --calls--> `launchExtension()`  [EXTRACTED]
+  src/features/chat-ux/tests/enter-send.cjs → tests/lib/browser.cjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (117 total, 45 thin omitted)
+## Communities (117 total, 32 thin omitted)
 
 ### Community 0 - "i"
 Cohesion: 0.06
 Nodes (80): a(), s(), u(), b(), c(), A(), d(), E() (+72 more)
 
-### Community 1 - "index.mjs"
-Cohesion: 0.11
-Nodes (15): consoleUI(), dashboardTheme(), THEME_ICONS, imageCopy(), PAGE_TRANSFORMS, EMOJI, launcher(), plainButtonLabels() (+7 more)
+### Community 1 - "theme/index.js"
+Cohesion: 0.18
+Nodes (20): esc(), toast(), mountThemeUI(), THEME_ICONS, colors, mountThemeTransfer(), ranges, themeKeys (+12 more)
 
 ### Community 2 - "i"
 Cohesion: 0.08
 Nodes (57): A(), c(), u(), b(), c(), e(), E(), h() (+49 more)
 
 ### Community 3 - "tesseract-core-lstm.wasm.js"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (40): ac(), $b(), bc(), cc(), ci(), Da(), Eb(), fi() (+32 more)
 
 ### Community 4 - "tesseract-core-simd-lstm.wasm.js"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (40): ac(), $b(), bc(), cc(), ci(), Da(), Eb(), fi() (+32 more)
 
 ### Community 5 - "V"
 Cohesion: 0.05
-Nodes (4): A(), S(), V(), Wa()
+Nodes (5): A(), ii(), S(), V(), Wa()
 
 ### Community 6 - "V"
 Cohesion: 0.05
-Nodes (5): A(), ii(), S(), V(), Wa()
+Nodes (4): A(), S(), V(), Wa()
 
-### Community 7 - "app.js"
-Cohesion: 0.10
-Nodes (46): Live DOM verified through Browser MCP, allChatUrls(), applyDashboardTheme(), applyTheme(), applyToContainer(), autoThemeFrom(), bgSrc(), centerIcons() (+38 more)
+### Community 7 - "extension/app.js"
+Cohesion: 0.06
+Nodes (80): applyDashboardTheme(), applyTheme(), applyToContainer(), autoThemeFrom(), bgSrc(), boot(), checkThemeClock(), containers() (+72 more)
 
 ### Community 8 - "J"
 Cohesion: 0.08
@@ -191,16 +186,24 @@ Cohesion: 0.08
 Nodes (5): di(), I(), J(), K(), Q()
 
 ### Community 10 - "browser.cjs"
-Cohesion: 0.08
-Nodes (26): assert, assert, path, assert, main(), assert, chromePath(), EXTENSION (+18 more)
+Cohesion: 0.09
+Nodes (24): assert, assert, path, assert, path, assert, main(), assert (+16 more)
 
 ### Community 11 - "tesseract-core-simd.wasm.js"
-Cohesion: 0.07
-Nodes (22): Ea(), fi(), gi(), hb(), ib(), Kh(), a(), n() (+14 more)
+Cohesion: 0.06
+Nodes (29): ci(), Ea(), Fb(), fi(), gi(), hb(), Ia(), ib() (+21 more)
 
 ### Community 12 - "tesseract-core.wasm.js"
-Cohesion: 0.07
-Nodes (22): Ea(), fi(), gi(), hb(), ib(), Kh(), a(), n() (+14 more)
+Cohesion: 0.06
+Nodes (29): ci(), Ea(), Fb(), fi(), gi(), hb(), Ia(), ib() (+21 more)
+
+### Community 17 - "X"
+Cohesion: 0.05
+Nodes (4): S(), X(), Xa(), z()
+
+### Community 18 - "X"
+Cohesion: 0.05
+Nodes (4): S(), X(), Xa(), z()
 
 ### Community 19 - "O"
 Cohesion: 0.07
@@ -214,17 +217,17 @@ Nodes (3): M(), N(), O()
 Cohesion: 0.07
 Nodes (28): 1. Download and extract, 1. Tải xuống và giải nén, 2. Load the extension, 2. Tải tiện ích, 3. Mở EduNext, 3. Open EduNext, BYOK short answers, Check for updates (+20 more)
 
-### Community 22 - "ref_node_fs"
-Cohesion: 0.13
-Nodes (10): fs, assert, font, fs, pool, source, assert, fs (+2 more)
+### Community 22 - "entries/app.js"
+Cohesion: 0.16
+Nodes (16): registerAction(), initConfig(), mountConsoleShell(), whenBody(), boot(), mountChatUxUI(), mountCommandUI(), mountMusicUI() (+8 more)
 
 ### Community 23 - "llm-settings.js"
-Cohesion: 0.16
-Nodes (24): Architecture decided, BYOK short-answer assistant — completed, Critical security issue to fix BEFORE storing a key, Current completion status, Current status (supersedes the checkpoint below), Historical checkpoint — retained for context only, Prior completed UI work (preserve), Remaining implementation and checks (+16 more)
+Cohesion: 0.38
+Nodes (14): applyConfig(), clearKey(), endpointError(), init(), loadConfig(), resetKeyInput(), safeError(), saveConfig() (+6 more)
 
 ### Community 26 - "ocr-engine.js"
-Cohesion: 0.15
-Nodes (27): buildResult(), cellHasInk(), centerRun(), cleanCellText(), cropCell(), detectOcrTableGrids(), emojiSignature(), extractGrid() (+19 more)
+Cohesion: 0.13
+Nodes (29): cellHasInk(), centerRun(), cleanCellText(), createOcrPipeline(), buildResult(), ocrPipeline(), recognizeStrips(), cropCell() (+21 more)
 
 ### Community 27 - "Nb"
 Cohesion: 0.14
@@ -234,17 +237,17 @@ Nodes (17): Ab(), d(), Db(), e(), h(), Ha(), Ia(), Nb() (+9 more)
 Cohesion: 0.14
 Nodes (17): Ab(), d(), Db(), e(), h(), Ha(), Ia(), Nb() (+9 more)
 
-### Community 29 - "rust-parity.cjs"
-Cohesion: 0.07
-Nodes (18): assert, canvas, exact, fs, message, owner, path, sandbox (+10 more)
+### Community 29 - "palette-mode.js"
+Cohesion: 0.25
+Nodes (19): hexToRgb(), hsl2hex(), mix(), paletteFromPixels(), rgb2hsl(), textColorFor(), initThemeRuntime(), applyTheme() (+11 more)
 
 ### Community 30 - "manifest.json"
 Cohesion: 0.09
 Nodes (21): background, service_worker, content_scripts, content_security_policy, extension_pages, declarative_net_request, rule_resources, description (+13 more)
 
 ### Community 31 - "ocr-core.js"
-Cohesion: 0.17
-Nodes (25): buildResult(), cellHasInk(), centerRun(), cleanCellText(), cropCell(), detectOcrTableGrids(), emojiSignature(), extractGrid() (+17 more)
+Cohesion: 0.14
+Nodes (29): cellHasInk(), centerRun(), cleanCellText(), createOcrPipeline(), buildResult(), ocrPipeline(), recognizeStrips(), cropCell() (+21 more)
 
 ### Community 32 - "ji"
 Cohesion: 0.10
@@ -255,28 +258,44 @@ Cohesion: 0.10
 Nodes (6): ai(), ei(), hi(), ji(), Sh(), Ya()
 
 ### Community 34 - "Ob"
-Cohesion: 0.15
-Nodes (20): Bb(), d(), e(), Eb(), Fb(), Ia(), Ja(), lb() (+12 more)
+Cohesion: 0.22
+Nodes (14): Bb(), d(), e(), Eb(), Ja(), Ob(), g(), h() (+6 more)
 
 ### Community 35 - "Ob"
-Cohesion: 0.15
-Nodes (20): Bb(), d(), e(), Eb(), Fb(), Ia(), Ja(), lb() (+12 more)
+Cohesion: 0.22
+Nodes (14): Bb(), d(), e(), Eb(), Ja(), Ob(), g(), h() (+6 more)
 
 ### Community 36 - "ji"
-Cohesion: 0.11
-Nodes (5): ai(), ei(), hi(), ji(), Sh()
+Cohesion: 0.10
+Nodes (6): ai(), ei(), hi(), ji(), Sh(), Za()
 
 ### Community 37 - "ji"
-Cohesion: 0.11
-Nodes (5): ai(), ei(), hi(), ji(), Sh()
-
-### Community 38 - "music.js"
 Cohesion: 0.10
-Nodes (17): apiPromises, clock, controls, expand, fmt(), minimize, musicBar, musicBox (+9 more)
+Nodes (6): ai(), ei(), hi(), ji(), Sh(), Za()
 
-### Community 39 - "ocr-tables-detect.cjs"
+### Community 38 - "ocr-tables-detect.cjs"
 Cohesion: 0.15
 Nodes (11): assert, FakeCanvas, FakeContext, fs, horizontal(), ink(), makeFixture(), parseColor() (+3 more)
+
+### Community 39 - "background/llm.js"
+Cohesion: 0.26
+Nodes (19): answerContent(), answerQuestion(), assertSender(), cleanString(), createTimeoutSignal(), endpointForRequest(), error(), finalAnswer() (+11 more)
+
+### Community 40 - "J"
+Cohesion: 0.10
+Nodes (4): di(), I(), J(), Q()
+
+### Community 41 - "ocr-tables.js"
+Cohesion: 0.23
+Nodes (18): cellHasInk(), centerRun(), cleanCellText(), cropCell(), detectOcrTableGrids(), extractGrid(), extractOcrTables(), imageDataOf() (+10 more)
+
+### Community 42 - "J"
+Cohesion: 0.10
+Nodes (4): di(), I(), J(), Q()
+
+### Community 43 - "ref_node_path"
+Cohesion: 0.09
+Nodes (17): assert, fs, path, {pathToFileURL}, ROOT, vm, assert, path (+9 more)
 
 ### Community 44 - "llm.js"
 Cohesion: 0.26
@@ -286,25 +305,25 @@ Nodes (19): answerContent(), answerQuestion(), assertSender(), cleanString(), cr
 Cohesion: 0.11
 Nodes (4): assert, assert, fs, path
 
-### Community 46 - "console-ui.js"
-Cohesion: 0.12
-Nodes (18): closeMusicSettings(), musicDismiss, musicHeader, musicSettings, musicToggle, positionMusic(), resetOcrButton, resetOcrHint (+10 more)
+### Community 46 - "config.js"
+Cohesion: 0.25
+Nodes (12): actions, hooks, runAction(), runHook(), DEFAULTS, resetConfig(), save(), mountConsoleInner() (+4 more)
 
 ### Community 47 - "package.json"
-Cohesion: 0.15
-Nodes (15): devDependencies, daisyui@^5.8.0, tailwindcss@^4.3.5, @tailwindcss/cli@^4.3.5, private, scripts, build, check (+7 more)
+Cohesion: 0.13
+Nodes (17): devDependencies, daisyui@^5.8.0, tailwindcss@^4.3.5, @tailwindcss/cli@^4.3.5, private, scripts, build, check (+9 more)
 
 ### Community 48 - "ocr-recovery.cjs"
-Cohesion: 0.13
-Nodes (6): app, assert, fs, source, {test}, vm
+Cohesion: 0.12
+Nodes (9): assert, ensureLoaded(), fs, path, {pathToFileURL}, ROOT, setup(), {test} (+1 more)
 
 ### Community 49 - "lib.rs"
 Cohesion: 0.17
 Nodes (8): Buffers, color(), dimensions(), figures(), hsl(), MAX_BYTES, palette(), strips()
 
-### Community 50 - "ocr-tables.js"
-Cohesion: 0.23
-Nodes (18): cellHasInk(), centerRun(), cleanCellText(), cropCell(), detectOcrTableGrids(), extractGrid(), extractOcrTables(), imageDataOf() (+10 more)
+### Community 50 - "ocr-queue.js"
+Cohesion: 0.17
+Nodes (10): applyToContainer(), CHECK, COPY, PICTURE, renderOcrTable(), TEXT, PART_RE, RES_RE (+2 more)
 
 ### Community 51 - "Lh"
 Cohesion: 0.14
@@ -330,81 +349,105 @@ Nodes (14): Ab(), ac(), $b(), bc(), C(), cc(), dc(), Qb() (+6 more)
 Cohesion: 0.14
 Nodes (4): bi(), Lh(), Y(), Zh()
 
-### Community 57 - "llm.cjs"
+### Community 57 - "createOcrQueue"
+Cohesion: 0.33
+Nodes (15): createOcrQueue(), allChatUrls(), combinedFor(), enqueue(), finalizeGroup(), forceScan(), noteUrl(), partsFor() (+7 more)
+
+### Community 58 - "settings/llm-settings.js"
+Cohesion: 0.38
+Nodes (14): applyConfig(), clearKey(), endpointError(), init(), loadConfig(), resetKeyInput(), safeError(), saveConfig() (+6 more)
+
+### Community 59 - "cfg"
+Cohesion: 0.29
+Nodes (10): cfg, log(), initAntiBlock(), initEnterSend(), findSendTarget(), onEnterKey(), valueOf(), initImageCopy() (+2 more)
+
+### Community 60 - "entries/background.js"
+Cohesion: 0.30
+Nodes (11): extensionRoot, handle(), trusted(), appendJob(), ensureOffscreen(), handleOcrBackground(), inboxTail, offscreen() (+3 more)
+
+### Community 61 - "llm.cjs"
 Cohesion: 0.16
 Nodes (13): assert, childSender, context, fs, jsonResponse(), main(), pageSender, plain() (+5 more)
 
-### Community 58 - "source-first.cjs"
-Cohesion: 0.15
-Nodes (12): app, assert, canvas, cont, ctx, fs, message, other (+4 more)
-
-### Community 59 - "console-size.js"
-Cohesion: 0.24
-Nodes (10): finishSizeDrag(), grip, paintSizeDrag(), setConsoleSize(), sizeBar, sizeButtons, sizeHelp, sizeLimits() (+2 more)
-
-### Community 60 - "ai-panel.cjs"
-Cohesion: 0.29
-Nodes (6): assert, assertInViewport(), assertVisibleBounds(), BOT_PATHS, path, THEME_TOKENS
-
-### Community 61 - "bridge-secrets.cjs"
-Cohesion: 0.17
-Nodes (10): assert, context, fs, listeners, path, posted, source, stored (+2 more)
-
 ### Community 62 - "background.js"
-Cohesion: 0.36
-Nodes (9): appendJob(), ensureOffscreen(), extensionRoot, handle(), inboxTail, offscreen(), resetOcr(), trusted() (+1 more)
+Cohesion: 0.44
+Nodes (8): appendJob(), ensureOffscreen(), handle(), handleOcrBackground(), handleUpdatesBackground(), offscreen(), resetOcr(), validateImageUrl()
 
 ### Community 63 - "offscreen.js"
 Cohesion: 0.38
 Nodes (9): cache, dispose(), enqueue(), inFlight, pool(), remember(), run(), status() (+1 more)
 
-### Community 66 - "theme-modes.cjs"
-Cohesion: 0.25
-Nodes (4): assert, flushAndReload(), fs, openPanel()
+### Community 64 - "$a"
+Cohesion: 0.24
+Nodes (3): $a(), h(), ya()
 
-### Community 71 - "ref_node_path"
-Cohesion: 0.12
-Nodes (13): assert, path, assert, path, ROOT, assert, fs, path (+5 more)
+### Community 65 - "$a"
+Cohesion: 0.24
+Nodes (3): $a(), h(), ya()
 
-### Community 72 - "dashboard-theme.js"
-Cohesion: 0.46
-Nodes (7): applyDashboardTheme(), checkThemeClock(), DISCORD_LIGHT, effectiveThemeMode(), imagePaletteMode(), isDiscordPalette(), syncThemeMode()
+### Community 66 - "rust-parity.cjs"
+Cohesion: 0.15
+Nodes (7): assert, fs, path, {pathToFileURL}, {performance}, ROOT, vm
 
-### Community 73 - "panel-layout.js"
+### Community 68 - "createOcrPipeline"
 Cohesion: 0.32
-Nodes (7): companionOrder, layoutCompanions(), motions, performCompanionLayout(), previousPositions, reducedMotion, setStyle()
+Nodes (7): jsComputeStripChunks(), jsExtractFigures(), jsPreprocessPixels(), createOcrPipeline(), buildResult(), ocrPipeline(), recognizeStrips()
 
-### Community 74 - "Patch"
-Cohesion: 0.22
-Nodes (10): asReplacer(), occurrences(), Patch, preview(), replaceOnce(), buildOcrEngine(), extensionRuntime(), rustKernels() (+2 more)
+### Community 70 - "BYOK short-answer assistant — completed"
+Cohesion: 0.17
+Nodes (11): Architecture decided, BYOK short-answer assistant — completed, Critical security issue to fix BEFORE storing a key, Current completion status, Current status (supersedes the checkpoint below), Historical checkpoint — retained for context only, Live DOM verified through Browser MCP, Prior completed UI work (preserve) (+3 more)
+
+### Community 71 - "ref_node_fs"
+Cohesion: 0.08
+Nodes (19): fs, assert, path, assert, fs, assert, fs, assert (+11 more)
+
+### Community 72 - "bridge-secrets.cjs"
+Cohesion: 0.17
+Nodes (10): assert, context, fs, listeners, path, posted, source, stored (+2 more)
+
+### Community 73 - "fidelity.cjs"
+Cohesion: 0.18
+Nodes (10): assert, canvas, exact, fiberSrc, fs, message, owner, path (+2 more)
+
+### Community 74 - "architecture-boundaries.cjs"
+Cohesion: 0.18
+Nodes (9): assert, CORE_DIR, FEATURES_DIR, fs, path, ROOT, SRC, violations (+1 more)
 
 ### Community 75 - "extension/auto-answer.js"
 Cohesion: 0.67
 Nodes (6): answer(), firstMessageContext(), messageHints(), mount(), questionText(), snapshot()
 
-### Community 76 - "source/auto-answer.js"
+### Community 76 - "page/index.js"
+Cohesion: 0.33
+Nodes (8): registerHook(), tgHtml(), closeHub(), hubAlive(), initOcrRuntime(), mountOcrUI(), renderStatusFn(), OCR_BUBBLE_CSS
+
+### Community 77 - "offscreen/offscreen.js"
+Cohesion: 0.38
+Nodes (9): cache, dispose(), enqueue(), inFlight, pool(), remember(), run(), status() (+1 more)
+
+### Community 78 - "source-first/index.js"
+Cohesion: 0.56
+Nodes (7): CONT_SEL, containers(), latexSourceOf(), originalResult(), texCandidates(), urlOfContainer(), initSourceFirstRuntime()
+
+### Community 81 - "theme-modes.cjs"
+Cohesion: 0.25
+Nodes (4): assert, flushAndReload(), fs, openPanel()
+
+### Community 82 - "video-csp.cjs"
+Cohesion: 0.25
+Nodes (6): assert, forge, fs, https, localForge, path
+
+### Community 83 - "ai-panel.cjs"
+Cohesion: 0.29
+Nodes (6): assert, assertInViewport(), assertVisibleBounds(), BOT_PATHS, path, THEME_TOKENS
+
+### Community 84 - "panel/auto-answer.js"
 Cohesion: 0.67
 Nodes (6): answer(), firstMessageContext(), messageHints(), mount(), questionText(), snapshot()
 
-### Community 77 - "theme-transfer.js"
-Cohesion: 0.33
-Nodes (3): colors, ranges, themeKeys
-
-### Community 78 - "auto-answer.cjs"
+### Community 85 - "auto-answer.cjs"
 Cohesion: 0.53
 Nodes (5): assert, main(), path, pause(), waitFor()
-
-### Community 83 - "ocr-fidelity.js"
-Cohesion: 0.53
-Nodes (5): emojiSignature(), notoEmojiReferences, protectGlyphs(), recognizeEmoji(), repairOcrText()
-
-### Community 84 - "text-source.js"
-Cohesion: 0.70
-Nodes (4): latexSourceOf(), originalResult(), recoverOriginals(), texCandidates()
-
-### Community 85 - "updates.cjs"
-Cohesion: 0.40
-Nodes (3): ambiguous, assert, hostile
 
 ### Community 86 - "update-release.js"
 Cohesion: 1.00
@@ -414,49 +457,53 @@ Nodes (3): compare(), select(), version()
 Cohesion: 0.83
 Nodes (3): checkRelease(), downloadState(), startDownload()
 
-### Community 88 - "nav-icons.js"
-Cohesion: 1.00
-Nodes (3): centerIcons(), scan(), start()
+### Community 88 - "ocr-fidelity.js"
+Cohesion: 0.53
+Nodes (5): emojiSignature(), notoEmojiReferences, protectGlyphs(), recognizeEmoji(), repairOcrText()
 
 ### Community 89 - "build.mjs"
-Cohesion: 0.19
-Nodes (12): buildConsoleCss(), ctx, engine, {engineSource, features}, {version}, copy(), readBase64(), readText() (+4 more)
+Cohesion: 0.21
+Nodes (13): buildConsoleCss(), copyStaticSources(), {version}, bundleEsm(), visit(), parseSpecifiers(), transformModule(), copy() (+5 more)
 
-### Community 98 - "ocr-labels.cjs"
-Cohesion: 0.15
-Nodes (11): CHECK, COPY, label(), ocrToolbar(), PICTURE, TEXT, assert, fs (+3 more)
+### Community 90 - "ocr-emoji-pool.cjs"
+Cohesion: 0.33
+Nodes (5): assert, font, fs, pool, source
 
-### Community 113 - "video-csp.cjs"
-Cohesion: 0.25
-Nodes (6): assert, forge, fs, https, localForge, path
-
-### Community 114 - "ai-preview.cjs"
+### Community 91 - "ai-preview.cjs"
 Cohesion: 0.50
 Nodes (4): assert, path, pause(), waitFor()
 
-### Community 115 - "ocr-core.mjs"
+### Community 92 - "updates.cjs"
+Cohesion: 0.40
+Nodes (3): ambiguous, assert, hostile
+
+### Community 95 - "updates/update-release.js"
+Cohesion: 1.00
+Nodes (3): compare(), select(), version()
+
+### Community 96 - "updates/updates.js"
 Cohesion: 0.83
-Nodes (3): buildOcrCore(), originalCoordinates(), textFidelity()
+Nodes (3): checkRelease(), downloadState(), startDownload()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `rc_kernels`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 861 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 850 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `F()` connect `i` to `Ob`, `Ob`, `Nb`, `Nb`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **What connects `rc_kernels` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `i` be split into smaller, more focused modules?**
   _Cohesion score 0.06225520511234797 - nodes in this community are weakly interconnected._
-- **Why does `X()` connect `X` to `$a`, `ji`, `J`, `z`, `tesseract-core.wasm.js`, `L`, `Lh`, `O`, `ii`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Should `index.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.11333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `launchExtension()` connect `browser.cjs` to `theme-modes.cjs`, `ref_node_path`, `music.cjs`, `auto-answer.cjs`, `video-csp.cjs`, `ai-preview.cjs`, `updates.cjs`, `ref_node_fs`, `ai-panel.cjs`, `rust-parity.cjs`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `L()` connect `L` to `tesseract-core-simd-lstm.wasm.js`, `V`, `J`, `O`, `Lh`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `i` be split into smaller, more focused modules?**
   _Cohesion score 0.07603603603603604 - nodes in this community are weakly interconnected._
+- **Why does `L()` connect `L` to `J`, `tesseract-core-simd.wasm.js`, `X`, `Lh`, `O`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Should `tesseract-core-lstm.wasm.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.06370543541788427 - nodes in this community are weakly interconnected._
