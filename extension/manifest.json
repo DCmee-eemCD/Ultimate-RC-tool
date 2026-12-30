@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ultimate RC tools",
-  "version": "4.6.0",
+  "version": "5.0.0",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -12,7 +12,7 @@
   "minimum_chrome_version": "116",
   "options_page": "llm-settings.html",
   "web_accessible_resources": [{
-    "resources": ["llm-settings.html", "llm-endpoint.js", "llm-settings.js", "llm-settings.css", "console.css"],
+    "resources": ["llm-settings.html", "llm-endpoint.js", "llm-settings.js", "llm-settings.css", "settings-backup.html", "settings-backup.js", "settings-backup.css", "console.css"],
     "matches": ["https://fsc-edunext.fpt.edu.vn/*"]
   }],
   "permissions": [

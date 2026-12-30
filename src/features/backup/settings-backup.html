@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xuất và nhập toàn bộ cài đặt Ultimate RC tools dưới dạng JSON, kèm cấu hình và khóa API AI.">
+  <title>Sao lưu cài đặt · Ultimate RC</title>
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="settings-backup.css">
+</head>
+<body class="w">
+  <main class="backup-shell" aria-labelledby="backup-title">
+    <section class="backup-card">
+      <header class="backup-header">
+        <h1 id="backup-title">Sao lưu cài đặt</h1>
+        <p class="backup-brand">Ultimate RC</p>
+        <p class="backup-intro">Xuất hoặc khôi phục toàn bộ cài đặt tiện ích khi cập nhật thủ công từ GitHub.</p>
+      </header>
+      <div class="row2 backup-actions">
+        <button id="backup-export" class="ui-btn ui-btn-sm sm fl" type="button">Xuất cài đặt</button>
+        <button id="backup-import" class="ui-btn ui-btn-sm sm fl" type="button">Nhập cài đặt</button>
+      </div>
+      <input type="file" id="backup-file" accept="application/json,.json" hidden>
+      <p class="backup-note">Gồm toàn bộ cài đặt, giao diện, ảnh/video nền, link nhạc và cấu hình AI (kèm khóa API). Giữ tệp cẩn thận, không chia sẻ công khai.</p>
+      <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="settings-backup.js"></script>
+</body>
+</html>

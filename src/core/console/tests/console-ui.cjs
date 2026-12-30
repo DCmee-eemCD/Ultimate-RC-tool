@@ -51,7 +51,7 @@ const {ROOT: root, launchExtension} = require('../../../../tests/lib/browser.cjs
         assert.equal(await p.locator('#rc-kit [data-k="sourceFirst"]').isChecked(),true);
         await p.screenshot({path:path.join(root,'.transfer','console-custom-size.png'),animations:'disabled'});
         const tabs=p.locator('#rc-kit [role="tab"]'), body=p.locator('#rc-kit .body');
-        assert.equal(await tabs.count(),3);
+        assert.equal(await tabs.count(),4);
         const musicToggle = p.locator('#rc-kit #rc-music-toggle');
         await musicToggle.click();
         assert.equal(await p.locator('#rc-kit #rc-music-url').isVisible(), true);
@@ -83,11 +83,21 @@ const {ROOT: root, launchExtension} = require('../../../../tests/lib/browser.cjs
         const offset=await body.evaluate(e=>e.scrollTop);
         await tabs.nth(2).click(); assert.equal(await body.evaluate(e=>e.scrollTop),0);
         await tabs.nth(0).click(); assert.equal(await body.evaluate(e=>e.scrollTop),offset);
+        const licenseTab = p.locator('#rc-kit [data-tab="license"]');
+        assert.equal((await licenseTab.textContent()).trim(), 'ToS');
+        await licenseTab.click();
+        const licensePanel = p.locator('#rc-kit .sec[data-sec="license"]');
+        assert.equal(await licensePanel.isVisible(), true);
+        const licenseText = await licensePanel.textContent();
+        assert.ok(licenseText.includes('Không phải công cụ gian lận'));
+        assert.ok(licenseText.includes('Miễn trừ trách nhiệm'));
+        assert.ok(licenseText.includes('bảo mật'));
+        assert.ok(licenseText.includes('GPL-3.0'));
         await body.evaluate(e=>e.scrollTop=0);
         for(const mode of ['dark','light']) {
             await tabs.nth(0).click();
             await p.locator('#rc-kit [data-theme-mode="'+mode+'"]').click();
-            for(const key of ['theme','feat','ocr']) {
+            for(const key of ['theme','feat','ocr','license']) {
                 await p.locator('#rc-kit [data-tab="'+key+'"]').click();
                 await body.evaluate(e=>e.scrollTop=0);
                 await p.screenshot({path:path.join(root,'.transfer','console-'+mode+'-'+key+'.png'),animations:'disabled'});

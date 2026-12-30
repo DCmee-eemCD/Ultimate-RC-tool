@@ -41,7 +41,8 @@
       await valuesPromise;
       // Fresh snapshot also covers changes that arrived before the handshake.
       const values=await chrome.storage.local.get(null);initialized=true;
-      send({rcExtension:'init',values:publicValues(values)});return;
+      const backupUrl=chrome.runtime.getURL?.('settings-backup.html')||'';
+      send({rcExtension:'init',values:publicValues(values),backupUrl});return;
     }
     if(m?.rcExtension!=='request' || !Number.isInteger(m.id))return;
     try{

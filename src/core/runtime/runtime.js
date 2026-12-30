@@ -69,6 +69,7 @@
   const timer=setInterval(hello,100);
   const onInit=e=>{
     if(e.source!==window || e.origin!==location.origin || e.data?.rcExtension!=='init')return;
+    RC.backupFrameUrl=typeof e.data.backupUrl==='string'?e.data.backupUrl:'';
     Object.assign(cache,e.data.values); clearInterval(timer); window.removeEventListener('message',onInit); resolveReady();
   };
   window.addEventListener('message',onInit); hello();

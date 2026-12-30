@@ -395,12 +395,62 @@ async function main() {
     assert.equal(await page.evaluate(() => __rcFixture.submits), beforeSkippedSubmits, 'media-only messages must be skipped');
     assert.equal((await calls()).length, beforeOkCalls, 'media-only messages must not call the LLM');
 
+    // Startup/loading placeholders and debug-ID-only bubbles (before canvas or
+    // OCR renders) must never trigger an immediate "ok".
+    await page.evaluate(() => {
+      const message = document.createElement('div');
+      message.className = 'message-container message-assistant';
+      message.innerHTML =
+        '<div style="font-family: monospace">6a601cbb305ad0b0a0dec1ac</div>' +
+        '<div style="font-family: monospace">3ea3f3de-f50b-4ad8-b54b-8783565789cb</div>';
+      document.querySelector('.chat-messages').append(message);
+    });
+    await pause(1800);
+    assert.equal(await page.evaluate(() => __rcFixture.submits), beforeSkippedSubmits, 'debug-ID-only bubble must not trigger OK');
+    await appendBotMessage({text: 'Đang suy nghĩ...'});
+    await pause(1800);
+    assert.equal(await page.evaluate(() => __rcFixture.submits), beforeSkippedSubmits, 'loading placeholder must not trigger OK');
+
+    // A pending OCR message with a visible canvas must wait, then send "ok"
+    // once OCR hides the canvas container and injects non-question text (even
+    // if it ends with a readiness prompt and includes fidelity note / debug IDs).
+    await page.evaluate(() => {
+      const message = document.createElement('div');
+      message.id = 'ocr-non-question';
+      message.className = 'message-container message-assistant';
+      message.innerHTML =
+        '<div data-testid="chat-canvas-container"><canvas width="200" height="40"></canvas></div>' +
+        '<div style="font-family: monospace">6a601cbb305ad0b0a0dec1ac</div>';
+      document.querySelector('.chat-messages').append(message);
+    });
+    await pause(1800);
+    assert.equal(await page.evaluate(() => __rcFixture.submits), beforeSkippedSubmits, 'visible pending-OCR canvas must block OK');
+    await page.evaluate(() => {
+      const message = document.getElementById('ocr-non-question');
+      const canvasContainer = message.querySelector('[data-testid="chat-canvas-container"]');
+      canvasContainer.setAttribute('data-rc-hidden', '1');
+      canvasContainer.style.display = 'none';
+      const ocr = document.createElement('div');
+      ocr.className = 'rc-ocr-text';
+      ocr.innerHTML =
+        '<div class="rc-ocr-body">' +
+          '<div class="rc-seg-text">In this lesson, students learn about tourism.</div>' +
+          '<div class="rc-seg-text">Are you ready to move on to the next part? 🚀</div>' +
+        '</div>' +
+        '<div class="rc-ocr-bar"><small class="rc-fidelity-note">Ký hiệu chưa đọc chắc: giữ ảnh; Copy có đánh dấu.</small></div>';
+      canvasContainer.after(ocr);
+    });
+    await waitFor(async () => (await page.evaluate(() => __rcFixture.submits)) === beforeSkippedSubmits + 1, 'OCR non-question readiness prompt OK submit');
+    assert.equal((await calls()).length, beforeOkCalls, 'OCR non-question OK must not call the LLM');
+    assert.equal((await submittedValues()).at(-1), 'ok');
+    const afterOcrOkSubmits = beforeSkippedSubmits + 1;
+
     // Turning automation off prevents acknowledgement of later plain messages.
     await auto.click();
     assert.equal(await auto.getAttribute('aria-pressed'), 'false');
     await appendBotMessage({text: 'Automation is disabled for this message.'});
     await pause(1800);
-    assert.equal(await page.evaluate(() => __rcFixture.submits), beforeSkippedSubmits, 'disabled automation must skip automatic OK');
+    assert.equal(await page.evaluate(() => __rcFixture.submits), afterOcrOkSubmits, 'disabled automation must skip automatic OK');
     assert.equal((await calls()).length, beforeOkCalls, 'disabled automation must not call the LLM');
     assert.equal(await editor.inputValue(), '');
 

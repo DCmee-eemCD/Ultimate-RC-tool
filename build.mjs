@@ -36,6 +36,9 @@ async function copyStaticSources() {
     ['src/features/updates/updates.html', 'extension/updates.html'],
     ['src/features/updates/updates.js', 'extension/updates.js'],
     ['src/features/updates/updates.css', 'extension/updates.css'],
+    ['src/features/backup/settings-backup.html', 'extension/settings-backup.html'],
+    ['src/features/backup/settings-backup.js', 'extension/settings-backup.js'],
+    ['src/features/backup/settings-backup.css', 'extension/settings-backup.css'],
   ];
   await Promise.all(files.map(([from, to]) => copy(from, to)));
 }

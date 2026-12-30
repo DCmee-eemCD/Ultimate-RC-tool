@@ -8,7 +8,9 @@
 @import "../../features/music/music.css";
 @import "../../features/command/command.css";
 @import "../../features/updates/update-trigger.css";
+@import "../../features/backup/backup.css";
 @import "../../features/theme/theme-controls.css";
+@import "../../features/license/license.css";
 @plugin "daisyui" {
   themes: false;
   include: button, input, select, tooltip;

@@ -1,0 +1,39 @@
+/* Scoped styles for the Vietnamese ToS & GPL-3.0 license tab. */
+.w .sec[data-sec="license"] .rc-license-text {
+  margin: 0 0 8px;
+  color: var(--fg);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.w .sec[data-sec="license"] .rc-license-text:last-child {
+  margin-bottom: 0;
+}
+.w .sec[data-sec="license"] .rc-license-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg);
+}
+.w .sec[data-sec="license"] .rc-license-warn {
+  padding: 10px 12px;
+  border-left: 3px solid var(--acc);
+  background: var(--surface);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.w .sec[data-sec="license"] .rc-license-link {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.w .sec[data-sec="license"] .rc-license-meta {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--mut);
+}

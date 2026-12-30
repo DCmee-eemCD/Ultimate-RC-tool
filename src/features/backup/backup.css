@@ -1,0 +1,9 @@
+/* Embedded full-settings backup iframe inside the Console Utilities tab. */
+.w .rc-backup-frame {
+  display: block;
+  width: 100%;
+  height: 112px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}

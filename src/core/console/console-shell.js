@@ -1,4 +1,4 @@
-// Main settings console shell (#rc-kit shadow DOM), 3-tab navigation, resize controls,
+// Main settings console shell (#rc-kit shadow DOM), 4-tab navigation, resize controls,
 // companion layout coordinator, and clean registration hooks for features.
 import {cfg, save, resetConfig} from '../config/config.js';
 import {log, toast, paintRange} from '../utils/dom.js';
@@ -14,6 +14,7 @@ const TAB_INFO = {
   theme: ['Giao diện', 'Giao diện', 'Cài đặt màu sắc và kiểu hiển thị.', '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M10 10v11"/>'],
   feat: ['Tiện ích', 'Tiện ích', 'Cài đặt nhập liệu, sao chép và gửi câu trả lời.', '<path d="m13 3-9 11h7l-1 7 10-12h-7z"/>'],
   ocr: ['Văn bản', 'Văn bản', 'Cài đặt sao chép văn bản và nhận dạng chữ trong ảnh.', '<path d="M5 4h14M12 4v16M8 20h8"/>'],
+  license: ['ToS', 'ToS', 'Điều khoản sử dụng (ToS), mục đích, miễn trừ trách nhiệm và giấy phép GPL-3.0.', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'],
 };
 
 const KIT_CSS = `
@@ -121,11 +122,13 @@ function mountConsoleInner(mountFeatures) {
       <button type="button" class="tab" id="rc-tab-theme" data-tab="theme" role="tab"></button>
       <button type="button" class="tab" id="rc-tab-feat" data-tab="feat" role="tab"></button>
       <button type="button" class="tab" id="rc-tab-ocr" data-tab="ocr" role="tab"></button>
+      <button type="button" class="tab" id="rc-tab-license" data-tab="license" role="tab"></button>
     </div>
     <div class="body">
       <div class="sec" hidden data-sec="theme" role="tabpanel" aria-labelledby="rc-tab-theme"></div>
       <div class="sec" hidden data-sec="feat" role="tabpanel" aria-labelledby="rc-tab-feat"></div>
       <div class="sec" hidden data-sec="ocr" role="tabpanel" aria-labelledby="rc-tab-ocr"></div>
+      <div class="sec" hidden data-sec="license" role="tabpanel" aria-labelledby="rc-tab-license"></div>
     </div>
     <div class="ft"><span>Mở/đóng: <kbd>Alt</kbd>+<kbd>C</kbd> · Đóng: <kbd>Esc</kbd></span><button class="sm" id="rk-reset">Đặt lại</button></div>
   </div>

@@ -461,12 +461,60 @@
             const letters = (t.match(/[\p{L}\p{N}]/gu) || []).length;
             return letters === 0 || letters / Array.from(t).length < 0.5;
         };
-        const iconPart = (range, y0, y1) => {
-            const x0 = Math.max(0, range.x0 - 3 * scale);
-            const x1 = Math.min(W, range.x1 + 3 * scale);
+        const makeBackgroundTransparent = canvas => {
+            const w = canvas.width, h = canvas.height;
+            if (w < 2 || h < 2) return;
+            const iconCtx = canvas.getContext('2d', { willReadFrequently: true });
+            const imgData = iconCtx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const cornerIdx = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
+            const corners = cornerIdx.map(i => [d[i], d[i + 1], d[i + 2]]);
+            const med = [0, 1, 2].map(ch => {
+                const vals = corners.map(c => c[ch]).sort((a, b) => a - b);
+                return Math.round((vals[1] + vals[2]) / 2);
+            });
+            const [bgR, bgG, bgB] = med;
+            const uniformCorners = corners.filter(([r, g, b]) =>
+                (r > 220 && g > 220 && b > 220) ||
+                Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB) <= 30
+            ).length;
+            if (uniformCorners < 3) return;
+            const visited = new Uint8Array(w * h);
+            const queue = new Int32Array(w * h);
+            let head = 0, tail = 0;
+            const tryPush = (x, y) => {
+                const p = y * w + x;
+                if (visited[p]) return;
+                visited[p] = 1;
+                const i = p * 4;
+                if (Math.abs(d[i] - bgR) + Math.abs(d[i + 1] - bgG) + Math.abs(d[i + 2] - bgB) <= 45) {
+                    d[i + 3] = 0;
+                    queue[tail++] = p;
+                }
+            };
+            for (let x = 0; x < w; x++) { tryPush(x, 0); tryPush(x, h - 1); }
+            for (let y = 1; y < h - 1; y++) { tryPush(0, y); tryPush(w - 1, y); }
+            while (head < tail) {
+                const p = queue[head++];
+                const x = p % w, y = (p - x) / w;
+                if (x > 0) tryPush(x - 1, y);
+                if (x + 1 < w) tryPush(x + 1, y);
+                if (y > 0) tryPush(x, y - 1);
+                if (y + 1 < h) tryPush(x, y + 1);
+            }
+            iconCtx.putImageData(imgData, 0, 0);
+        };
+        const cropRange = (range, y0, y1, bounds) => {
+            const minX = bounds ? bounds.minX : 0;
+            const maxX = bounds ? bounds.maxX : W;
+            const x0 = Math.max(minX, range.x0 - 3 * scale);
+            const x1 = Math.min(maxX, range.x1 + 3 * scale);
             const icon = document.createElement('canvas');
-            icon.width = x1 - x0; icon.height = y1 - y0;
+            icon.width = Math.max(1, x1 - x0); icon.height = Math.max(1, y1 - y0);
             icon.getContext('2d').drawImage(orig, x0, y0, icon.width, icon.height, 0, 0, icon.width, icon.height);
+            return { x0, icon };
+        };
+        const matchEmoji = icon => {
             let emoji = recognizeEmoji(icon);
             // OCR enlarges screenshots before locating words. Interpolation
             // can distort a tiny glyph's color bins; retry its native size
@@ -478,8 +526,63 @@
                 native.getContext('2d').drawImage(icon, 0, 0, native.width, native.height);
                 emoji = recognizeEmoji(native);
             }
+            return emoji;
+        };
+        const iconPart = (range, y0, y1, bounds) => {
+            const { x0, icon } = cropRange(range, y0, y1, bounds);
+            const emoji = matchEmoji(icon);
             if (emoji) return { x: x0, type: 'text', text: emoji };
+            makeBackgroundTransparent(icon);
             return { x: x0, type: 'icon', src: icon.toDataURL('image/png'), w: icon.width / scale, h: icon.height / scale };
+        };
+        const splitEmojiRanges = (rawRanges, columns, lineH, y0, y1) => {
+            const maxSingle = Math.max(1.35 * lineH, 28 * scale);
+            const minPart = Math.max(0.45 * lineH, 8 * scale);
+            const maxDensity = Math.max(2 * scale, Math.floor(lineH * 0.15));
+            const trimRange = (x0, x1) => {
+                while (x0 <= x1 && columns[x0] < scale) x0++;
+                while (x1 >= x0 && columns[x1] < scale) x1--;
+                return x0 <= x1 ? { x0, x1 } : null;
+            };
+            const splitOne = r => {
+                const width = r.x1 - r.x0 + 1;
+                if (width <= maxSingle) return [r];
+                const lo = Math.ceil(r.x0 + minPart);
+                const hi = Math.floor(r.x1 - minPart);
+                if (hi < lo) return [r];
+                const target = r.x0 + lineH;
+                let bestX = -1, bestDensity = Infinity, bestDist = Infinity;
+                for (let x = lo; x <= hi; x++) {
+                    const dens = columns[x];
+                    const dist = Math.abs(x - target);
+                    if (dens < bestDensity || (dens === bestDensity && dist < bestDist)) {
+                        bestDensity = dens; bestDist = dist; bestX = x;
+                    }
+                }
+                if (bestX < 0 || bestDensity > maxDensity) return [r];
+                const left = trimRange(r.x0, bestX - 1);
+                const right = trimRange(bestX + 1, r.x1);
+                if (!left || !right) return [r];
+                return [...splitOne(left), ...splitOne(right)];
+            };
+            const out = [];
+            for (const r of rawRanges) {
+                const width = r.x1 - r.x0 + 1;
+                if (width <= maxSingle) {
+                    if (r.x1 - r.x0 <= 48 * scale) out.push(r);
+                    continue;
+                }
+                if (width > 160 * scale) continue;
+                const pieces = splitOne(r);
+                if (pieces.length >= 2 && pieces.every(p => p.x1 - p.x0 <= 48 * scale && p.x1 - p.x0 + 1 >= minPart)) {
+                    if (r.x1 - r.x0 <= 48 * scale || pieces.some((p, i) => matchEmoji(cropRange(p, y0, y1, { minX: i > 0 ? Math.ceil((pieces[i - 1].x1 + p.x0) / 2) : 0, maxX: i + 1 < pieces.length ? Math.floor((p.x1 + pieces[i + 1].x0) / 2) + 1 : W }).icon))) {
+                        out.push(...pieces);
+                    }
+                } else if (r.x1 - r.x0 <= 48 * scale) {
+                    out.push(r);
+                }
+            }
+            return out;
         };
         for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) {
             l.text = repairOcrText(l.text);
@@ -512,13 +615,15 @@
             }
             // A colored heading is not a glyph, but must not disable recovery
             // of a separate emoji elsewhere on the same line.
-            ranges = ranges.filter(r => r.x1 - r.x0 <= 48 * scale);
+            const lineH = Math.max(1, bb.y1 - bb.y0);
+            ranges = splitEmojiRanges(ranges, columns, lineH, y0, y1);
             if (!ranges.length || !l.words?.length) {
                 continue;
             }
             const words = l.words.filter(w => w.bbox).slice().sort((a, b) => a.bbox.x0 - b.bbox.x0);
             const parts = [];
             const used = new Set();
+            const emittedIcon = new Set();
             const addText = value => {
                 const t = String(value || '').trim();
                 if (!t) return;
@@ -526,10 +631,15 @@
                 if (last?.type === 'text') last.text += ' ' + t;
                 else parts.push({ type: 'text', text: t });
             };
+            const rangeBounds = index => ({
+                minX: index > 0 ? Math.ceil((ranges[index - 1].x1 + ranges[index].x0) / 2) : 0,
+                maxX: index + 1 < ranges.length ? Math.floor((ranges[index].x1 + ranges[index + 1].x0) / 2) + 1 : W,
+            });
             const addIcon = index => {
                 if (used.has(index)) return;
                 used.add(index);
-                parts.push(iconPart(ranges[index], y0, y1));
+                emittedIcon.add(index);
+                parts.push(iconPart(ranges[index], y0, y1, rangeBounds(index)));
             };
             let nextRange = 0;
             for (const word of words) {
@@ -542,19 +652,29 @@
                 }
                 const overlap = overlaps.reduce((n, i) => n + Math.max(0,
                     Math.min(ranges[i].x1, word.bbox.x1) - Math.max(ranges[i].x0, word.bbox.x0)), 0);
+                const unused = overlaps.filter(i => !used.has(i));
+                const unusedOverlap = unused.reduce((n, i) => n + Math.max(0,
+                    Math.min(ranges[i].x1, word.bbox.x1) - Math.max(ranges[i].x0, word.bbox.x0)), 0);
                 const wordWidth = Math.max(1, word.bbox.x1 - word.bbox.x0);
-                const glyphToken = Array.from(String(word.text || '').trim()).length <= 2 && overlap >= wordWidth * 0.35;
+                const glyphToken = Array.from(String(word.text || '').trim()).length <= 2 && unusedOverlap >= wordWidth * 0.35;
                 if (/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u.test(word.text || '')) {
                     overlaps.forEach(i => used.add(i));
                     addText(word.text);
                 } else if (overlaps.length && glyphNoise(word.text)) overlaps.forEach(addIcon);
-                else if (glyphToken && overlaps.length && overlaps.every(i => !used.has(i))) {
-                    const candidates = overlaps.map(i => iconPart(ranges[i], y0, y1));
-                    overlaps.forEach(i => used.add(i));
+                else if (glyphToken && unused.length) {
+                    const candidates = unused.map(i => iconPart(ranges[i], y0, y1, rangeBounds(i)));
+                    unused.forEach(i => used.add(i));
                     // Short colored words ("Go", "a", "2") are still words.
                     // Replace letter-like OCR only when the pixels match an emoji.
-                    if (candidates.every(part => part.type === 'text')) parts.push(...candidates);
-                    else addText(word.text);
+                    if (candidates.every(part => part.type === 'text')) {
+                        unused.forEach(i => emittedIcon.add(i));
+                        parts.push(...candidates);
+                    } else addText(word.text);
+                } else if (overlaps.length && overlaps.every(i => emittedIcon.has(i)) &&
+                    overlap >= wordWidth * 0.35 && Array.from(String(word.text || '').trim()).length <= 3) {
+                    // These pixels were already emitted as an emoji/icon; drop
+                    // short overlapping OCR hallucinations such as "of".
+                    overlaps.forEach(i => used.add(i));
                 } else {
                     // These pixels belong to selectable text already emitted.
                     // Do not append them again as an unclaimed inline image.
@@ -985,7 +1105,7 @@ const { createOcrPipeline } = __m1;
   await RC.ready;
   const kernels = await RCWasm.ready;
   RC.pixelBackend = kernels ? 'rust' : 'javascript';
-  const HUB_VER = "4.6.0";
+  const HUB_VER = "5.0.0";
   const log = (...a) => console.log('%c[RC]', 'color:#f59e0b', ...a);
 
   const {ocrPipeline} = createOcrPipeline({

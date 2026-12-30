@@ -231,6 +231,9 @@ ${extraCss}`;
             html body #lesson-sidebar .w-lesson-item--active { background-color:${actBg} !important; }`;
   }
 
+  const afterCss = runHook('theme:pageCssAfter').filter(Boolean).join('\n');
+  if (afterCss) css += '\n' + afterCss;
+
   // Publish once to legacy style element, then exclusively via adopted stylesheet.
   if (!RC.themeSheet) styleEl.textContent = css;
   if (!RC.themeSheet) {

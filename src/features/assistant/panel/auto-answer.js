@@ -62,6 +62,22 @@
     return clone.textContent.replace(/^\s*Câu hỏi\s*:?\s*/i, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n/g, '\n\n').trim();
   }
 
+  const DEBUG_ID_LINE = /^\s*(?:[0-9a-f]{24}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$/i;
+  const LOADING_TEXT = /^(?:[.…·•\s]+|(?:loading|thinking|typing|generating|connecting|please wait|đang tải|đang suy nghĩ|đang trả lời|đang xử lý|đang khởi tạo|đang kết nối)[.…!\s]*)$/i;
+  const READINESS_PROMPT = /(?:^|[\n.!?])\s*(?:(?:are\s+you\s+)?ready\s+to\s+(?:move\s+on|continue|proceed|start|begin|try|go\s+on)\b[^.!?\n]*[.!?？]?|(?:shall\s+we|would\s+you\s+like\s+to|do\s+you\s+want\s+to|can\s+we)\s+(?:move\s+on|continue|proceed|start|begin|go\s+on)\b[^.!?\n]*[.!?？]?|(?:bạn|em|các\s+bạn)\s+(?:đã\s+)?sẵn\s+sàng\b[^.!?\n]*[.!?？]?|(?:chúng\s+ta|mình)\s+(?:bắt\s+đầu|tiếp\s+tục|chuyển\s+sang)\b[^.!?\n]*[.!?？]?)/giu;
+  const EXERCISE_PROMPT = /\b(?:answer|trả\s+lời)\s*:\s*\[|\buse\s+this\s+answer\s+format\b|\b(?:calculate|solve|find|determine)\b|(?:câu\s+hỏi|bao\s+nhiêu|tại\s+sao|vì\s+sao|thế\s+nào|hay\s+không|đúng\s+không|hãy\s+tính|hãy\s+giải)/iu;
+  const GENERAL_QUESTION = /[?？]|(?:^|[.!\n]\s*)(?:who|what|when|where|why|how|which|can|could|would|will|do|does|did|is|are)\b/iu;
+
+  function isQuestionText(text) {
+    if (EXERCISE_PROMPT.test(text)) return true;
+    const withoutReadiness = text.replace(READINESS_PROMPT, '').trim();
+    return GENERAL_QUESTION.test(withoutReadiness);
+  }
+
+  function stripDebugIds(text) {
+    return text.split('\n').filter(line => !DEBUG_ID_LINE.test(line)).join('\n').replace(/\n\s*\n\s*\n/g, '\n\n').trim();
+  }
+
   function messageHints(message, includeQuestion = false) {
     // Read only the current bot message: feedback can be above or below the
     // repeated question, with multiple hints or without an explicit hint label.
@@ -75,8 +91,8 @@
       if (el.hidden || style.display === 'none' || style.visibility === 'hidden') copies[index].remove();
     });
     if (!includeQuestion) clone.querySelectorAll('.exercise-question-block, .rc-qbox').forEach(el => el.remove());
-    clone.querySelectorAll('button, [role="button"], textarea, input, select, time, img, canvas').forEach(el => el.remove());
-    return questionText(clone);
+    clone.querySelectorAll('button, [role="button"], textarea, input, select, time, img, canvas, .rc-ocr-bar, .rc-fidelity-note, .message-meta-row, .message-intent-badge, .source-badge, [data-testid="chat-canvas-container"]').forEach(el => el.remove());
+    return stripDebugIds(questionText(clone));
   }
 
   function firstMessageContext(messages, currentMessage) {
@@ -98,9 +114,13 @@
     const box = message && [...message.querySelectorAll('.exercise-question-block, .rc-qbox')].filter(visible).at(-1);
     if (!box) {
       const text = messageHints(message);
-      // Never acknowledge unreadable media or a plain-text question as a statement.
-      const isQuestion = /[?？]|(?:^|[.!\n]\s*)(?:who|what|when|where|why|how|which|can|could|would|will|do|does|did|is|are)\b|\b(?:calculate|solve|find|determine)\b|(?:câu hỏi|bao nhiêu|tại sao|vì sao|thế nào|hay không|đúng không|hãy tính|hãy giải)/iu.test(text);
-      if (!text || isQuestion || message.querySelector('img, canvas, [aria-busy="true"]'))
+      const hasVisibleCanvas = [...message.querySelectorAll('canvas')].some(visible);
+      const hasVisibleMedia = [...message.querySelectorAll('img')].some(el => visible(el) && el.alt !== '[emoji/ký hiệu trong ảnh]');
+      const isBusy = !!message.querySelector('[aria-busy="true"], [role="progressbar"], .ant-spin, .spinner-border, .spinner-grow, .la-spinner')
+        || !!chat.querySelector('.ant-spin-spinning, [aria-busy="true"]');
+      // Never acknowledge unreadable media, pending OCR canvases, loading placeholders,
+      // or a plain-text question as a statement.
+      if (!text || LOADING_TEXT.test(text) || isQuestionText(text) || hasVisibleCanvas || hasVisibleMedia || isBusy)
         throw new Error('Chưa tìm thấy hộp Câu hỏi trong tin nhắn mới nhất. Bật chữ gốc/OCR nếu cần.');
       const submit = composer.querySelector('button.w-send-btn') || composer.querySelector('button[data-intent="SUBMIT_ANSWER"]');
       if (!submit || !visible(submit)) throw new Error('Không tìm thấy nút gửi.');

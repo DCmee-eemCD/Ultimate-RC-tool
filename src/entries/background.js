@@ -1,6 +1,7 @@
 // Service worker entrypoint: composes core media proxy + palette + isolated feature handlers.
 import {handleOcrBackground, ensureOffscreen, offscreen, resetOcr} from '../features/ocr/background/ocr-background.js';
 import {handleUpdatesBackground} from '../features/updates/background.js';
+import {handleBackupBackground} from '../features/backup/background.js';
 
 importScripts('wasm-kernels.js', 'llm-endpoint.js', 'llm.js');
 
@@ -28,6 +29,9 @@ async function handle(m, sender) {
 
   const updates = await handleUpdatesBackground(m, sender, extensionRoot);
   if (updates.handled) return updates.result;
+
+  const backup = await handleBackupBackground(m, sender, extensionRoot);
+  if (backup.handled) return backup.result;
 
   const ocr = await handleOcrBackground(m, sender, extensionRoot);
   if (ocr.handled) return ocr.result;

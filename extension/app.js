@@ -4,7 +4,7 @@
 'use strict';
 
 // --- src/core/actions/registry.js ---
-const __m12 = (() => {
+const __m14 = (() => {
 // Decoupled action and hook registry so features never import each other directly.
 const actions = new Map();
 const hooks = new Map();
@@ -39,7 +39,7 @@ return { registerAction, hasAction, runAction, registerHook, runHook };
 // --- src/core/config/config.js ---
 const __m1 = (() => {
 // Shared persisted settings store (`chatKit`) backed by the MAIN-world GM bridge.
-const { runHook } = __m12;
+const { runHook } = __m14;
 
 const DEFAULTS = {
   dashboardBg: '#1e293b',
@@ -148,7 +148,7 @@ return { log, whenBody, esc, paintRange, tgHtml, toast };
 })();
 
 // --- src/core/console/panel-layout.js ---
-const __m13 = (() => {
+const __m15 = (() => {
 // Shared across the page and isolated extension worlds through DOM events.
 // Companion panels opt in with data-rc-panel / data-rc-launcher,
 // then dispatch rc-panel-layout after opening or closing.
@@ -251,10 +251,10 @@ return { initPanelLayout };
 })();
 
 // --- src/core/console/console-size.js ---
-const __m14 = (() => {
+const __m16 = (() => {
 // Console size presets, corner resize handle, keyboard resize, and Escape rollback.
 const { cfg, save } = __m1;
-const { runAction } = __m12;
+const { runAction } = __m14;
 
 function mountConsoleSize({$, panel}) {
   const sizeBar = document.createElement('div');
@@ -403,22 +403,23 @@ return { mountConsoleSize };
 
 // --- src/core/console/console-shell.js ---
 const __m3 = (() => {
-// Main settings console shell (#rc-kit shadow DOM), 3-tab navigation, resize controls,
+// Main settings console shell (#rc-kit shadow DOM), 4-tab navigation, resize controls,
 // companion layout coordinator, and clean registration hooks for features.
 const { cfg, save, resetConfig } = __m1;
 const { log, toast, paintRange } = __m2;
-const { registerAction, runAction, runHook } = __m12;
-const { initPanelLayout } = __m13;
-const { mountConsoleSize } = __m14;
+const { registerAction, runAction, runHook } = __m14;
+const { initPanelLayout } = __m15;
+const { mountConsoleSize } = __m16;
 
-const HUB_VER = "4.6.0";
-const CONSOLE_CSS = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer daisyui.l1.l2.l3{.ui-tooltip{--ui-tt-bg:var(--color-neutral);--ui-tt-off:calc(100% + .5rem);--ui-tt-radius:min(var(--radius-field), .8rem);--ui-tt-overlap:clamp(1px, calc(var(--radius-field) / 8), 2px);--ui-tt-tail:calc(100% + var(--ui-tt-overlap) + .25rem);--ui-tt-tail-off:max(.5rem, var(--ui-tt-radius));display:inline-block;position:relative}.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{border-radius:var(--radius-field);text-align:center;white-space:normal;max-width:20rem;color:var(--color-neutral-content);opacity:0;background-color:var(--ui-tt-bg);padding-block:.25rem;padding-inline:.5rem;font-size:.875rem;font-weight:400;line-height:1.25;position:absolute}@media (forced-colors:active){.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{outline-offset:-1px;outline:1px solid}}.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{pointer-events:none;z-index:2;--tw-content:attr(data-tip);content:var(--tw-content);width:max-content;transform:translateX(var(--ui-tt-trans,-50%)) translateY(var(--ui-tt-pos,.25rem));inset:auto auto var(--ui-tt-off) 50%}.ui-tooltip:after{opacity:0;background-color:var(--ui-tt-bg);position:absolute}@media (forced-colors:active){.ui-tooltip:after{background-color:canvastext}}.ui-tooltip:after{content:\"\";pointer-events:none;--ui-mask-tooltip:url(\"data:image/svg+xml,%3Csvg width='10' height='4' viewBox='0 0 8 4' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.500009 1C3.5 1 3.00001 4 5.00001 4C7 4 6.5 1 9.5 1C10 1 10 0.499897 10 0H0C-1.99338e-08 0.5 0 1 0.500009 1Z' fill='black'/%3E%3C/svg%3E%0A\");width:.625rem;height:.25rem;-webkit-mask-position:-1px 0;mask-position:-1px 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:var(--ui-mask-tooltip);-webkit-mask-image:var(--ui-mask-tooltip);mask-image:var(--ui-mask-tooltip);transform:translateX(var(--ui-tt-trans,-50%)) translateY(var(--ui-tt-pos,.25rem));inset:auto auto var(--ui-tt-tail) 50%;display:block}@media (prefers-reduced-motion:no-preference){.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before,.ui-tooltip:after{transition:opacity .2s cubic-bezier(.4,0,.2,1) 75ms,transform .2s cubic-bezier(.4,0,.2,1) 75ms}}:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))>.ui-tooltip-content,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))[data-tip]:before,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible)):after{opacity:1;--ui-tt-pos:0rem}@media (prefers-reduced-motion:no-preference){:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))>.ui-tooltip-content,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))[data-tip]:before,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible)):after{transition:opacity .2s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.4,0,.2,1)}}:where(.ui-btn){width:unset}.ui-btn{--ui-size:calc(var(--size-field,.25rem) * 10);--ui-btn-p:1rem;--ui-btn-fg:var(--color-base-content);cursor:pointer;text-align:center;vertical-align:middle;outline-offset:2px;webkit-user-select:none;-webkit-user-select:none;user-select:none;border-width:var(--border);touch-action:manipulation;--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));--ui-btn-border:var(--ui-btn-color,var(--color-base-200));border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field));flex-wrap:nowrap;flex-shrink:0;justify-content:center;align-items:center;gap:.375rem;font-weight:600;transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:.2s;transition-timing-function:cubic-bezier(0,0,.2,1);display:inline-flex}@supports (color:color-mix(in lab, red, red)){.ui-btn{--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 calc(var(--depth) * 5%))}}.ui-btn{--ui-btn-soft-bg:initial;--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn{--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}.ui-btn{--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));height:var(--ui-size);padding-inline:var(--ui-btn-p);font-size:var(--ui-fontsize,.875rem);background-color:var(--ui-btn-bg);color:var(--ui-btn-fg);border-color:var(--ui-btn-border);border-style:var(--ui-btn-border-style,solid);outline-color:var(--ui-btn-color,var(--color-base-content));--tw-prose-links:var(--ui-btn-fg);background-image:none, var(--ui-fx-noise);background-size:auto, calc(var(--noise,0) * 100%);text-shadow:0 .5px oklch(100% 0 0 / calc(var(--depth) * .15));box-shadow:var(--ui-btn-inset) inset, var(--ui-btn-shadow)}.ui-btn:is([type=checkbox],[type=radio]){appearance:none}.ui-btn:is([type=checkbox],[type=radio])[aria-label]:after{--tw-content:attr(aria-label);content:var(--tw-content)}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn)){--ui-btn-color:var(--color-primary);--ui-btn-fg:var(--color-primary-content)}.ui-input{appearance:none;background-color:var(--color-base-100);vertical-align:middle;white-space:nowrap;--ui-size:calc(var(--size-field,.25rem) * var(--ui-in-size-mul,10));--ui-input-color:var(--color-base-content);flex-shrink:1;align-items:center;gap:.5rem;padding-inline:.75rem;display:inline-flex;position:relative}@supports (color:color-mix(in lab, red, red)){.ui-input{--ui-input-color:color-mix(in oklab, var(--color-base-content) 20%, #0000)}}.ui-input{cursor:text;width:clamp(3rem,20rem,100%);height:var(--ui-size);font-size:max(var(--ui-font-size,0rem), var(--ui-font-size-min,.875rem));touch-action:manipulation;border:var(--border) solid var(--ui-input-color,#0000);box-shadow:0 1px var(--ui-input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset;border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field))}@supports (color:color-mix(in lab, red, red)){.ui-input{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset}}.ui-input input{appearance:none;background-color:#0000;border:none;width:100%;height:100%}.ui-input input::placeholder{color:var(--color-base-content);opacity:.5}.ui-input input:focus,.ui-input input:focus-within{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.ui-input input:focus,.ui-input input:focus-within{outline-offset:2px;outline:2px solid #0000}}.ui-input input::-webkit-calendar-picker-indicator{inset-inline-end:-.15em}.ui-input::-webkit-inner-spin-button{margin-inline-end:-10px}.ui-input::-webkit-calendar-picker-indicator{inset-inline-end:.75em}input.ui-input,.ui-input input{text-align:start;display:inline-flex;position:relative}:is(input.ui-input,.ui-input input)[type=url],:is(input.ui-input,.ui-input input)[type=tel],:is(input.ui-input,.ui-input input)[type=email],:is(input.ui-input,.ui-input input)[type=number]{direction:ltr}:is(input.ui-input,.ui-input input)::-webkit-datetime-edit{min-height:100%;text-align:inherit;align-items:center;display:grid}:is(input.ui-input,.ui-input input)::-webkit-date-and-time-value{min-height:100%;text-align:inherit;align-items:center;display:grid}:is(input.ui-input,.ui-input input)::-webkit-inner-spin-button{margin-block:calc(.25rem * var(--ui-spin-my,-3))}:is(input.ui-input,.ui-input input)::-webkit-calendar-picker-indicator{cursor:pointer;width:1em;height:1em;position:absolute}:is(input.ui-input,.ui-input input)::-webkit-color-swatch-wrapper{padding-block:.25rem}.ui-input:focus,.ui-input:focus-within{--ui-input-color:var(--color-base-content);box-shadow:0 1px var(--ui-input-color)}@supports (color:color-mix(in lab, red, red)){.ui-input:focus,.ui-input:focus-within{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000)}}.ui-input:focus,.ui-input:focus-within{outline:2px solid var(--ui-input-color);outline-offset:2px}@media (pointer:coarse){@supports (-webkit-touch-callout:none){.ui-input:focus,.ui-input:focus-within{--ui-font-size:1rem}}}.ui-select{appearance:none;background-color:var(--color-base-100);vertical-align:middle;--ui-size:calc(var(--size-field,.25rem) * var(--ui-sl-size-mul,10));--ui-input-color:var(--color-base-content);flex-shrink:1;align-items:center;gap:.375rem;padding-inline:.75rem 1.75rem;display:inline-flex;position:relative}@supports (color:color-mix(in lab, red, red)){.ui-select{--ui-input-color:color-mix(in oklab, var(--color-base-content) 20%, #0000)}}.ui-select{width:clamp(3rem,20rem,100%);height:var(--ui-size);font-size:max(var(--ui-font-size,0rem), var(--ui-font-size-min,.875rem));touch-action:manipulation;white-space:nowrap;text-overflow:ellipsis;border:var(--border) solid var(--ui-input-color,#0000);box-shadow:0 1px var(--ui-input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 20px) calc(1px + 50%),calc(100% - 16.1px) calc(1px + 50%);background-repeat:no-repeat;background-size:4px 4px,4px 4px;border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field));overflow:hidden}@supports (color:color-mix(in lab, red, red)){.ui-select{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset}}[dir=rtl] .ui-select{background-position:12px calc(1px + 50%),16px calc(1px + 50%)}.ui-select[multiple]{background-image:none;height:auto;padding-block:.75rem;padding-inline-end:.75rem;overflow:auto}.ui-select select{appearance:none;width:calc(100% + 2.75rem);height:calc(100% - calc(var(--border) * 2));background:inherit;border-radius:inherit;border-style:none;align-items:center;margin-inline:-.75rem -1.75rem;padding-inline:.75rem 1.75rem}.ui-select select::placeholder{color:var(--color-base-content);opacity:.5}.ui-select select:focus,.ui-select select:focus-within{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.ui-select select:focus,.ui-select select:focus-within{outline-offset:2px;outline:2px solid #0000}}.ui-select select:not(:last-child){background-image:none;margin-inline-end:-1.375rem}:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){--ui-input-color:var(--color-base-content);box-shadow:0 1px var(--ui-input-color)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000)}}:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){outline:2px solid var(--ui-input-color);outline-offset:2px}.ui-select:open{background-image:linear-gradient(135deg,#0000 50%,currentColor 50%),linear-gradient(45deg,currentColor 50%,#0000 50%)}@supports (appearance:base-select){:is(.ui-select,.ui-select select){appearance:base-select}:is(.ui-select,.ui-select select)::picker(select){appearance:base-select}}:is(.ui-select,.ui-select select)::picker(select){color:inherit;border:var(--border) solid var(--color-base-200);border-radius:var(--radius-box);background-color:inherit;max-height:min(24rem,70dvh);box-shadow:0 2px calc(var(--depth) * 3px) -2px oklch(0% 0 0/.2);box-shadow:0 20px 25px -5px rgb(0 0 0/calc(var(--depth) * .1)), 0 8px 10px -6px rgb(0 0 0/calc(var(--depth) * .1));margin-block:.5rem;margin-inline:.5rem;padding:.5rem;translate:-.5rem}:is(.ui-select,.ui-select select)::picker-icon{display:none}@media (forced-colors:active){:is(.ui-select,.ui-select select)::picker-icon{display:block}}:is(.ui-select,.ui-select select) selectedcontent{text-overflow:ellipsis;white-space:nowrap;width:100%;overflow:hidden}:is(.ui-select,.ui-select select) optgroup{padding-top:.5em}:is(.ui-select,.ui-select select) optgroup option:first-child{margin-top:.5em}:is(.ui-select,.ui-select select) option{border-radius:var(--radius-field);padding-block:.375rem;padding-inline:calc(.25rem * var(--ui-option-px,3));white-space:normal;transition-property:color,background-color;transition-duration:.2s;transition-timing-function:cubic-bezier(0,0,.2,1)}:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{cursor:pointer;background-color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{background-color:color-mix(in oklab, var(--color-base-content) 10%, transparent)}}:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{outline-offset:2px;outline:2px solid #0000}}:is(.ui-select,.ui-select select) option:not(:disabled):active{background-color:var(--color-neutral);color:var(--color-neutral-content);box-shadow:0 2px calc(var(--depth) * 3px) -2px var(--color-neutral)}[dir=rtl] .ui-select::picker(select){translate:.5rem}[dir=rtl] .ui-select select::picker(select){translate:.5rem}.ui-btn-ghost{--ui-btn-bg:#0000;color:var(--ui-btn-rest-fg,var(--ui-btn-color,var(--color-base-content,currentColor)));--ui-btn-border:#0000;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);background-image:none}}.prose :where(a.ui-btn:not(.ui-btn-link)):not(:where([class~=not-prose],[class~=not-prose] *)){text-decoration-line:none}@layer daisyui.l1{@media (hover:hover){.ui-btn:hover{--ui-btn-bg:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:hover{color:var(--ui-btn-fg);--ui-btn-border:var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-border:color-mix(in oklab, var(--ui-btn-bg), #000 calc(var(--depth) * 5%))}}.ui-btn:hover{--ui-btn-border-style:solid;--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));translate:0 .5px}@supports (color:color-mix(in lab, red, red)){.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 5%)}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border-style:solid;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0)}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-border:color-mix(in oklab, var(--ui-btn-bg), #000 calc(var(--depth) * 5%))}}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-border-style:solid;--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){isolation:isolate}.ui-btn:focus-visible,.ui-btn:has(:focus-visible){isolation:isolate;outline-width:2px;outline-style:solid}}@layer daisyui.l1.l2{.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 5%)}}.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border-style:solid;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);isolation:isolate}.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input{cursor:not-allowed;border-color:var(--color-base-200);background-color:var(--color-base-200)}:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input):is(input),:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) :is(input){color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input):is(input),:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) :is(input){color:color-mix(in oklab, var(--color-base-content) 40%, transparent)}}.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input{box-shadow:none}:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input)::placeholder,:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) ::placeholder{color:var(--color-base-content);opacity:.2}.ui-input:has(>input[disabled])>input[disabled]{cursor:not-allowed}.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select{cursor:not-allowed;border-color:var(--color-base-200);background-color:var(--color-base-200)}:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select):is(select),:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) :is(select){color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select):is(select),:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) :is(select){color:color-mix(in oklab, var(--color-base-content) 40%, transparent)}}.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select{box-shadow:none}:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select)::placeholder,:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) ::placeholder{color:var(--color-base-content);opacity:.2}.ui-select:has(>select[disabled])>select[disabled]{cursor:not-allowed}.ui-select-sm{--ui-sl-size-mul:8;--ui-font-size-min:.75rem;--ui-option-px:2.5}.ui-floating-label:has(.ui-select-sm){--ui-top-mul:4;--ui-font-size:.75rem}.ui-btn-sm{--ui-fontsize:.75rem;--ui-btn-p:.75rem;--ui-size:calc(var(--size-field,.25rem) * 8)}}@layer daisyui{.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){pointer-events:none;color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:color-mix(in oklch, var(--color-base-content) 20%, #0000)}}.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){--ui-btn-bg:#0000;--ui-btn-border:#0000;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);background-image:none}.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ui-btn-link,.ui-btn-ghost){background-color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ui-btn-link,.ui-btn-ghost){background-color:color-mix(in oklab, var(--color-base-content) 10%, transparent)}}@media (forced-colors:active){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:graytext;border-color:graytext}}}:is(.ui-input[type=url],.ui-input[type=tel],.ui-input[type=email],.ui-input[type=number]):dir(rtl){border-start-start-radius:var(--ui-join-se,var(--radius-field));border-start-end-radius:var(--ui-join-ss,var(--radius-field));border-end-end-radius:var(--ui-join-es,var(--radius-field));border-end-start-radius:var(--ui-join-ee,var(--radius-field))}:root,:host{--font-body:\"Segoe UI\", system-ui, sans-serif;--space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:40px;--rc-shadow:0 12px 32px #0003, 0 2px 6px #0002;--rc-shadow-small:0 3px 10px #0002;--rc-radius:8px;--ai-bg:#20212a;--ai-surface:#292b36;--ai-fg:#f3f4f6;--ai-rule:#636674;--ai-accent:#a5b4fc;--ai-secondary:#c4b5fd;--ai-muted:#b9becb}html,body{overflow-x:clip}.w,.w :is(button,input,select,textarea,kbd){font-family:var(--font-body)}.w :is(h1,h2,h3,h4){overflow-wrap:break-word;text-wrap:balance;min-width:0}.w :is(button,input,select):disabled{opacity:.55;cursor:not-allowed}.w button:active{filter:brightness(.92)}@media (prefers-reduced-motion:reduce){.w *{animation:none!important}.w :not(#ai-panel),.w :before,.w :after{transition:none!important}}.w #rc-music-toggle{pointer-events:auto;background:var(--bg);width:44px;height:44px;min-height:44px;color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small);border-radius:6px;padding:8px;position:fixed}.w #rc-music-toggle svg,.w .music-heading svg{flex-shrink:0;width:24px;height:24px}.w .music-settings{box-sizing:border-box;overscroll-behavior:contain;pointer-events:auto;background:var(--bg);width:min(340px,100dvw - 24px);max-height:calc(100dvh - 24px);color:var(--fg);border:1px solid var(--line);border-radius:var(--rc-radius);box-shadow:var(--rc-shadow-small);font:14px/1.5 var(--font-body);margin:0;padding:16px;position:fixed;inset:auto;overflow:auto}.w .music-heading{border-bottom:1px solid var(--line);align-items:center;gap:12px;margin:-16px -16px 16px;padding:12px 16px;display:flex}.w .music-heading h2{flex:1;margin:0;font-size:18px;font-weight:600}.w .music-heading button{width:44px;min-height:44px;padding:0;font-size:24px}.w #rc-music-load.ui-btn{background:var(--acc);color:var(--bg);border-color:#0000}.w #rc-music-load.ui-btn:hover{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-load.ui-btn:hover{background:color-mix(in srgb,var(--acc) 90%,var(--fg))}}.w #rc-music-stop.ui-btn{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-stop.ui-btn{background:color-mix(in srgb,var(--secondary) 5%,var(--bg))}}.w #rc-music-stop.ui-btn{border-color:var(--line);color:var(--mut);font-weight:500}.w #rc-music-stop.ui-btn:hover{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-stop.ui-btn:hover{background:color-mix(in srgb,var(--secondary) 11%,var(--bg))}}.w #rc-music-stop.ui-btn:hover{border-color:var(--line);color:var(--fg)}.w #rc-command-toggle{pointer-events:auto;background:var(--bg);width:44px;height:44px;min-height:44px;color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small);border-radius:6px;padding:8px;position:fixed}.w #rc-command-toggle svg{flex-shrink:0;width:24px;height:24px}:root,:host{--color-command-bg:#12161d;--color-command-surface:#1c222c;--color-command-fg:#dbe2ed;--color-command-muted:#a3afc0;--color-command-line:#343e4d;--color-command-accent:#9bc8fa;--color-command-action:#ead5ee;--color-command-action-ink:#382d40;--color-command-error:#ffb8ad}.w .rc-command-panel{box-sizing:border-box;background:var(--color-command-bg);width:min(340px,100dvw - 24px);height:500px;max-height:calc(100dvh - 24px);color:var(--color-command-fg);border:1px solid var(--color-command-line);border-radius:var(--rc-radius);box-shadow:var(--rc-shadow-small);font:14px/1.5 var(--font-body);pointer-events:auto;color-scheme:dark;margin:0;padding:0;position:fixed;inset:auto;overflow:hidden}.w .rc-command-panel:popover-open{flex-direction:column;display:flex}.w .rc-command-heading{align-items:center;gap:var(--space-xs);padding:var(--space-2xs) var(--space-sm);border-bottom:1px solid var(--color-command-line);flex:none;display:flex}.w .rc-command-heading h2{overflow-wrap:break-word;text-wrap:balance;min-width:0;color:var(--color-command-fg);flex:1;margin:0;font-size:16px;font-weight:600}.w .rc-terminal-icon{color:var(--color-command-muted);display:flex}.w .rc-terminal-icon svg{width:20px;height:20px}.w .rc-command-kicker{color:var(--color-command-muted);font-size:12px}.w .rc-command-heading .ui-btn{width:44px;height:44px;min-height:44px;color:var(--color-command-muted);box-shadow:none;background:0 0;border:0;padding:0;font-size:24px}.w .rc-command-heading .ui-btn:hover{background:var(--color-command-surface);color:var(--color-command-fg)}.w .rc-command-body{flex-direction:column;flex:1;min-height:0;padding:0;display:flex}.w .rc-command-history{overscroll-behavior:contain;min-height:0;padding:var(--space-md);scrollbar-width:thin;scrollbar-color:var(--color-command-line) var(--color-command-bg);flex:1;margin:0;list-style:none;overflow:auto}.w .rc-command-line{color:var(--color-command-fg);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0;font-size:14px;line-height:1.55}.w .rc-command-line.input{margin-top:var(--space-md);margin-bottom:var(--space-2xs);color:var(--color-command-accent);font-weight:600}.w .rc-command-line.error{color:var(--color-command-error)}.w .rc-command-theme-help{white-space:normal;margin-block:10px 4px}.w .rc-command-theme-help h3{color:var(--color-command-fg);margin:0;font-size:16px;font-weight:600;line-height:1.4}.w .rc-command-theme-help p{color:var(--color-command-muted);margin:4px 0 12px;font-size:12px;line-height:1.5}.w .rc-command-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;display:grid}.w .rc-command-theme-grid li{min-width:0}.w .rc-command-theme-choice{box-sizing:border-box;border:1px solid var(--color-command-line);background:var(--color-command-surface);width:100%;min-height:82px;color:var(--color-command-fg);font:inherit;text-align:left;cursor:pointer;border-radius:8px;flex-direction:column;align-items:stretch;gap:3px;padding:9px;display:flex}.w .rc-command-theme-choice:hover{border-color:var(--color-command-accent);background:var(--color-command-bg)}.w .rc-command-theme-swatches{height:12px;box-shadow:0 0 0 1px var(--color-command-line);border-radius:3px;margin-bottom:4px;display:flex;overflow:hidden}.w .rc-command-theme-swatches span{flex:1}.w .rc-command-theme-name{font-size:13px;font-weight:600;line-height:1.4}.w .rc-command-theme-choice code{color:var(--color-command-muted);overflow-wrap:anywhere;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.w .rc-command-search{padding:var(--space-sm);border-top:1px solid var(--color-command-line);flex:none}.w .rc-command-search form{align-items:center;gap:var(--space-xs);margin:0;display:flex}.w .rc-command-search .ui-input{box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;padding:0 var(--space-sm);border:1px solid var(--color-command-line);border-radius:var(--rc-radius);background:var(--color-command-surface);color:var(--color-command-fg);font:14px/1.5 var(--font-body);box-shadow:none;flex:1}.w .rc-command-search .ui-input::placeholder{color:var(--color-command-muted);opacity:1}.w .rc-command-search .ui-input:hover{border-color:var(--color-command-muted)}.w .rc-terminal-submit.ui-btn{border-radius:var(--rc-radius);background:var(--color-command-action);width:52px;height:44px;min-height:44px;color:var(--color-command-action-ink);font:600 13px/1 var(--font-body);box-shadow:none;border:0;flex:none;padding:0}.w .rc-terminal-submit.ui-btn:hover{background:var(--color-command-fg)}.w .rc-command-panel button:active{transform:translateY(1px)}.w .rc-command-panel button:disabled{opacity:.5;cursor:not-allowed;transform:none}.w .rc-command-panel [aria-busy=true]{cursor:progress}.w .rc-command-panel :is(button,input,[tabindex]):focus-visible{outline:2px solid var(--color-command-accent);outline-offset:2px}.w .rc-command-help{padding:0 var(--space-sm) var(--space-sm);color:var(--color-command-muted);flex:none;margin:0;font-size:12px}.w .rc-terminal-prompt,.w .rc-command-suggestions{display:none}.w .rc-command-label,.w .rc-command-status{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}@media (prefers-reduced-motion:reduce){.w .rc-command-panel button:active{transform:none}}.w .hd #rc-open-updates{justify-content:center;align-items:center;gap:var(--space-xs);height:auto;min-height:36px;padding:var(--space-xs) var(--space-sm);border:1px solid var(--line);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-family:var(--font-body);box-shadow:none;flex:none;margin-inline-start:auto;font-size:12px;font-weight:500;line-height:1.3;transition:none;display:inline-flex}.w .hd #rc-open-updates svg{flex:none;width:16px;height:16px}@media (hover:hover){.w .hd #rc-open-updates:hover:not(:disabled){background:var(--chip);border-color:var(--mut)}}.w .hd #rc-open-updates:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.w .hd #rc-open-updates:active:not(:disabled){background:var(--chip);border-color:var(--fg)}.w .hd #rc-open-updates:disabled{opacity:.55;cursor:not-allowed}.w .hd #rc-open-updates[aria-busy=true]{cursor:progress}.w .console-updates{flex:none}.w .console-updates p{color:var(--fg);margin:0;font-size:12px;line-height:1.5}.w .console-updates p:not(:empty){padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--line)}@media (pointer:coarse){.w .hd #rc-open-updates{min-height:44px}}.console-theme-help{color:var(--mut);margin:0 0 var(--space-sm);font-size:11px;line-height:1.5}.console-theme-modes{gap:6px;display:flex}.w .console-theme-mode.ui-btn{border:1px solid var(--line);background:var(--surface);width:34px;height:34px;min-height:34px;color:var(--fg);box-shadow:none;border-radius:6px;padding:6px}.w .console-theme-mode.ui-btn:hover{border-color:var(--acc);background:var(--chip)}.w .console-theme-mode.ui-btn[aria-pressed=true]{color:var(--acc);border-color:var(--acc);background:var(--chip);box-shadow:inset 0 0 0 1px var(--acc)}.console-theme-mode svg{pointer-events:none;flex:none;width:20px;height:20px}.w .presets{margin-bottom:var(--space-sm);grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;display:grid}.w .pre{padding:10px var(--space-xs);gap:var(--space-xs);background:0 0;border-radius:7px;flex-direction:column;justify-content:center;min-height:64px;font-size:12px}.w .sec[data-sec=theme] .col{background:0 0;border-radius:0;min-height:44px;font-size:12px;line-height:1.4}.w .pre:hover{background:var(--surface)}.w .console-theme-mode.ui-tooltip{--tt-bg:var(--fg);--tt-text:var(--bg)}.w .console-theme-mode.ui-tooltip:before{font-size:11px;font-weight:500}.w .console-mode-hint{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 12px/1.4 var(--font-body);white-space:nowrap;box-shadow:var(--rc-shadow-small);border-radius:6px;margin:0;padding:6px 9px;position:fixed;inset:auto;overflow:visible;transform:translate(-50%,-100%)}.w .console-mode-hint:after{content:\"\";background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);width:6px;height:6px;position:absolute;top:calc(100% - 3px);left:50%;transform:translate(-50%)rotate(45deg)}.w .console-mode-hint{opacity:0;transition-behavior:allow-discrete;transition-property:opacity,display,overlay;transition-duration:.16s;transition-timing-function:ease}.w .console-mode-hint:popover-open{opacity:1}@starting-style{.w .console-mode-hint:popover-open{opacity:0}}@media (prefers-reduced-motion:reduce){.w .console-mode-hint{transition-duration:50ms}}.w .console-theme-mode.tooltip-dismissed:before,.w .console-theme-mode.tooltip-dismissed:after{visibility:hidden;opacity:0}@container rc-console (min-width:460px){.w .body{padding-inline:var(--space-lg)}.w .pre{padding-inline:var(--space-sm);flex-direction:row;justify-content:flex-start}.w .grid{column-gap:var(--space-lg)}}.w :is(#up,#theme-import).ui-btn{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w :is(#up,#theme-import).ui-btn{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}.w :is(#up,#theme-import).ui-btn{border-color:var(--line);color:var(--fg)}.w :is(#up,#theme-import).ui-btn:hover{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w :is(#up,#theme-import).ui-btn:hover{background:color-mix(in srgb,var(--acc) 17%,var(--bg))}}.w :is(#up,#theme-import).ui-btn:hover{border-color:var(--line)}.w :is(#clearbg,#theme-export).ui-btn{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w :is(#clearbg,#theme-export).ui-btn{background:color-mix(in srgb,var(--secondary) 5%,var(--bg))}}.w :is(#clearbg,#theme-export).ui-btn{border-color:var(--line);color:var(--mut);font-weight:500}.w :is(#clearbg,#theme-export).ui-btn:hover{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w :is(#clearbg,#theme-export).ui-btn:hover{background:color-mix(in srgb,var(--secondary) 11%,var(--bg))}}.w :is(#clearbg,#theme-export).ui-btn:hover{border-color:var(--line);color:var(--fg)}.w .console-group:has(.presets){border-top:0;padding-top:0;padding-bottom:0}.w .console-theme-help{margin:0 0 var(--space-sm);font-size:12px;line-height:1.5}.w .presets{gap:var(--space-xs);margin-bottom:var(--space-sm);grid-template-columns:repeat(2,minmax(0,1fr))}.w .pre{min-height:40px;padding:var(--space-xs);justify-content:flex-start;gap:var(--space-xs);border-radius:4px;flex-direction:row;font-weight:500}.w .sw{border-radius:2px;flex:none;width:40px;height:20px}.w .sec[data-sec=theme] .grid{gap:0 var(--space-sm);margin-bottom:0}.w .sec[data-sec=theme] .col{border:0;border-bottom:1px solid var(--line);padding:var(--space-xs) 0;justify-content:space-between;gap:var(--space-xs);flex-direction:row-reverse;min-height:52px;font-size:12px;font-weight:400;transition:none}.w .sec[data-sec=theme] .col:nth-last-child(-n+2){border-bottom:0}.w .sec[data-sec=theme] .col input[type=color]{width:28px;height:28px;box-shadow:none;border-radius:4px}.w .sec[data-sec=theme] .col input[type=color]::-webkit-color-swatch{border-radius:3px}.w .console-theme-help{margin-bottom:var(--space-xs);font-size:11px;line-height:1.5}.w .console-group:has(.presets)>h4{margin-bottom:var(--space-xs)}@container rc-console (min-width:460px){.w .sec[data-sec=theme] .console-group:has(.grid){grid-column:1/-1}.w .sec[data-sec=theme] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.w .sec[data-sec=theme] .col:nth-last-child(-n+3){border-bottom:0}.w .console-group:has(.presets){grid-column:1/-1}.w .presets{grid-template-columns:repeat(3,minmax(0,1fr))}}@container rc-console (max-width:360px){.w .console-theme-mode.ui-btn{width:40px;height:40px;min-height:40px}.w .pre{min-height:44px}.w .console-group:has(.presets)>h4{margin-bottom:var(--space-2xs)}.w .console-group:has(.presets)>.fld{margin-block:var(--space-2xs)}.w .presets{row-gap:var(--space-2xs)}}.w .console-group:has([data-k=fontSize]){--font-well:var(--bg);--font-rule:var(--line);--font-track:var(--mut)}@supports (color:color-mix(in lab, red, red)){.w .console-group:has([data-k=fontSize]){--font-track:color-mix(in srgb,var(--mut) 42%,var(--bg))}}.w .console-group:has([data-k=fontSize]){margin-block:var(--space-md);padding:var(--space-sm) var(--space-md) var(--space-md);border-block:1px solid var(--font-rule);background:var(--font-well);border-inline-start:0}.w .console-group:has([data-k=fontSize])>h4{justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin:0 0 var(--space-sm);font-size:13px;line-height:1.3;display:flex}.w .console-group:has([data-k=fontSize])>h4:after{content:\"Aa\" / \"\";color:var(--fg);letter-spacing:-.08em;flex:none;font-size:1.35em;font-weight:650;line-height:1}.w .console-group:has([data-k=fontSize]) .fld{align-items:start;gap:var(--space-2xs);padding-block:var(--space-sm);border-block-end:1px solid var(--line);grid-template-columns:minmax(0,1fr);margin:0;display:grid}.w .console-group:has([data-k=fontSize]) .fld:last-child{border-block-end:0;padding-block-end:0}.w .console-group:has([data-k=fontSize]) .fld>span:first-child{color:var(--fg);font-size:12px;font-weight:600;line-height:1.35}.w .console-group:has([data-k=fontSize]) .fld .inl{align-items:center;gap:var(--space-sm);min-inline-size:0;grid-template-columns:minmax(0,1fr) auto;width:100%;display:grid}.w .console-group:has([data-k=fontSize]) input[type=range]{appearance:none;block-size:24px;inline-size:100%;min-inline-size:0;accent-color:var(--fg);cursor:pointer;background:0 0;border:0;margin:0;padding:0}.w .console-group:has([data-k=fontSize]) input[type=range]:focus-visible{outline:2px solid var(--fg);outline-offset:3px}.w .console-group:has([data-k=fontSize]) input[type=range]::-webkit-slider-runnable-track{border-radius:var(--rc-radius);background:var(--font-track);block-size:4px}.w .console-group:has([data-k=fontSize]) input[type=range]::-moz-range-track{border-radius:var(--rc-radius);background:var(--font-track);block-size:4px}.w .console-group:has([data-k=fontSize]) input[type=range]::-webkit-slider-thumb{appearance:none;border:2px solid var(--fg);background:var(--bg);block-size:14px;inline-size:14px;box-shadow:var(--rc-shadow-small);border-radius:50%;margin-block-start:-5px}.w .console-group:has([data-k=fontSize]) input[type=range]::-moz-range-thumb{border:2px solid var(--fg);background:var(--bg);block-size:14px;inline-size:14px;box-shadow:var(--rc-shadow-small);border-radius:50%}.w .console-group:has([data-k=fontSize]) .val{min-inline-size:3.5rem;padding:var(--space-2xs) var(--space-xs);border:1px solid var(--font-rule);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums;text-align:center;font-size:12px;font-weight:600;line-height:1.35}.w .console-group:has([data-k=fontSize]) input[type=text]{min-block-size:44px;inline-size:100%;padding-inline:var(--space-sm);border:1px solid var(--line);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.4}.w .console-group:has([data-k=fontSize]) input[type=text]::placeholder{color:var(--mut);opacity:1}.w .console-group:has([data-k=fontSize]) input[type=text]:hover:not(:disabled){border-color:var(--fg)}.w .console-group:has([data-k=fontSize]) input[type=text]:focus-visible{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:3px}@container rc-console (min-width:460px){.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]){grid-column:1/-1}.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]) .fld{align-items:center;gap:var(--space-md);grid-template-columns:minmax(7rem,.3fr) minmax(0,1fr)}.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]) .fld>span:first-child{align-self:center}}@container rc-console (max-width:360px){.w .console-group:has([data-k=fontSize]){padding-inline:var(--space-sm)}.w .console-group:has([data-k=fontSize]) .fld .inl{gap:var(--space-xs)}}[data-rc-panel],[data-rc-launcher]{translate:0}.w{--color-base-100:var(--bg);--color-base-200:var(--surface);--color-base-300:var(--line);--color-base-content:var(--fg);--color-primary:var(--acc);--color-primary-content:var(--bg);--color-secondary:var(--secondary);--color-secondary-content:var(--bg);--radius-field:.375rem;--size-field:.25rem;--border:1px;--depth:0;--noise:0}.w .panel{width:min(var(--console-width,380px),calc(100dvw - 32px));height:min(var(--console-height,620px),calc(100dvh - 96px));border-radius:var(--rc-radius);border-color:var(--line);max-height:calc(100dvh - 96px);box-shadow:var(--rc-shadow);isolation:isolate;container:rc-console/inline-size}.w .panel.open{animation:none}.w .panel{box-sizing:border-box;font-family:var(--font-body);background-image:none}.w .console-sizebar{padding:7px var(--space-md);border-top:1px solid var(--line);background:var(--surface);flex:none;align-items:center;gap:6px;display:flex}.w .console-sizebar .sm.ui-btn{padding:var(--space-2xs) var(--space-xs);background:0 0;border-color:#0000;min-height:28px;font-size:11px}.w .console-sizebar .sm[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--chip)}.console-size-readout{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;font-size:10px}.w .console-size-grip{width:28px;height:24px;min-height:0;color:var(--mut);cursor:nesw-resize;touch-action:none;z-index:2;opacity:.45;background:0 0;border:0;border-radius:0 18px 0 8px;padding:5px;transition:opacity .12s;position:absolute;top:0;right:0}.w .console-size-grip svg{pointer-events:none;width:12px;height:12px}.w .console-size-grip:hover,.w .console-size-grip:focus-visible,.w .panel.is-resizing .console-size-grip{opacity:1}.w .console-size-grip:hover,.w .console-size-grip:focus-visible{color:var(--acc);background:var(--chip)}.w .console-size-grip:focus-visible{outline-offset:-3px}.w .panel.is-resizing{-webkit-user-select:none;user-select:none;cursor:nesw-resize;animation:none}.console-size-help{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.w .hd{gap:var(--space-sm);background:0 0;flex:none;padding:14px 18px 10px}.w .hd small{vertical-align:middle;border:0;border-radius:0;padding:0;font-size:11px}.w .x{width:32px;height:32px;color:var(--mut);flex:none;place-items:center;padding:0;display:grid}.w .tabs{margin:0 var(--space-md);border:0;border-bottom:1px solid var(--line);scrollbar-width:thin;scroll-snap-type:inline proximity;background:0 0;border-radius:0;flex:none;gap:0;padding:0;overflow-x:auto}.w .tab{min-width:max-content;height:42px;padding:var(--space-xs) 6px;scroll-snap-align:start;border-radius:4px;flex:auto;justify-content:center;align-items:center;gap:6px;font-size:12px;font-weight:600;transition:color .16s,background-color .16s;display:flex;position:relative}.w .tab svg{flex:none;width:16px;height:16px}.w .tab.act{box-shadow:none}.w .tab[aria-selected=true]{color:var(--acc);background:0 0}.w .tabs{position:relative}.w .tabs:after{content:\"\";border-bottom:2px solid var(--acc);pointer-events:none;width:28px;transform:translate(var(--tab-indicator-x,0px),var(--tab-indicator-y,0px));border-radius:2px;position:absolute;top:0;left:0}.w .tabs.indicator-ready:after{visibility:visible}.w .body{min-height:0;scroll-padding:var(--space-md);scrollbar-gutter:stable;padding:14px 18px 20px}.console-intro{margin-bottom:20px}.console-intro h3{letter-spacing:-.4px;color:var(--fg);margin:0 0 6px;font-size:19px}.console-intro p{color:var(--mut);max-width:48ch;margin:0;font-size:12px;line-height:1.6}.w h4{letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:10px;font-size:13px;font-weight:650}.w .fld{min-height:36px;margin:10px 0;line-height:1.5}.w .fld input[type=text],.w .fld select{background:var(--surface);border-radius:6px;width:160px;min-height:36px}.w .fld input[type=range]{width:145px}.w .sm.ui-btn{height:auto;min-height:34px;box-shadow:none;background:var(--surface);border:1px solid var(--line);color:var(--fg);padding:var(--space-xs) 10px;font-size:11px;font-weight:600}.w .sm.ui-btn:hover{background:var(--chip);border-color:var(--acc)}.w .tg{border:0;border-bottom:1px solid var(--line);gap:var(--space-md);background:0 0;border-radius:0;margin-bottom:0;padding:13px 0;line-height:1.5;position:relative}.w .console-group>.tg:last-child{border-bottom:0}.w .tg.sub{margin-left:var(--space-sm);padding-left:var(--space-sm);border-left:2px solid var(--line);background:0 0}.w .tg b{font-size:13px;font-weight:600}.w .tg span{margin-top:3px;font-size:12px}.w .tg input{opacity:0;clip-path:inset(50%);width:1px;height:1px;display:block;position:absolute}.w .tg:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px}.w .tg.off{opacity:.5}.w .tg[data-tg=sourceFirst]{border-color:var(--line);background:0 0}.w .sl{border-radius:20px;width:38px;height:22px}.w .sl:after{width:18px;height:18px}.w .tg input:checked+.sl:after{transform:translate(16px)}.w .ft{padding:var(--space-xs) var(--space-md);background:var(--surface);flex:none;gap:6px;font-size:10px}.w .stat{padding:10px var(--space-sm);border:0;border-left:2px solid var(--line);background:var(--surface);border-radius:0;line-height:1.6}.w .stat:empty{display:none}.w .mt{margin-top:22px}.w .row2{gap:var(--space-xs)}.w .row2+.tg{margin-top:var(--space-sm)}.w .sm.wide{margin-top:var(--space-sm);display:flex}.w :is(button,input,select,a):focus-visible{outline:2px solid var(--acc);outline-offset:3px}.w .pill{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small)}.w .pill.on{background:var(--acc);color:var(--bg);border-color:#0000}.w .pill.busy{background:var(--secondary);color:var(--bg);border-color:#0000}.w .dot{background:currentColor}.w .pill.busy .dot{animation:none}.w .btn{transition:background-color .16s,color .16s}.w .btn:active{transform:none}@media (prefers-reduced-motion:no-preference){.w .panel.is-size-preset:not(.is-resizing){transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1)}.w .tabs:after{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.w .panel.open{animation:.2s cubic-bezier(.2,.8,.2,1) console-open}.w .sec.act{animation:none}.w .pill.busy .dot{animation:1.2s 3 pulse}}@keyframes console-open{0%{opacity:0;transform:translateY(10px)scale(.985)}to{opacity:1;transform:none}}.w .panel.is-resizing{animation:none}@keyframes console-section{0%{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.w .sl:after{transition:none}}@container rc-console (max-width:360px){.w .hd{padding:14px var(--space-md) 10px}.w .tabs{margin:0 10px}.w .tab{min-width:64px;padding:6px var(--space-2xs);flex-direction:column;flex:1 0 64px;gap:3px;height:52px;font-size:11px}.w .body{padding:18px var(--space-sm)}.w .ft{padding:var(--space-sm)}.w .fld input[type=text],.w .fld select{width:140px}.w .fld input[type=range]{width:110px}}.w .sl{background:var(--mut)}@supports (color:color-mix(in lab, red, red)){.w .sl{background:color-mix(in srgb,var(--mut) 45%,var(--bg))}}.w .btn:hover{transform:none}.w .hd{padding:var(--space-md) var(--space-md) var(--space-sm);background:var(--surface);border-bottom:1px solid var(--line)}.w .hd b{letter-spacing:-.02em;font-size:18px;font-weight:600}.w .hd small{margin-left:var(--space-xs);color:var(--mut);font-size:11px}.w .tabs{padding:0 var(--space-xs);background:var(--surface);margin:0}.w .tab{white-space:nowrap;border-radius:0;height:48px;font-size:12px;font-weight:500}.w .tab[aria-selected=true]{color:var(--fg);background:var(--chip);font-weight:600}.w .body{padding:var(--space-md);scroll-padding:var(--space-md)}.w .console-intro{margin:0 0 var(--space-md)}.w .console-intro p{font-size:12px;line-height:1.5}.w .console-group{min-width:0;padding:var(--space-md) 0;border-top:1px solid var(--line)}.w .console-group h4{margin:0 0 var(--space-sm);font-size:14px;font-weight:600;line-height:1.4}.w .console-group .mt{margin-top:var(--space-md)}.w .console-group>h4.mt{margin-top:0}.w .fld{gap:var(--space-xs);margin:var(--space-xs) 0;font-size:12px}.w .fld input[type=text],.w .fld select{border-color:var(--mut);height:36px;font-size:12px}.w .tg{padding:var(--space-sm) 0;gap:var(--space-sm)}.w .tg span{font-size:12px;line-height:1.5}.w .console-sizebar{padding:var(--space-xs) var(--space-sm);gap:var(--space-2xs);background:var(--surface)}.w .console-sizebar .sm.ui-btn{min-height:32px;padding:var(--space-2xs) var(--space-xs);font-size:12px}.w .console-size-readout{font-size:11px}.w .ft{padding:var(--space-xs) var(--space-sm);background:var(--bg);font-size:11px}.w .sm.ui-btn{border-radius:4px;font-size:12px;font-weight:500}.w .x{width:36px;height:36px}.w :is(.pre,.tab,.sm,.x):disabled{cursor:not-allowed;opacity:.55}.w :is(button,input,select,a,[tabindex]):focus-visible{outline:2px solid var(--fg);outline-offset:2px;transition:none}.w .tg:has(input:focus-visible){outline-color:var(--fg)}@container rc-console (min-width:460px){.w .sec.act{column-gap:var(--space-lg);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;display:grid}.w .console-intro,.w .sec>.tg{grid-column:1/-1}.w .fld{flex-wrap:wrap}.w .fld input[type=text],.w .fld select{max-width:100%}}@container rc-console (max-width:360px){.w .hd{padding:var(--space-sm)}.w .tabs{padding:0 var(--space-2xs);margin:0}.w .body{padding:var(--space-sm)}.w .tab{height:52px}.w .ft{padding:var(--space-xs)}.w .console-sizebar{padding-block:var(--space-2xs)}.w .console-intro{margin-bottom:var(--space-2xs)}.w .body{padding-top:var(--space-xs)}}@media (pointer:coarse){.w :is(.sm.ui-btn,.pre,.console-theme-mode.ui-btn,.x){min-height:44px}.w .console-theme-mode.ui-btn,.w .x{min-width:44px}}.w .hd{padding-block:var(--space-sm)}.w .console-intro{margin-bottom:var(--space-xs)}@keyframes pulse{50%{opacity:.5}}";
+const HUB_VER = "5.0.0";
+const CONSOLE_CSS = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer daisyui.l1.l2.l3{.ui-tooltip{--ui-tt-bg:var(--color-neutral);--ui-tt-off:calc(100% + .5rem);--ui-tt-radius:min(var(--radius-field), .8rem);--ui-tt-overlap:clamp(1px, calc(var(--radius-field) / 8), 2px);--ui-tt-tail:calc(100% + var(--ui-tt-overlap) + .25rem);--ui-tt-tail-off:max(.5rem, var(--ui-tt-radius));display:inline-block;position:relative}.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{border-radius:var(--radius-field);text-align:center;white-space:normal;max-width:20rem;color:var(--color-neutral-content);opacity:0;background-color:var(--ui-tt-bg);padding-block:.25rem;padding-inline:.5rem;font-size:.875rem;font-weight:400;line-height:1.25;position:absolute}@media (forced-colors:active){.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{outline-offset:-1px;outline:1px solid}}.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before{pointer-events:none;z-index:2;--tw-content:attr(data-tip);content:var(--tw-content);width:max-content;transform:translateX(var(--ui-tt-trans,-50%)) translateY(var(--ui-tt-pos,.25rem));inset:auto auto var(--ui-tt-off) 50%}.ui-tooltip:after{opacity:0;background-color:var(--ui-tt-bg);position:absolute}@media (forced-colors:active){.ui-tooltip:after{background-color:canvastext}}.ui-tooltip:after{content:\"\";pointer-events:none;--ui-mask-tooltip:url(\"data:image/svg+xml,%3Csvg width='10' height='4' viewBox='0 0 8 4' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.500009 1C3.5 1 3.00001 4 5.00001 4C7 4 6.5 1 9.5 1C10 1 10 0.499897 10 0H0C-1.99338e-08 0.5 0 1 0.500009 1Z' fill='black'/%3E%3C/svg%3E%0A\");width:.625rem;height:.25rem;-webkit-mask-position:-1px 0;mask-position:-1px 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:var(--ui-mask-tooltip);-webkit-mask-image:var(--ui-mask-tooltip);mask-image:var(--ui-mask-tooltip);transform:translateX(var(--ui-tt-trans,-50%)) translateY(var(--ui-tt-pos,.25rem));inset:auto auto var(--ui-tt-tail) 50%;display:block}@media (prefers-reduced-motion:no-preference){.ui-tooltip>.ui-tooltip-content,.ui-tooltip[data-tip]:before,.ui-tooltip:after{transition:opacity .2s cubic-bezier(.4,0,.2,1) 75ms,transform .2s cubic-bezier(.4,0,.2,1) 75ms}}:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))>.ui-tooltip-content,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))[data-tip]:before,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible)):after{opacity:1;--ui-tt-pos:0rem}@media (prefers-reduced-motion:no-preference){:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))>.ui-tooltip-content,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible))[data-tip]:before,:is(.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))).ui-tooltip-open,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):hover,.ui-tooltip:is([data-tip]:not([data-tip=\"\"]),:has(.ui-tooltip-content:not(:empty))):has(:focus-visible)):after{transition:opacity .2s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.4,0,.2,1)}}:where(.ui-btn){width:unset}.ui-btn{--ui-size:calc(var(--size-field,.25rem) * 10);--ui-btn-p:1rem;--ui-btn-fg:var(--color-base-content);cursor:pointer;text-align:center;vertical-align:middle;outline-offset:2px;webkit-user-select:none;-webkit-user-select:none;user-select:none;border-width:var(--border);touch-action:manipulation;--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));--ui-btn-border:var(--ui-btn-color,var(--color-base-200));border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field));flex-wrap:nowrap;flex-shrink:0;justify-content:center;align-items:center;gap:.375rem;font-weight:600;transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:.2s;transition-timing-function:cubic-bezier(0,0,.2,1);display:inline-flex}@supports (color:color-mix(in lab, red, red)){.ui-btn{--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 calc(var(--depth) * 5%))}}.ui-btn{--ui-btn-soft-bg:initial;--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn{--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}.ui-btn{--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));height:var(--ui-size);padding-inline:var(--ui-btn-p);font-size:var(--ui-fontsize,.875rem);background-color:var(--ui-btn-bg);color:var(--ui-btn-fg);border-color:var(--ui-btn-border);border-style:var(--ui-btn-border-style,solid);outline-color:var(--ui-btn-color,var(--color-base-content));--tw-prose-links:var(--ui-btn-fg);background-image:none, var(--ui-fx-noise);background-size:auto, calc(var(--noise,0) * 100%);text-shadow:0 .5px oklch(100% 0 0 / calc(var(--depth) * .15));box-shadow:var(--ui-btn-inset) inset, var(--ui-btn-shadow)}.ui-btn:is([type=checkbox],[type=radio]){appearance:none}.ui-btn:is([type=checkbox],[type=radio])[aria-label]:after{--tw-content:attr(aria-label);content:var(--tw-content)}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn)){--ui-btn-color:var(--color-primary);--ui-btn-fg:var(--color-primary-content)}.ui-input{appearance:none;background-color:var(--color-base-100);vertical-align:middle;white-space:nowrap;--ui-size:calc(var(--size-field,.25rem) * var(--ui-in-size-mul,10));--ui-input-color:var(--color-base-content);flex-shrink:1;align-items:center;gap:.5rem;padding-inline:.75rem;display:inline-flex;position:relative}@supports (color:color-mix(in lab, red, red)){.ui-input{--ui-input-color:color-mix(in oklab, var(--color-base-content) 20%, #0000)}}.ui-input{cursor:text;width:clamp(3rem,20rem,100%);height:var(--ui-size);font-size:max(var(--ui-font-size,0rem), var(--ui-font-size-min,.875rem));touch-action:manipulation;border:var(--border) solid var(--ui-input-color,#0000);box-shadow:0 1px var(--ui-input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset;border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field))}@supports (color:color-mix(in lab, red, red)){.ui-input{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset}}.ui-input input{appearance:none;background-color:#0000;border:none;width:100%;height:100%}.ui-input input::placeholder{color:var(--color-base-content);opacity:.5}.ui-input input:focus,.ui-input input:focus-within{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.ui-input input:focus,.ui-input input:focus-within{outline-offset:2px;outline:2px solid #0000}}.ui-input input::-webkit-calendar-picker-indicator{inset-inline-end:-.15em}.ui-input::-webkit-inner-spin-button{margin-inline-end:-10px}.ui-input::-webkit-calendar-picker-indicator{inset-inline-end:.75em}input.ui-input,.ui-input input{text-align:start;display:inline-flex;position:relative}:is(input.ui-input,.ui-input input)[type=url],:is(input.ui-input,.ui-input input)[type=tel],:is(input.ui-input,.ui-input input)[type=email],:is(input.ui-input,.ui-input input)[type=number]{direction:ltr}:is(input.ui-input,.ui-input input)::-webkit-datetime-edit{min-height:100%;text-align:inherit;align-items:center;display:grid}:is(input.ui-input,.ui-input input)::-webkit-date-and-time-value{min-height:100%;text-align:inherit;align-items:center;display:grid}:is(input.ui-input,.ui-input input)::-webkit-inner-spin-button{margin-block:calc(.25rem * var(--ui-spin-my,-3))}:is(input.ui-input,.ui-input input)::-webkit-calendar-picker-indicator{cursor:pointer;width:1em;height:1em;position:absolute}:is(input.ui-input,.ui-input input)::-webkit-color-swatch-wrapper{padding-block:.25rem}.ui-input:focus,.ui-input:focus-within{--ui-input-color:var(--color-base-content);box-shadow:0 1px var(--ui-input-color)}@supports (color:color-mix(in lab, red, red)){.ui-input:focus,.ui-input:focus-within{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000)}}.ui-input:focus,.ui-input:focus-within{outline:2px solid var(--ui-input-color);outline-offset:2px}@media (pointer:coarse){@supports (-webkit-touch-callout:none){.ui-input:focus,.ui-input:focus-within{--ui-font-size:1rem}}}.ui-select{appearance:none;background-color:var(--color-base-100);vertical-align:middle;--ui-size:calc(var(--size-field,.25rem) * var(--ui-sl-size-mul,10));--ui-input-color:var(--color-base-content);flex-shrink:1;align-items:center;gap:.375rem;padding-inline:.75rem 1.75rem;display:inline-flex;position:relative}@supports (color:color-mix(in lab, red, red)){.ui-select{--ui-input-color:color-mix(in oklab, var(--color-base-content) 20%, #0000)}}.ui-select{width:clamp(3rem,20rem,100%);height:var(--ui-size);font-size:max(var(--ui-font-size,0rem), var(--ui-font-size-min,.875rem));touch-action:manipulation;white-space:nowrap;text-overflow:ellipsis;border:var(--border) solid var(--ui-input-color,#0000);box-shadow:0 1px var(--ui-input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 20px) calc(1px + 50%),calc(100% - 16.1px) calc(1px + 50%);background-repeat:no-repeat;background-size:4px 4px,4px 4px;border-start-start-radius:var(--ui-join-ss,var(--radius-field));border-start-end-radius:var(--ui-join-se,var(--radius-field));border-end-end-radius:var(--ui-join-ee,var(--radius-field));border-end-start-radius:var(--ui-join-es,var(--radius-field));overflow:hidden}@supports (color:color-mix(in lab, red, red)){.ui-select{box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * .1)) inset}}[dir=rtl] .ui-select{background-position:12px calc(1px + 50%),16px calc(1px + 50%)}.ui-select[multiple]{background-image:none;height:auto;padding-block:.75rem;padding-inline-end:.75rem;overflow:auto}.ui-select select{appearance:none;width:calc(100% + 2.75rem);height:calc(100% - calc(var(--border) * 2));background:inherit;border-radius:inherit;border-style:none;align-items:center;margin-inline:-.75rem -1.75rem;padding-inline:.75rem 1.75rem}.ui-select select::placeholder{color:var(--color-base-content);opacity:.5}.ui-select select:focus,.ui-select select:focus-within{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.ui-select select:focus,.ui-select select:focus-within{outline-offset:2px;outline:2px solid #0000}}.ui-select select:not(:last-child){background-image:none;margin-inline-end:-1.375rem}:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){--ui-input-color:var(--color-base-content);box-shadow:0 1px var(--ui-input-color)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){box-shadow:0 1px color-mix(in oklab, var(--ui-input-color) calc(var(--depth) * 10%), #0000)}}:is(.ui-select:focus,.ui-select:focus-within,.ui-select:open){outline:2px solid var(--ui-input-color);outline-offset:2px}.ui-select:open{background-image:linear-gradient(135deg,#0000 50%,currentColor 50%),linear-gradient(45deg,currentColor 50%,#0000 50%)}@supports (appearance:base-select){:is(.ui-select,.ui-select select){appearance:base-select}:is(.ui-select,.ui-select select)::picker(select){appearance:base-select}}:is(.ui-select,.ui-select select)::picker(select){color:inherit;border:var(--border) solid var(--color-base-200);border-radius:var(--radius-box);background-color:inherit;max-height:min(24rem,70dvh);box-shadow:0 2px calc(var(--depth) * 3px) -2px oklch(0% 0 0/.2);box-shadow:0 20px 25px -5px rgb(0 0 0/calc(var(--depth) * .1)), 0 8px 10px -6px rgb(0 0 0/calc(var(--depth) * .1));margin-block:.5rem;margin-inline:.5rem;padding:.5rem;translate:-.5rem}:is(.ui-select,.ui-select select)::picker-icon{display:none}@media (forced-colors:active){:is(.ui-select,.ui-select select)::picker-icon{display:block}}:is(.ui-select,.ui-select select) selectedcontent{text-overflow:ellipsis;white-space:nowrap;width:100%;overflow:hidden}:is(.ui-select,.ui-select select) optgroup{padding-top:.5em}:is(.ui-select,.ui-select select) optgroup option:first-child{margin-top:.5em}:is(.ui-select,.ui-select select) option{border-radius:var(--radius-field);padding-block:.375rem;padding-inline:calc(.25rem * var(--ui-option-px,3));white-space:normal;transition-property:color,background-color;transition-duration:.2s;transition-timing-function:cubic-bezier(0,0,.2,1)}:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{cursor:pointer;background-color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{background-color:color-mix(in oklab, var(--color-base-content) 10%, transparent)}}:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){:is(.ui-select,.ui-select select) option:not(:disabled):hover,:is(.ui-select,.ui-select select) option:not(:disabled):focus-visible{outline-offset:2px;outline:2px solid #0000}}:is(.ui-select,.ui-select select) option:not(:disabled):active{background-color:var(--color-neutral);color:var(--color-neutral-content);box-shadow:0 2px calc(var(--depth) * 3px) -2px var(--color-neutral)}[dir=rtl] .ui-select::picker(select){translate:.5rem}[dir=rtl] .ui-select select::picker(select){translate:.5rem}.ui-btn-ghost{--ui-btn-bg:#0000;color:var(--ui-btn-rest-fg,var(--ui-btn-color,var(--color-base-content,currentColor)));--ui-btn-border:#0000;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);background-image:none}}.prose :where(a.ui-btn:not(.ui-btn-link)):not(:where([class~=not-prose],[class~=not-prose] *)){text-decoration-line:none}@layer daisyui.l1{@media (hover:hover){.ui-btn:hover{--ui-btn-bg:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:hover{color:var(--ui-btn-fg);--ui-btn-border:var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-border:color-mix(in oklab, var(--ui-btn-bg), #000 calc(var(--depth) * 5%))}}.ui-btn:hover{--ui-btn-border-style:solid;--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:hover{--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));translate:0 .5px}@supports (color:color-mix(in lab, red, red)){.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 5%)}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:active:not(.ui-btn-active,[aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border-style:solid;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0)}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200));color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-border:color-mix(in oklab, var(--ui-btn-bg), #000 calc(var(--depth) * 5%))}}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-border-style:solid;--ui-btn-inset:0 .5px 0 .5px oklch(100% 0 0 / calc(var(--depth) * 6%));--ui-btn-shadow:0 3px 2px -2px var(--ui-btn-bg), 0 4px 3px -2px var(--ui-btn-bg)}@supports (color:color-mix(in lab, red, red)){.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){--ui-btn-shadow:0 3px 2px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000), 0 4px 3px -2px color-mix(in oklab, var(--ui-btn-bg) calc(var(--depth) * 30%), #0000)}}.ui-btn:where(:checked:not(.ui-filter [type=radio].ui-btn),:not([type=radio],[type=checkbox]):focus-visible){isolation:isolate}.ui-btn:focus-visible,.ui-btn:has(:focus-visible){isolation:isolate;outline-width:2px;outline-style:solid}}@layer daisyui.l1.l2{.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-bg:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 5%)}}.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){color:var(--ui-btn-fg,var(--color-base-content));--ui-btn-border:var(--ui-btn-color,var(--color-base-200))}@supports (color:color-mix(in lab, red, red)){.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border:color-mix(in oklab, var(--ui-btn-color,var(--color-base-200)), #000 7%)}}.ui-btn:is([aria-pressed=true],[aria-checked=true],[aria-current]:not([aria-current=false],[aria-current=\"\"])){--ui-btn-border-style:solid;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);isolation:isolate}.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input{cursor:not-allowed;border-color:var(--color-base-200);background-color:var(--color-base-200)}:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input):is(input),:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) :is(input){color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input):is(input),:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) :is(input){color:color-mix(in oklab, var(--color-base-content) 40%, transparent)}}.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input{box-shadow:none}:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input)::placeholder,:is(.ui-input:has(>input[disabled]),.ui-input:is(:disabled,[disabled]),fieldset:disabled .ui-input) ::placeholder{color:var(--color-base-content);opacity:.2}.ui-input:has(>input[disabled])>input[disabled]{cursor:not-allowed}.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select{cursor:not-allowed;border-color:var(--color-base-200);background-color:var(--color-base-200)}:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select):is(select),:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) :is(select){color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select):is(select),:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) :is(select){color:color-mix(in oklab, var(--color-base-content) 40%, transparent)}}.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select{box-shadow:none}:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select)::placeholder,:is(.ui-select:has(>select[disabled]),.ui-select:is(:disabled,[disabled]),fieldset:disabled .ui-select) ::placeholder{color:var(--color-base-content);opacity:.2}.ui-select:has(>select[disabled])>select[disabled]{cursor:not-allowed}.ui-select-sm{--ui-sl-size-mul:8;--ui-font-size-min:.75rem;--ui-option-px:2.5}.ui-floating-label:has(.ui-select-sm){--ui-top-mul:4;--ui-font-size:.75rem}.ui-btn-sm{--ui-fontsize:.75rem;--ui-btn-p:.75rem;--ui-size:calc(var(--size-field,.25rem) * 8)}}@layer daisyui{.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){pointer-events:none;color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:color-mix(in oklch, var(--color-base-content) 20%, #0000)}}.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){--ui-btn-bg:#0000;--ui-btn-border:#0000;--ui-btn-inset:0 0 0 0 oklch(0% 0 0/0);--ui-btn-shadow:0 0 0 0 oklch(0% 0 0/0);background-image:none}.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ui-btn-link,.ui-btn-ghost){background-color:var(--color-base-content)}@supports (color:color-mix(in lab, red, red)){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]):not(.ui-btn-link,.ui-btn-ghost){background-color:color-mix(in oklab, var(--color-base-content) 10%, transparent)}}@media (forced-colors:active){.ui-btn:is(.ui-btn-disabled,:disabled,[disabled],[aria-disabled=true]){color:graytext;border-color:graytext}}}:is(.ui-input[type=url],.ui-input[type=tel],.ui-input[type=email],.ui-input[type=number]):dir(rtl){border-start-start-radius:var(--ui-join-se,var(--radius-field));border-start-end-radius:var(--ui-join-ss,var(--radius-field));border-end-end-radius:var(--ui-join-es,var(--radius-field));border-end-start-radius:var(--ui-join-ee,var(--radius-field))}:root,:host{--font-body:\"Segoe UI\", system-ui, sans-serif;--space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:40px;--rc-shadow:0 12px 32px #0003, 0 2px 6px #0002;--rc-shadow-small:0 3px 10px #0002;--rc-radius:8px;--ai-bg:#20212a;--ai-surface:#292b36;--ai-fg:#f3f4f6;--ai-rule:#636674;--ai-accent:#a5b4fc;--ai-secondary:#c4b5fd;--ai-muted:#b9becb}html,body{overflow-x:clip}.w,.w :is(button,input,select,textarea,kbd){font-family:var(--font-body)}.w :is(h1,h2,h3,h4){overflow-wrap:break-word;text-wrap:balance;min-width:0}.w :is(button,input,select):disabled{opacity:.55;cursor:not-allowed}.w button:active{filter:brightness(.92)}@media (prefers-reduced-motion:reduce){.w *{animation:none!important}.w :not(#ai-panel),.w :before,.w :after{transition:none!important}}.w #rc-music-toggle{pointer-events:auto;background:var(--bg);width:44px;height:44px;min-height:44px;color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small);border-radius:6px;padding:8px;position:fixed}.w #rc-music-toggle svg,.w .music-heading svg{flex-shrink:0;width:24px;height:24px}.w .music-settings{box-sizing:border-box;overscroll-behavior:contain;pointer-events:auto;background:var(--bg);width:min(340px,100dvw - 24px);max-height:calc(100dvh - 24px);color:var(--fg);border:1px solid var(--line);border-radius:var(--rc-radius);box-shadow:var(--rc-shadow-small);font:14px/1.5 var(--font-body);margin:0;padding:16px;position:fixed;inset:auto;overflow:auto}.w .music-heading{border-bottom:1px solid var(--line);align-items:center;gap:12px;margin:-16px -16px 16px;padding:12px 16px;display:flex}.w .music-heading h2{flex:1;margin:0;font-size:18px;font-weight:600}.w .music-heading button{width:44px;min-height:44px;padding:0;font-size:24px}.w #rc-music-load.ui-btn{background:var(--acc);color:var(--bg);border-color:#0000}.w #rc-music-load.ui-btn:hover{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-load.ui-btn:hover{background:color-mix(in srgb,var(--acc) 90%,var(--fg))}}.w #rc-music-stop.ui-btn{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-stop.ui-btn{background:color-mix(in srgb,var(--secondary) 5%,var(--bg))}}.w #rc-music-stop.ui-btn{border-color:var(--line);color:var(--mut);font-weight:500}.w #rc-music-stop.ui-btn:hover{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w #rc-music-stop.ui-btn:hover{background:color-mix(in srgb,var(--secondary) 11%,var(--bg))}}.w #rc-music-stop.ui-btn:hover{border-color:var(--line);color:var(--fg)}.w #rc-command-toggle{pointer-events:auto;background:var(--bg);width:44px;height:44px;min-height:44px;color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small);border-radius:6px;padding:8px;position:fixed}.w #rc-command-toggle svg{flex-shrink:0;width:24px;height:24px}:root,:host{--font-command-mono:ui-monospace, \"Cascadia Mono\", \"Cascadia Code\", \"JetBrains Mono\", \"Fira Code\", Consolas, monospace;--color-command-bg:#0c1017;--color-command-chrome:#131923;--color-command-surface:#161d29;--color-command-fg:#e2e8f0;--color-command-muted:#7d8da6;--color-command-line:#243044;--color-command-accent:#7dd3fc;--color-command-ok:#4ade80;--color-command-warn:#fbbf24;--color-command-violet:#c4b5fd;--color-command-error:#f87171}.w .rc-command-panel{box-sizing:border-box;background:var(--color-command-bg);width:min(340px,100dvw - 24px);height:500px;max-height:calc(100dvh - 24px);color:var(--color-command-fg);border:1px solid var(--color-command-line);border-radius:var(--rc-radius);font:12.5px/1.55 var(--font-command-mono);pointer-events:auto;color-scheme:dark;margin:0;padding:0;position:fixed;inset:auto;overflow:hidden;box-shadow:0 16px 38px #00000080,0 2px 8px #00000059}.w .rc-command-panel:popover-open{flex-direction:column;display:flex}.w .rc-command-panel *{font-family:var(--font-command-mono)}@keyframes rc-sh-rainbow{0%{background-position:0 0}to{background-position:200px 200px}}@keyframes rc-sh-rainbow-bg{0%{background-position:0 0,0 0}to{background-position:0 0,200px 200px}}.w[data-rainbow=on]{--fg:#f8fafc;--mut:#d8e2f2;--line:#ffffff2e;--surface:#0a0e167a;--chip:#0f172a8f;--bg:#0a0e168f}.w[data-rainbow=on] :is(.panel,.rc-command-panel,.music-settings){background-image:linear-gradient(#0a0e168a,#0a0e16ad),var(--rc-rainbow-grad,linear-gradient(135deg,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040));animation:rc-sh-rainbow-bg var(--rc-rainbow-speed,1.7s) linear infinite;background-repeat:no-repeat,repeat;background-size:100% 100%,400px 400px}.w[data-rainbow=on] :is(.rc-command-heading,.rc-command-search,.rc-command-suggestions){background:#0a0e1685}.w[data-rainbow=on] .rc-command-help{background:#080c12ad}.w[data-rainbow=on] :is(.rc-command-banner,.rc-cmd-help-card,.rc-cmd-man,.rc-cmd-status-card,.rc-cmd-ls-grid,.rc-command-theme-choice){background:#0c10189e}.w[data-rainbow=on] .ft{background:#0a0e1694}.w[data-rainbow=on] .rc-command-panel:before{content:\"\";z-index:5;pointer-events:none;background-image:var(--rc-rainbow-grad,linear-gradient(135deg,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040));height:2px;animation:rc-sh-rainbow var(--rc-rainbow-speed,1.7s) linear infinite;background-repeat:repeat;background-size:400px 400px;position:absolute;top:0;left:0;right:0}.w[data-rainbow=on] :is(.fab,.btn-primary,.rc-term-dot){background-image:var(--rc-rainbow-grad,linear-gradient(135deg,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#f0a,#ff0040));animation:rc-sh-rainbow var(--rc-rainbow-speed,1.7s) linear infinite;background-repeat:repeat;background-size:400px 400px}.w[data-rainbow=on][data-rainbow-scope=hyper] .rc-command-panel{border-color:#7dd3fc;box-shadow:0 0 0 1px #7dd3fc59,0 0 24px #a855f752,0 16px 38px #0000008c}.w[data-rainbow=on][data-rainbow-scope=hyper] .panel{box-shadow:0 0 0 1px #7dd3fc59,0 0 24px #ec489947,var(--rc-shadow);border-color:#7dd3fc}.w .rc-rainbow-preview{border:1px solid var(--color-command-line);height:10px;animation:rc-sh-rainbow var(--rc-rainbow-speed,1.7s) linear infinite;background-repeat:repeat;background-size:400px 400px;border-radius:3px;margin-top:8px}.w .rc-command-heading{background:var(--color-command-chrome);border-bottom:1px solid var(--color-command-line);flex:none;align-items:center;gap:6px;min-height:38px;padding:4px 8px 4px 10px;display:flex}.w .rc-term-dot{background:var(--color-command-ok);border-radius:50%;flex:none;width:8px;height:8px;box-shadow:0 0 0 2px #4ade8029}.w .rc-command-panel[data-exit=error] .rc-term-dot{background:var(--color-command-error);box-shadow:0 0 0 2px #f871712e}.w .rc-terminal-icon{color:var(--color-command-muted);flex:none;display:flex}.w .rc-terminal-icon svg{width:15px;height:15px}.w .rc-command-heading h2{font:600 12.5px/1.2 var(--font-command-mono);letter-spacing:.01em;color:var(--color-command-fg);flex:none;margin:0}.w .rc-command-cwd{text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--color-command-violet);font:500 11px/1.35 var(--font-command-mono);background:#c4b5fd1a;border:1px solid #c4b5fd38;border-radius:4px;padding:1px 6px;overflow:hidden}.w .rc-command-spacer{flex:1;min-width:4px}.w .rc-command-kicker{background:var(--color-command-surface);border:1px solid var(--color-command-line);color:var(--color-command-muted);font:500 10px/1.35 var(--font-command-mono);border-radius:4px;flex:none;padding:1px 5px}.w .rc-command-heading .ui-btn{width:30px;height:30px;min-height:30px;color:var(--color-command-muted);box-shadow:none;font:400 18px/1 var(--font-command-mono);background:0 0;border:0;border-radius:5px;flex:none;padding:0}.w .rc-command-heading .ui-btn:hover{background:var(--color-command-surface);color:var(--color-command-fg)}.w .rc-command-body{flex-direction:column;flex:1;min-width:0;min-height:0;padding:0;display:flex}.w .rc-command-history{overscroll-behavior:contain;cursor:text;scrollbar-width:thin;scrollbar-color:var(--color-command-line) var(--color-command-bg);flex:1;min-height:0;margin:0;padding:12px 14px;list-style:none;overflow:hidden auto}.w .rc-command-history::-webkit-scrollbar{width:6px}.w .rc-command-history::-webkit-scrollbar-track{background:var(--color-command-bg)}.w .rc-command-history::-webkit-scrollbar-thumb{background:var(--color-command-line);border-radius:99px}.w .rc-command-line{color:var(--color-command-fg);font:12.5px/1.55 var(--font-command-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0}.w .rc-command-line.output{color:#cbd5e1}.w .rc-command-line.output+.rc-command-line.output{margin-top:2px}.w .rc-command-line.command{white-space:normal;word-break:break-word;flex-wrap:wrap;align-items:baseline;gap:0 5px;margin-top:10px;margin-bottom:3px;display:flex}.w .rc-command-line.command:first-child{margin-top:0}.w .rc-echo-prompt{color:var(--color-command-ok);-webkit-user-select:none;user-select:none;font-weight:700}.w .rc-echo-prompt.is-cancel{color:var(--color-command-error)}.w .rc-echo-cwd{color:var(--color-command-violet);font-weight:500}.w .rc-echo-cmd{color:var(--color-command-accent);font-weight:600}.w .rc-echo-args{color:var(--color-command-warn)}.w .rc-echo-cancel{color:var(--color-command-error);font-weight:600}.w .rc-command-line.error{border-left:2px solid var(--color-command-error);color:var(--color-command-error);background:#f871710f;border-radius:0 4px 4px 0;margin-top:2px;margin-bottom:4px;padding:3px 0 3px 8px}.w .rc-command-banner{border-left:2px solid var(--color-command-accent);background:var(--color-command-surface);white-space:normal;border-radius:0 6px 6px 0;margin-bottom:6px;padding:8px 10px}.w .rc-banner-title{color:var(--color-command-fg);align-items:center;gap:6px;margin:0 0 3px;font-size:12.5px;font-weight:600;display:flex}.w .rc-banner-tag{color:var(--color-command-accent);background:#7dd3fc24;border-radius:3px;padding:0 5px;font-size:10.5px;font-weight:600}.w .rc-banner-sub{color:var(--color-command-muted);margin:0;font-size:11.5px;line-height:1.5}.w .rc-banner-sub code{color:var(--color-command-accent);font:inherit}.w .rc-cmd-help-card{background:var(--color-command-surface);border:1px solid var(--color-command-line);box-sizing:border-box;white-space:normal;border-radius:6px;flex-direction:column;gap:8px;min-width:0;margin:4px 0 6px;padding:9px 10px;display:flex}.w .rc-cmd-help-group{flex-direction:column;gap:2px;min-width:0;display:flex}.w .rc-cmd-help-group-title{color:var(--color-command-violet);font:600 10.5px/1.35 var(--font-command-mono);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid #243044e6;margin:0 0 2px;padding-bottom:2px}.w .rc-cmd-help-item{box-sizing:border-box;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:4px;flex-direction:column;align-items:stretch;gap:1px;width:100%;min-width:0;padding:4px 6px;display:flex}.w .rc-cmd-help-item:hover{background:#7dd3fc1a}.w .rc-cmd-help-row{flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;display:flex}.w .rc-cmd-help-name{color:var(--color-command-accent);font-size:12px;font-weight:600;line-height:1.35}.w .rc-cmd-help-usage{color:var(--color-command-warn);overflow-wrap:anywhere;min-width:0;font-size:10.5px;line-height:1.35}.w .rc-cmd-help-desc{color:var(--color-command-muted);overflow-wrap:anywhere;font-size:11px;line-height:1.35}.w .rc-cmd-help-footer{border-top:1px solid var(--color-command-line);color:var(--color-command-muted);overflow-wrap:anywhere;flex-direction:column;gap:4px;padding-top:7px;font-size:10.5px;line-height:1.45;display:flex}.w .rc-cmd-help-footer p{margin:0}.w .rc-cmd-help-footer code{color:var(--color-command-accent);background:#7dd3fc14;border-radius:3px;padding:0 3px}.w .rc-cmd-tip{border:1px dashed var(--color-command-line);color:var(--color-command-muted);white-space:normal;overflow-wrap:anywhere;background:#7dd3fc0d;border-radius:4px;margin:6px 0 0;padding:4px 6px;font-size:10.5px;line-height:1.45}.w .rc-cmd-tip code{color:var(--color-command-accent);background:#7dd3fc1a;border-radius:3px;padding:0 3px}.w .rc-tip-badge{letter-spacing:.04em;color:var(--color-command-accent);background:#7dd3fc24;border-radius:3px;padding:0 4px;font-size:9px;font-weight:700;display:inline-block}.w .rc-cmd-tip.is-secret{color:#e9d5ff;background:#a78bfa14;border-color:#c4b5fd73}.w .rc-cmd-tip.is-secret .rc-tip-badge{color:#fde68a;background:#f59e0b38}.w .rc-cmd-tip.is-secret code{color:#f5d0fe;background:#d946ef29}.w .rc-cmd-man{background:var(--color-command-surface);border:1px solid var(--color-command-line);box-sizing:border-box;white-space:normal;border-radius:6px;flex-direction:column;gap:6px;min-width:0;margin:4px 0 6px;padding:9px 10px;display:flex}.w .rc-man-head{border-bottom:1px solid var(--color-command-line);justify-content:space-between;align-items:center;gap:8px;min-width:0;padding-bottom:5px;display:flex}.w .rc-man-head h3{color:var(--color-command-accent);margin:0;font-size:13px;font-weight:700;line-height:1.3}.w .rc-man-tag{color:var(--color-command-violet);background:#c4b5fd1f;border:1px solid #c4b5fd3d;border-radius:3px;flex:none;padding:1px 6px;font-size:10px;font-weight:600}.w .rc-man-desc{color:var(--color-command-fg);overflow-wrap:anywhere;margin:0;font-size:11.5px;line-height:1.45}.w .rc-man-row{flex-direction:column;gap:3px;min-width:0;display:flex}.w .rc-man-label{color:var(--color-command-muted);text-transform:uppercase;letter-spacing:.04em;font-size:10px;font-weight:600}.w .rc-man-code{background:var(--color-command-chrome);border:1px solid var(--color-command-line);color:var(--color-command-warn);overflow-wrap:anywhere;border-radius:4px;padding:4px 7px;font-size:11px;line-height:1.4;display:block}.w .rc-man-chips{flex-wrap:wrap;gap:4px;min-width:0;display:flex}.w .rc-man-chip{box-sizing:border-box;border:1px solid var(--color-command-line);background:var(--color-command-chrome);max-width:100%;color:var(--color-command-accent);text-align:left;cursor:pointer;overflow-wrap:anywhere;border-radius:4px;padding:2px 6px;font-size:11px;line-height:1.35}.w .rc-man-chip:hover{border-color:var(--color-command-accent);background:#7dd3fc1a}.w .rc-man-chip.is-static{color:var(--color-command-muted);cursor:default}.w .rc-man-chip.is-static:hover{border-color:var(--color-command-line);background:var(--color-command-chrome)}.w .rc-man-chip.is-example{color:var(--color-command-ok)}.w .rc-cmd-status-card{background:var(--color-command-surface);border:1px solid var(--color-command-line);white-space:normal;border-radius:6px;margin:4px 0 6px;padding:9px 10px}.w .rc-status-head{border-bottom:1px solid var(--color-command-line);color:var(--color-command-ok);justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding-bottom:5px;font-size:12px;font-weight:600;display:flex}.w .rc-status-head span:last-child{color:var(--color-command-muted);font-size:11px;font-weight:500}.w .rc-status-grid{grid-template-columns:minmax(68px,auto) minmax(0,1fr);gap:2px 10px;font-size:11.5px;line-height:1.45;display:grid}.w .rc-status-key{color:var(--color-command-muted)}.w .rc-status-val{color:var(--color-command-fg);overflow-wrap:anywhere}.w .rc-status-val.is-on{color:var(--color-command-ok)}.w .rc-status-val.is-off{color:var(--color-command-warn)}.w .rc-status-palette{border:1px solid var(--color-command-line);border-radius:3px;height:8px;margin-top:8px;display:flex;overflow:hidden}.w .rc-status-palette span{flex:1}.w .rc-cmd-ls-grid{background:var(--color-command-surface);border:1px solid var(--color-command-line);white-space:normal;border-radius:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px;margin:4px 0 6px;padding:8px;display:grid}.w .rc-cmd-ls-item{min-width:0;color:var(--color-command-accent);font:500 11.5px/1.35 var(--font-command-mono);text-align:left;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;background:0 0;border:1px solid #0000;border-radius:4px;padding:3px 5px;overflow:hidden}.w .rc-cmd-ls-item:hover{background:#7dd3fc1a;border-color:#7dd3fc47}.w .rc-cmd-ls-item.is-util{color:var(--color-command-violet)}.w .rc-command-theme-help{white-space:normal;min-width:0;margin-block:6px 4px}.w .rc-command-theme-help h3{color:var(--color-command-fg);font:600 13px/1.4 var(--font-command-mono);margin:0}.w .rc-command-theme-help p{color:var(--color-command-muted);font:11.5px/1.45 var(--font-command-mono);margin:3px 0 9px}.w .rc-command-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none;display:grid}.w .rc-command-theme-grid li{min-width:0}.w .rc-command-theme-choice{box-sizing:border-box;border:1px solid var(--color-command-line);background:var(--color-command-surface);width:100%;min-height:74px;color:var(--color-command-fg);font:inherit;text-align:left;cursor:pointer;border-radius:6px;flex-direction:column;align-items:stretch;gap:3px;padding:8px;display:flex}.w .rc-command-theme-choice:hover{border-color:var(--color-command-accent);background:var(--color-command-chrome)}.w .rc-command-theme-swatches{height:10px;box-shadow:0 0 0 1px var(--color-command-line);border-radius:2px;margin-bottom:3px;display:flex;overflow:hidden}.w .rc-command-theme-swatches span{flex:1}.w .rc-command-theme-name{font:600 12px/1.35 var(--font-command-mono)}.w .rc-command-theme-choice code{color:var(--color-command-muted);font:10.5px/1.4 var(--font-command-mono);overflow-wrap:anywhere}.w .rc-command-suggestions{background:var(--color-command-chrome);border-top:1px solid var(--color-command-line);scrollbar-width:thin;scrollbar-color:var(--color-command-line) var(--color-command-chrome);flex:none;max-height:132px;margin:0;padding:4px 6px;list-style:none;overflow:hidden auto}.w .rc-command-suggestions[hidden]{display:none}.w .rc-command-suggestions li{min-width:0}.w .rc-command-suggestion{box-sizing:border-box;width:100%;color:var(--color-command-fg);font:11.5px/1.4 var(--font-command-mono);text-align:left;cursor:pointer;background:0 0;border:0;border-radius:4px;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 7px;display:flex}.w .rc-command-suggestion code{text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:48%;color:var(--color-command-accent);font:600 11.5px/1.4 var(--font-command-mono);flex:0 auto;overflow:hidden}.w .rc-command-suggestion span{text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--color-command-muted);text-align:right;flex:1 1 0;font-size:11px;overflow:hidden}.w .rc-command-suggestion:hover,.w .rc-command-suggestion.is-active{color:var(--color-command-fg);background:#7dd3fc1f}.w .rc-command-suggestion.is-active code{color:#bae6fd}.w .rc-command-search{background:var(--color-command-chrome);border-top:1px solid var(--color-command-line);flex:none;padding:6px 8px 6px 12px;transition:border-color .14s}.w .rc-command-search:focus-within{border-top-color:var(--color-command-accent)}.w .rc-command-search form{align-items:center;gap:6px;min-width:0;margin:0;display:flex}.w .rc-terminal-prompt{font:600 12.5px/1.4 var(--font-command-mono);-webkit-user-select:none;user-select:none;flex:none;align-items:center;gap:5px;display:inline-flex}.w .rc-terminal-prompt .rc-prompt-arrow{color:var(--color-command-ok)}.w .rc-command-panel[data-exit=error] .rc-terminal-prompt .rc-prompt-arrow{color:var(--color-command-error)}.w .rc-terminal-prompt .rc-prompt-cwd{color:var(--color-command-violet);font-weight:500}.w .rc-command-input-wrap{flex:1;align-items:center;min-width:0;display:flex;position:relative}.w .rc-command-ghost{pointer-events:none;white-space:pre;font:12.5px/1.4 var(--font-command-mono);letter-spacing:0;text-indent:0;align-items:center;margin:0;padding:0;display:flex;position:absolute;inset:0;overflow:hidden}.w .rc-ghost-prefix{color:#0000;font:inherit;letter-spacing:inherit}.w .rc-ghost-suffix{color:var(--color-command-muted);opacity:.65;font:inherit;letter-spacing:inherit}.w .rc-command-search .ui-input{z-index:1;box-sizing:border-box;width:100%;min-width:0;height:30px;min-height:30px;color:var(--color-command-fg);caret-color:var(--color-command-ok);font:12.5px/1.4 var(--font-command-mono);letter-spacing:0;text-indent:0;box-shadow:none;padding:0;background:0 0;border:0;border-radius:0;outline:none;flex:1;margin:0;padding-block:0;padding-inline:0;position:relative}.w .rc-command-search .ui-input::placeholder{color:var(--color-command-muted);opacity:.7}.w .rc-command-search .ui-input:focus-visible{outline:none}.w .rc-terminal-submit.ui-btn{border:1px solid var(--color-command-line);background:var(--color-command-surface);width:28px;height:28px;min-height:28px;color:var(--color-command-muted);font:600 13px/1 var(--font-command-mono);box-shadow:none;border-radius:5px;flex:none;padding:0}.w .rc-terminal-submit.ui-btn:hover{border-color:var(--color-command-accent);color:var(--color-command-accent);background:#7dd3fc1a}.w .rc-command-help{border-top:1px solid var(--color-command-line);min-height:24px;font:10.5px/1.4 var(--font-command-mono);color:var(--color-command-muted);background:#090d13;flex:none;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:2px 10px;display:flex}.w .rc-statusline-left{align-items:center;gap:8px;min-width:0;display:flex}.w .rc-exit-badge{color:var(--color-command-ok);background:#4ade801f;border-radius:3px;padding:0 5px;font-weight:600}.w .rc-exit-badge.is-err{color:var(--color-command-error);background:#f8717124}.w .rc-cmd-count{color:var(--color-command-muted);white-space:nowrap}.w .rc-statusline-hints{white-space:nowrap;text-overflow:ellipsis;color:var(--color-command-muted);overflow:hidden}.w .rc-command-panel button:active{transform:translateY(1px)}.w .rc-command-panel button:disabled{opacity:.5;cursor:not-allowed;transform:none}.w .rc-command-panel [aria-busy=true]{cursor:progress}.w .rc-command-panel :is(button,[tabindex]):focus-visible{outline:2px solid var(--color-command-accent);outline-offset:1px}.w .rc-command-label,.w .rc-command-status{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}@media (pointer:coarse){.w .rc-command-heading .ui-btn,.w .rc-terminal-submit.ui-btn{width:44px;height:44px;min-height:44px}.w .rc-command-search .ui-input{height:44px;min-height:44px}}@media (prefers-reduced-motion:reduce){.w .rc-command-panel button:active{transform:none}.w .rc-command-search{transition:none}.w[data-rainbow=on] .rc-command-panel:before,.w .rc-rainbow-preview,.w[data-rainbow=on] :is(.panel,.rc-command-panel,.music-settings,.fab,.btn-primary,.rc-term-dot){animation:none}}.w .hd #rc-open-updates{justify-content:center;align-items:center;gap:var(--space-xs);height:auto;min-height:36px;padding:var(--space-xs) var(--space-sm);border:1px solid var(--line);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-family:var(--font-body);box-shadow:none;flex:none;margin-inline-start:auto;font-size:12px;font-weight:500;line-height:1.3;transition:none;display:inline-flex}.w .hd #rc-open-updates svg{flex:none;width:16px;height:16px}@media (hover:hover){.w .hd #rc-open-updates:hover:not(:disabled){background:var(--chip);border-color:var(--mut)}}.w .hd #rc-open-updates:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.w .hd #rc-open-updates:active:not(:disabled){background:var(--chip);border-color:var(--fg)}.w .hd #rc-open-updates:disabled{opacity:.55;cursor:not-allowed}.w .hd #rc-open-updates[aria-busy=true]{cursor:progress}.w .console-updates{flex:none}.w .console-updates p{color:var(--fg);margin:0;font-size:12px;line-height:1.5}.w .console-updates p:not(:empty){padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--line)}@media (pointer:coarse){.w .hd #rc-open-updates{min-height:44px}}.w .rc-backup-frame{background:0 0;border:0;width:100%;height:112px;display:block;overflow:hidden}.console-theme-help{color:var(--mut);margin:0 0 var(--space-sm);font-size:11px;line-height:1.5}.console-theme-modes{gap:6px;display:flex}.w .console-theme-mode.ui-btn{border:1px solid var(--line);background:var(--surface);width:34px;height:34px;min-height:34px;color:var(--fg);box-shadow:none;border-radius:6px;padding:6px}.w .console-theme-mode.ui-btn:hover{border-color:var(--acc);background:var(--chip)}.w .console-theme-mode.ui-btn[aria-pressed=true]{color:var(--acc);border-color:var(--acc);background:var(--chip);box-shadow:inset 0 0 0 1px var(--acc)}.console-theme-mode svg{pointer-events:none;flex:none;width:20px;height:20px}.w .presets{margin-bottom:var(--space-sm);grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;display:grid}.w .pre{padding:10px var(--space-xs);gap:var(--space-xs);background:0 0;border-radius:7px;flex-direction:column;justify-content:center;min-height:64px;font-size:12px}.w .sec[data-sec=theme] .col{background:0 0;border-radius:0;min-height:44px;font-size:12px;line-height:1.4}.w .pre:hover{background:var(--surface)}.w .console-theme-mode.ui-tooltip{--tt-bg:var(--fg);--tt-text:var(--bg)}.w .console-theme-mode.ui-tooltip:before{font-size:11px;font-weight:500}.w .console-mode-hint{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 12px/1.4 var(--font-body);white-space:nowrap;box-shadow:var(--rc-shadow-small);border-radius:6px;margin:0;padding:6px 9px;position:fixed;inset:auto;overflow:visible;transform:translate(-50%,-100%)}.w .console-mode-hint:after{content:\"\";background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);width:6px;height:6px;position:absolute;top:calc(100% - 3px);left:50%;transform:translate(-50%)rotate(45deg)}.w .console-mode-hint{opacity:0;transition-behavior:allow-discrete;transition-property:opacity,display,overlay;transition-duration:.16s;transition-timing-function:ease}.w .console-mode-hint:popover-open{opacity:1}@starting-style{.w .console-mode-hint:popover-open{opacity:0}}@media (prefers-reduced-motion:reduce){.w .console-mode-hint{transition-duration:50ms}}.w .console-theme-mode.tooltip-dismissed:before,.w .console-theme-mode.tooltip-dismissed:after{visibility:hidden;opacity:0}@container rc-console (min-width:460px){.w .body{padding-inline:var(--space-lg)}.w .pre{padding-inline:var(--space-sm);flex-direction:row;justify-content:flex-start}.w .grid{column-gap:var(--space-lg)}}.w :is(#up,#theme-import).ui-btn{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w :is(#up,#theme-import).ui-btn{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}.w :is(#up,#theme-import).ui-btn{border-color:var(--line);color:var(--fg)}.w :is(#up,#theme-import).ui-btn:hover{background:var(--acc)}@supports (color:color-mix(in lab, red, red)){.w :is(#up,#theme-import).ui-btn:hover{background:color-mix(in srgb,var(--acc) 17%,var(--bg))}}.w :is(#up,#theme-import).ui-btn:hover{border-color:var(--line)}.w :is(#clearbg,#theme-export).ui-btn{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w :is(#clearbg,#theme-export).ui-btn{background:color-mix(in srgb,var(--secondary) 5%,var(--bg))}}.w :is(#clearbg,#theme-export).ui-btn{border-color:var(--line);color:var(--mut);font-weight:500}.w :is(#clearbg,#theme-export).ui-btn:hover{background:var(--secondary)}@supports (color:color-mix(in lab, red, red)){.w :is(#clearbg,#theme-export).ui-btn:hover{background:color-mix(in srgb,var(--secondary) 11%,var(--bg))}}.w :is(#clearbg,#theme-export).ui-btn:hover{border-color:var(--line);color:var(--fg)}.w .console-group:has(.presets){border-top:0;padding-top:0;padding-bottom:0}.w .console-theme-help{margin:0 0 var(--space-sm);font-size:12px;line-height:1.5}.w .presets{gap:var(--space-xs);margin-bottom:var(--space-sm);grid-template-columns:repeat(2,minmax(0,1fr))}.w .pre{min-height:40px;padding:var(--space-xs);justify-content:flex-start;gap:var(--space-xs);border-radius:4px;flex-direction:row;font-weight:500}.w .sw{border-radius:2px;flex:none;width:40px;height:20px}.w .sec[data-sec=theme] .grid{gap:0 var(--space-sm);margin-bottom:0}.w .sec[data-sec=theme] .col{border:0;border-bottom:1px solid var(--line);padding:var(--space-xs) 0;justify-content:space-between;gap:var(--space-xs);flex-direction:row-reverse;min-height:52px;font-size:12px;font-weight:400;transition:none}.w .sec[data-sec=theme] .col:nth-last-child(-n+2){border-bottom:0}.w .sec[data-sec=theme] .col input[type=color]{width:28px;height:28px;box-shadow:none;border-radius:4px}.w .sec[data-sec=theme] .col input[type=color]::-webkit-color-swatch{border-radius:3px}.w .console-theme-help{margin-bottom:var(--space-xs);font-size:11px;line-height:1.5}.w .console-group:has(.presets)>h4{margin-bottom:var(--space-xs)}@container rc-console (min-width:460px){.w .sec[data-sec=theme] .console-group:has(.grid){grid-column:1/-1}.w .sec[data-sec=theme] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.w .sec[data-sec=theme] .col:nth-last-child(-n+3){border-bottom:0}.w .console-group:has(.presets){grid-column:1/-1}.w .presets{grid-template-columns:repeat(3,minmax(0,1fr))}}@container rc-console (max-width:360px){.w .console-theme-mode.ui-btn{width:40px;height:40px;min-height:40px}.w .pre{min-height:44px}.w .console-group:has(.presets)>h4{margin-bottom:var(--space-2xs)}.w .console-group:has(.presets)>.fld{margin-block:var(--space-2xs)}.w .presets{row-gap:var(--space-2xs)}}.w .console-group:has([data-k=fontSize]){--font-well:var(--bg);--font-rule:var(--line);--font-track:var(--mut)}@supports (color:color-mix(in lab, red, red)){.w .console-group:has([data-k=fontSize]){--font-track:color-mix(in srgb,var(--mut) 42%,var(--bg))}}.w .console-group:has([data-k=fontSize]){margin-block:var(--space-md);padding:var(--space-sm) var(--space-md) var(--space-md);border-block:1px solid var(--font-rule);background:var(--font-well);border-inline-start:0}.w .console-group:has([data-k=fontSize])>h4{justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin:0 0 var(--space-sm);font-size:13px;line-height:1.3;display:flex}.w .console-group:has([data-k=fontSize])>h4:after{content:\"Aa\" / \"\";color:var(--fg);letter-spacing:-.08em;flex:none;font-size:1.35em;font-weight:650;line-height:1}.w .console-group:has([data-k=fontSize]) .fld{align-items:start;gap:var(--space-2xs);padding-block:var(--space-sm);border-block-end:1px solid var(--line);grid-template-columns:minmax(0,1fr);margin:0;display:grid}.w .console-group:has([data-k=fontSize]) .fld:last-child{border-block-end:0;padding-block-end:0}.w .console-group:has([data-k=fontSize]) .fld>span:first-child{color:var(--fg);font-size:12px;font-weight:600;line-height:1.35}.w .console-group:has([data-k=fontSize]) .fld .inl{align-items:center;gap:var(--space-sm);min-inline-size:0;grid-template-columns:minmax(0,1fr) auto;width:100%;display:grid}.w .console-group:has([data-k=fontSize]) input[type=range]{appearance:none;block-size:24px;inline-size:100%;min-inline-size:0;accent-color:var(--fg);cursor:pointer;background:0 0;border:0;margin:0;padding:0}.w .console-group:has([data-k=fontSize]) input[type=range]:focus-visible{outline:2px solid var(--fg);outline-offset:3px}.w .console-group:has([data-k=fontSize]) input[type=range]::-webkit-slider-runnable-track{border-radius:var(--rc-radius);background:var(--font-track);block-size:4px}.w .console-group:has([data-k=fontSize]) input[type=range]::-moz-range-track{border-radius:var(--rc-radius);background:var(--font-track);block-size:4px}.w .console-group:has([data-k=fontSize]) input[type=range]::-webkit-slider-thumb{appearance:none;border:2px solid var(--fg);background:var(--bg);block-size:14px;inline-size:14px;box-shadow:var(--rc-shadow-small);border-radius:50%;margin-block-start:-5px}.w .console-group:has([data-k=fontSize]) input[type=range]::-moz-range-thumb{border:2px solid var(--fg);background:var(--bg);block-size:14px;inline-size:14px;box-shadow:var(--rc-shadow-small);border-radius:50%}.w .console-group:has([data-k=fontSize]) .val{min-inline-size:3.5rem;padding:var(--space-2xs) var(--space-xs);border:1px solid var(--font-rule);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums;text-align:center;font-size:12px;font-weight:600;line-height:1.35}.w .console-group:has([data-k=fontSize]) input[type=text]{min-block-size:44px;inline-size:100%;padding-inline:var(--space-sm);border:1px solid var(--line);border-radius:var(--rc-radius);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.4}.w .console-group:has([data-k=fontSize]) input[type=text]::placeholder{color:var(--mut);opacity:1}.w .console-group:has([data-k=fontSize]) input[type=text]:hover:not(:disabled){border-color:var(--fg)}.w .console-group:has([data-k=fontSize]) input[type=text]:focus-visible{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:3px}@container rc-console (min-width:460px){.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]){grid-column:1/-1}.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]) .fld{align-items:center;gap:var(--space-md);grid-template-columns:minmax(7rem,.3fr) minmax(0,1fr)}.w .sec[data-sec=theme] .console-group:has([data-k=fontSize]) .fld>span:first-child{align-self:center}}@container rc-console (max-width:360px){.w .console-group:has([data-k=fontSize]){padding-inline:var(--space-sm)}.w .console-group:has([data-k=fontSize]) .fld .inl{gap:var(--space-xs)}}.w .sec[data-sec=license] .rc-license-text{color:var(--fg);margin:0 0 8px;font-size:12px;line-height:1.55}.w .sec[data-sec=license] .rc-license-text:last-child{margin-bottom:0}.w .sec[data-sec=license] .rc-license-list{color:var(--fg);flex-direction:column;gap:6px;margin:0;padding-left:16px;font-size:12px;line-height:1.5;display:flex}.w .sec[data-sec=license] .rc-license-warn{border-left:3px solid var(--acc);background:var(--surface);color:var(--fg);border-radius:4px;padding:10px 12px;font-size:12px;line-height:1.55}.w .sec[data-sec=license] .rc-license-link{color:var(--acc);text-underline-offset:2px;text-decoration:underline}.w .sec[data-sec=license] .rc-license-meta{color:var(--mut);margin:8px 0 0;font-size:11px}[data-rc-panel],[data-rc-launcher]{translate:0}.w{--color-base-100:var(--bg);--color-base-200:var(--surface);--color-base-300:var(--line);--color-base-content:var(--fg);--color-primary:var(--acc);--color-primary-content:var(--bg);--color-secondary:var(--secondary);--color-secondary-content:var(--bg);--radius-field:.375rem;--size-field:.25rem;--border:1px;--depth:0;--noise:0}.w .panel{width:min(var(--console-width,380px),calc(100dvw - 32px));height:min(var(--console-height,620px),calc(100dvh - 96px));border-radius:var(--rc-radius);border-color:var(--line);max-height:calc(100dvh - 96px);box-shadow:var(--rc-shadow);isolation:isolate;container:rc-console/inline-size}.w .panel.open{animation:none}.w .panel{box-sizing:border-box;font-family:var(--font-body);background-image:none}.w .console-sizebar{padding:7px var(--space-md);border-top:1px solid var(--line);background:var(--surface);flex:none;align-items:center;gap:6px;display:flex}.w .console-sizebar .sm.ui-btn{padding:var(--space-2xs) var(--space-xs);background:0 0;border-color:#0000;min-height:28px;font-size:11px}.w .console-sizebar .sm[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--chip)}.console-size-readout{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;font-size:10px}.w .console-size-grip{width:28px;height:24px;min-height:0;color:var(--mut);cursor:nesw-resize;touch-action:none;z-index:2;opacity:.45;background:0 0;border:0;border-radius:0 18px 0 8px;padding:5px;transition:opacity .12s;position:absolute;top:0;right:0}.w .console-size-grip svg{pointer-events:none;width:12px;height:12px}.w .console-size-grip:hover,.w .console-size-grip:focus-visible,.w .panel.is-resizing .console-size-grip{opacity:1}.w .console-size-grip:hover,.w .console-size-grip:focus-visible{color:var(--acc);background:var(--chip)}.w .console-size-grip:focus-visible{outline-offset:-3px}.w .panel.is-resizing{-webkit-user-select:none;user-select:none;cursor:nesw-resize;animation:none}.console-size-help{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.w .hd{gap:var(--space-sm);background:0 0;flex:none;padding:14px 18px 10px}.w .hd small{vertical-align:middle;border:0;border-radius:0;padding:0;font-size:11px}.w .x{width:32px;height:32px;color:var(--mut);flex:none;place-items:center;padding:0;display:grid}.w .tabs{margin:0 var(--space-md);border:0;border-bottom:1px solid var(--line);scrollbar-width:thin;scroll-snap-type:inline proximity;background:0 0;border-radius:0;flex:none;gap:0;padding:0;overflow-x:auto}.w .tab{min-width:max-content;height:42px;padding:var(--space-xs) 6px;scroll-snap-align:start;border-radius:4px;flex:auto;justify-content:center;align-items:center;gap:6px;font-size:12px;font-weight:600;transition:color .16s,background-color .16s;display:flex;position:relative}.w .tab svg{flex:none;width:16px;height:16px}.w .tab.act{box-shadow:none}.w .tab[aria-selected=true]{color:var(--acc);background:0 0}.w .tabs{position:relative}.w .tabs:after{content:\"\";border-bottom:2px solid var(--acc);pointer-events:none;width:28px;transform:translate(var(--tab-indicator-x,0px),var(--tab-indicator-y,0px));border-radius:2px;position:absolute;top:0;left:0}.w .tabs.indicator-ready:after{visibility:visible}.w .body{min-height:0;scroll-padding:var(--space-md);scrollbar-gutter:stable;padding:14px 18px 20px}.console-intro{margin-bottom:20px}.console-intro h3{letter-spacing:-.4px;color:var(--fg);margin:0 0 6px;font-size:19px}.console-intro p{color:var(--mut);max-width:48ch;margin:0;font-size:12px;line-height:1.6}.w h4{letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:10px;font-size:13px;font-weight:650}.w .fld{min-height:36px;margin:10px 0;line-height:1.5}.w .fld input[type=text],.w .fld select{background:var(--surface);border-radius:6px;width:160px;min-height:36px}.w .fld input[type=range]{width:145px}.w .sm.ui-btn{height:auto;min-height:34px;box-shadow:none;background:var(--surface);border:1px solid var(--line);color:var(--fg);padding:var(--space-xs) 10px;font-size:11px;font-weight:600}.w .sm.ui-btn:hover{background:var(--chip);border-color:var(--acc)}.w .tg{border:0;border-bottom:1px solid var(--line);gap:var(--space-md);background:0 0;border-radius:0;margin-bottom:0;padding:13px 0;line-height:1.5;position:relative}.w .console-group>.tg:last-child{border-bottom:0}.w .tg.sub{margin-left:var(--space-sm);padding-left:var(--space-sm);border-left:2px solid var(--line);background:0 0}.w .tg b{font-size:13px;font-weight:600}.w .tg span{margin-top:3px;font-size:12px}.w .tg input{opacity:0;clip-path:inset(50%);width:1px;height:1px;display:block;position:absolute}.w .tg:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px}.w .tg.off{opacity:.5}.w .tg[data-tg=sourceFirst]{border-color:var(--line);background:0 0}.w .sl{border-radius:20px;width:38px;height:22px}.w .sl:after{width:18px;height:18px}.w .tg input:checked+.sl:after{transform:translate(16px)}.w .ft{padding:var(--space-xs) var(--space-md);background:var(--surface);flex:none;gap:6px;font-size:10px}.w .stat{padding:10px var(--space-sm);border:0;border-left:2px solid var(--line);background:var(--surface);border-radius:0;line-height:1.6}.w .stat:empty{display:none}.w .mt{margin-top:22px}.w .row2{gap:var(--space-xs)}.w .row2+.tg{margin-top:var(--space-sm)}.w .sm.wide{margin-top:var(--space-sm);display:flex}.w :is(button,input,select,a):focus-visible{outline:2px solid var(--acc);outline-offset:3px}.w .pill{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:var(--rc-shadow-small)}.w .pill.on{background:var(--acc);color:var(--bg);border-color:#0000}.w .pill.busy{background:var(--secondary);color:var(--bg);border-color:#0000}.w .dot{background:currentColor}.w .pill.busy .dot{animation:none}.w .btn{transition:background-color .16s,color .16s}.w .btn:active{transform:none}@media (prefers-reduced-motion:no-preference){.w .panel.is-size-preset:not(.is-resizing){transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1)}.w .tabs:after{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.w .panel.open{animation:.2s cubic-bezier(.2,.8,.2,1) console-open}.w .sec.act{animation:none}.w .pill.busy .dot{animation:1.2s 3 pulse}}@keyframes console-open{0%{opacity:0;transform:translateY(10px)scale(.985)}to{opacity:1;transform:none}}.w .panel.is-resizing{animation:none}@keyframes console-section{0%{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.w .sl:after{transition:none}}@container rc-console (max-width:360px){.w .hd{padding:14px var(--space-md) 10px}.w .tabs{margin:0 10px}.w .tab{min-width:64px;padding:6px var(--space-2xs);flex-direction:column;flex:1 0 64px;gap:3px;height:52px;font-size:11px}.w .body{padding:18px var(--space-sm)}.w .ft{padding:var(--space-sm)}.w .fld input[type=text],.w .fld select{width:140px}.w .fld input[type=range]{width:110px}}.w .sl{background:var(--mut)}@supports (color:color-mix(in lab, red, red)){.w .sl{background:color-mix(in srgb,var(--mut) 45%,var(--bg))}}.w .btn:hover{transform:none}.w .hd{padding:var(--space-md) var(--space-md) var(--space-sm);background:var(--surface);border-bottom:1px solid var(--line)}.w .hd b{letter-spacing:-.02em;font-size:18px;font-weight:600}.w .hd small{margin-left:var(--space-xs);color:var(--mut);font-size:11px}.w .tabs{padding:0 var(--space-xs);background:var(--surface);margin:0}.w .tab{white-space:nowrap;border-radius:0;height:48px;font-size:12px;font-weight:500}.w .tab[aria-selected=true]{color:var(--fg);background:var(--chip);font-weight:600}.w .body{padding:var(--space-md);scroll-padding:var(--space-md)}.w .console-intro{margin:0 0 var(--space-md)}.w .console-intro p{font-size:12px;line-height:1.5}.w .console-group{min-width:0;padding:var(--space-md) 0;border-top:1px solid var(--line)}.w .console-group h4{margin:0 0 var(--space-sm);font-size:14px;font-weight:600;line-height:1.4}.w .console-group .mt{margin-top:var(--space-md)}.w .console-group>h4.mt{margin-top:0}.w .fld{gap:var(--space-xs);margin:var(--space-xs) 0;font-size:12px}.w .fld input[type=text],.w .fld select{border-color:var(--mut);height:36px;font-size:12px}.w .tg{padding:var(--space-sm) 0;gap:var(--space-sm)}.w .tg span{font-size:12px;line-height:1.5}.w .console-sizebar{padding:var(--space-xs) var(--space-sm);gap:var(--space-2xs);background:var(--surface)}.w .console-sizebar .sm.ui-btn{min-height:32px;padding:var(--space-2xs) var(--space-xs);font-size:12px}.w .console-size-readout{font-size:11px}.w .ft{padding:var(--space-xs) var(--space-sm);background:var(--bg);font-size:11px}.w .sm.ui-btn{border-radius:4px;font-size:12px;font-weight:500}.w .x{width:36px;height:36px}.w :is(.pre,.tab,.sm,.x):disabled{cursor:not-allowed;opacity:.55}.w :is(button,input,select,a,[tabindex]):focus-visible{outline:2px solid var(--fg);outline-offset:2px;transition:none}.w .tg:has(input:focus-visible){outline-color:var(--fg)}@container rc-console (min-width:460px){.w .sec.act{column-gap:var(--space-lg);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;display:grid}.w .console-intro,.w .sec>.tg{grid-column:1/-1}.w .fld{flex-wrap:wrap}.w .fld input[type=text],.w .fld select{max-width:100%}}@container rc-console (max-width:360px){.w .hd{padding:var(--space-sm)}.w .tabs{padding:0 var(--space-2xs);margin:0}.w .body{padding:var(--space-sm)}.w .tab{height:52px}.w .ft{padding:var(--space-xs)}.w .console-sizebar{padding-block:var(--space-2xs)}.w .console-intro{margin-bottom:var(--space-2xs)}.w .body{padding-top:var(--space-xs)}}@media (pointer:coarse){.w :is(.sm.ui-btn,.pre,.console-theme-mode.ui-btn,.x){min-height:44px}.w .console-theme-mode.ui-btn,.w .x{min-width:44px}}.w .hd{padding-block:var(--space-sm)}.w .console-intro{margin-bottom:var(--space-xs)}@keyframes pulse{50%{opacity:.5}}";
 const GEAR_ICON_B64 = "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAiWSURBVGhD7VlraFXLFT7GV32/jdFkz1qzz4kxFV/xVf/Exx8f0Fuxhqr1ieCLqlCqIDX2h0LVHwoVCra0Wl+orVh/XEqF6q2giFxfFRXUJl6xVW9oNBEljXHKN+zZ7LPO3icn9/YWC36wOGfPmTPzrTVrrVkzO5X6iI/4sMHMC5j5D1rrz7TWvy4rK5so+3yQUEp9S2v9q3Q6bSC+79tPrXUrEX1X9v+fYuTIkX201rWBVa9qrX+nlPoOMxdrrful0+m+RPRXEGbmLIEiRPQCfeS43xgqKioGMXN5aWnpQKUUMfPdTCZjyTjLghwRNYMcM9ehXZKPKqGUmiHn+a+DmX/MzJ8z87+Y+T0zNxDRsyRyWutQ5G9SASKqwRy+75f5vl/DzD/UWo+WHL4yiOi3zsqOUCHk8olSCsTdGJ8T0U+ZudnFidYaRvplKpUqknw6BKXU9Dj/7aiA8IgRI8yAAQOs4PvQoUNNWVlZ6H7SIDCaUupnklOHQES1HVUAli0tLTVDhgwx/fr1s4TxPGHCBLNmzRpz8uRJc+PGDXPu3DlTUVFhlZBjQAKFGhBvklfBIKI/J/l5VIYPH24GDhxo+vbta4lXVlaaBQsWmD179liit2/fNs3NzUZi2bJlZtCgQTnjRZXQWtcrpb4nubULz/NKiKhFLm10cM/zLPFJkyaZ1atXm/3795uLFy+aFy9eSK5ZaGlpMVeuXDFjx461qyPHjopzL9/3qyTHvNBae8zclqQA/Bpy4MAB8/r1a8kxC69evTK3bt0yx44dM4sXLzbTpk2zcQDySeNHBW5MREckx/bQmZlvJLkQLL9ixQrJ1eLRo0fmxIkTZt26daaqqsoGbCqVCgXkobwcM0kCV2pSSq2UJPNCKTU/TgEM2KNHDzN//vyQ9JMnT8yiRYvM6NGjTdeuXbMIQzp16mR69epliRdidSn4D1aiQ0ow8/fjFMBAIAPLuuB88OBBFuEuXbqY/v37m2HDhllXQXaKS5cdkYDLP0pKSnpKrrEgop/EpVG0gRyIgjjQ1NRk3QptxcXFYT9H+usQj0oQ0N+WXGPBzOuSFHBkL126FLrR5MmTbe4PdtOc/2EVoJzbH/As+xQiWuuM5BoLIhqJ2keSgVVBBAocPHgwVGD79u2WWLQvfB59sUfgc/bs2TZzbd261abhjigR1E5/q66u7iK5JkIp9XMZB3iGX0OB5cuXhwocPXrUWhfEEB8gjU1u1qxZZufOnebatWvm/fv3Yf+FCxeawYMH5xBNkiCd/khyzAsEDLb06CrgO0oAKDBlypSQ0IULF2zwwupz5swxe/fuNTdv3swi7YCYmTp1qlVUEo0TzElEX1ZWVvaWHPPC9/1pWuuWmMGsAiDw5s0bSwo78OHDh8PAjsP169fNjh07zMSJE015ebkdD6uGvUG6alQC62+R/NoFEZ2XLuSUgLWhBKycD1evXjW1tbW2dED/6upqu1ovX7409+7dM/v27TOjRo2yiSFOiaCtMZVKFe77AI6HceQhaO/Zs6cldOjQoSzC2BvOnz9vAxUbW3R/2L17d1ZfB+ze8+bNs0kgTglmbtVa/6lDhR0RHY1LoxC0I0hBasuWLSERlMsuwKWg2Iuirq7OvHv3LnyGKyJLoaKNUwJGKziQ0+n0ECJqihvIDeZqHFjO4ciRIznEIRs2bAj7AIiD7t2721i4c+dO2H737l2buZJqpYDPv9PpdKnknAVmnpxE3g3kLI2AdpaET6PuiZIfP358+Htra6tZv359joL3798PlUCNlS+9wnhKqR9IzlnwPFTTuX+OKgArYfKioiJrOaCtrc2MGzcuJAZlEMQOCFxUqdg/Vq5caVatWmU2btyY1ef06dM2oOWcUQWIaJnknANm/mNSDDhxlefx48dDAkuXLg0ViLpXoaivr7ebYZwbBV7xGlWC5JsDpVR/Zq5PciVYAmU1iCLjOOC7U+Ds2bNZ5ArBmTNnbCDHlRkBl/p0Ot1d8s0BtNRaN+ZToE+fPjmWRkmBNqTZ58+f27a3b9+aGTNm2H44CMF98AlZsmSJ9XuUFjgn40YCKyDni86L+yPJNwdE9Pt8LhStSseMGRMqcPnyZduG4s3t0g8fPswK2qh07tw5DHwo3d6hJzjY7Jd8JXCkrGtvIGQLTIwNqLGx0ZLFGRjlQe/evcPzckNDg7UsiOIsAcXxX3ebgdXZtWuXmTt3rk2jci45LxHtlIQlipj57/kUiO4FEFjewe3A2JEdnj59astvZB2kUmSjbdu2mVOnToUnO9RTUDTpvsjNS0SfSMI5IKJj+VwIA5WUlIQKwIq4LsGO67ITLrSQ+wvF48eP7dhJMQCD4vIYG63kmwPf99PM/DxpFaAAqkjp01KmT59uT275FIHlkbFmzpxpz9FyrqjgvsrzPC35xgKBnFTQQTEstdx5XZUqBePU1NSYtWvXms2bN5tNmzbZCzEceBBD6IPPfKvu5iWiKZJrLHA/Cp+Ug7iB8CmvUXBj4bJTRwUBnGSwiLTBOyTXWOBtCzP/M2oVEA8C6Uu0I9tESXTr1s1aEa7gNrpCBCk0hmyWBPPeSaVSnSTXRHieV6m1vsDM7wKrf4EbCyLailOVvHlDCsVEThAnLl1idUDUCTZCuI3z+6R4cwJv0FpvlhwLAq4zMpnM2OLi4l54VkrZaxdMiltmEEKOl0SgBPpBooo5ce2SrFtpfEICV75SVVXVVXL7Skin0767AI4Scs9RIkHgvWzPwlGliegLIrqF4k1r/QxvO1GfSR5fC8y8PmrFYJdsYubPcPAIyD8joo24UQMZt2pScads8HujqzgrKipKvtG3mURUzcy/wZlVa/0LxAzaM5kMfG5c1Gqe501g5k9xVcPMeJN5gplXBy8RofBbrfVflFLjsib50OB53gC8S462lZeXM95LRNs+4v8F/wHyX6fIHWH5agAAAABJRU5ErkJggg==";
 
 const TAB_INFO = {
   theme: ['Giao diện', 'Giao diện', 'Cài đặt màu sắc và kiểu hiển thị.', '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M10 10v11"/>'],
   feat: ['Tiện ích', 'Tiện ích', 'Cài đặt nhập liệu, sao chép và gửi câu trả lời.', '<path d="m13 3-9 11h7l-1 7 10-12h-7z"/>'],
   ocr: ['Văn bản', 'Văn bản', 'Cài đặt sao chép văn bản và nhận dạng chữ trong ảnh.', '<path d="M5 4h14M12 4v16M8 20h8"/>'],
+  license: ['ToS', 'ToS', 'Điều khoản sử dụng (ToS), mục đích, miễn trừ trách nhiệm và giấy phép GPL-3.0.', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'],
 };
 
 const KIT_CSS = `
@@ -526,11 +527,13 @@ function mountConsoleInner(mountFeatures) {
       <button type="button" class="tab" id="rc-tab-theme" data-tab="theme" role="tab"></button>
       <button type="button" class="tab" id="rc-tab-feat" data-tab="feat" role="tab"></button>
       <button type="button" class="tab" id="rc-tab-ocr" data-tab="ocr" role="tab"></button>
+      <button type="button" class="tab" id="rc-tab-license" data-tab="license" role="tab"></button>
     </div>
     <div class="body">
       <div class="sec" hidden data-sec="theme" role="tabpanel" aria-labelledby="rc-tab-theme"></div>
       <div class="sec" hidden data-sec="feat" role="tabpanel" aria-labelledby="rc-tab-feat"></div>
       <div class="sec" hidden data-sec="ocr" role="tabpanel" aria-labelledby="rc-tab-ocr"></div>
+      <div class="sec" hidden data-sec="license" role="tabpanel" aria-labelledby="rc-tab-license"></div>
     </div>
     <div class="ft"><span>Mở/đóng: <kbd>Alt</kbd>+<kbd>C</kbd> · Đóng: <kbd>Esc</kbd></span><button class="sm" id="rk-reset">Đặt lại</button></div>
   </div>
@@ -751,7 +754,7 @@ return { mountConsoleShell };
 })();
 
 // --- src/features/chat-ux/anti-block.js ---
-const __m15 = (() => {
+const __m17 = (() => {
 // Document-start anti-copy and anti-paste capture bypasses.
 const { cfg } = __m1;
 
@@ -772,7 +775,7 @@ return { initAntiBlock };
 })();
 
 // --- src/features/chat-ux/enter-send.js ---
-const __m16 = (() => {
+const __m18 = (() => {
 // Enter to send, Shift+Enter for newline (Text <textarea> and Math <math-field>).
 const { cfg } = __m1;
 const { log } = __m2;
@@ -850,7 +853,7 @@ return { initEnterSend };
 })();
 
 // --- src/features/chat-ux/image-copy.js ---
-const __m17 = (() => {
+const __m19 = (() => {
 // Cross-origin answer canvases cannot be copied by Chrome even when contextmenu
 // is allowed. Place a temporary transparent original <img> overlay while hovered
 // so Chrome's native Copy image targets the image, while forwarding clicks to zoom.
@@ -902,9 +905,9 @@ const __m4 = (() => {
 // Chat UX feature: anti-copy/paste bypass, Enter-to-send, and answer image-copy.
 const { cfg } = __m1;
 const { tgHtml } = __m2;
-const { initAntiBlock } = __m15;
-const { initEnterSend } = __m16;
-const { initImageCopy } = __m17;
+const { initAntiBlock } = __m17;
+const { initEnterSend } = __m18;
+const { initImageCopy } = __m19;
 
 function initChatUxEarly() {
   initAntiBlock();
@@ -931,7 +934,7 @@ return { initChatUxEarly, initChatUxRuntime, mountChatUxUI };
 })();
 
 // --- src/features/theme/presets.js ---
-const __m18 = (() => {
+const __m20 = (() => {
 // Theme presets, Discord light palette, and editable color swatch metadata.
 
 const DISCORD_LIGHT = {
@@ -986,7 +989,7 @@ return { DISCORD_LIGHT, DISCORD_DARK, isDiscordPalette, COLOR_KEYS, PRESETS };
 })();
 
 // --- src/core/utils/color.js ---
-const __m23 = (() => {
+const __m25 = (() => {
 // Pure color conversion and image palette helpers shared by core and features.
 
 function textColorFor(bg) {
@@ -1084,11 +1087,11 @@ return { textColorFor, hexToRgb, mix, rgb2hsl, hsl2hex, paletteFromPixels };
 })();
 
 // --- src/features/theme/palette-mode.js ---
-const __m19 = (() => {
+const __m21 = (() => {
 // Dark / Light / Auto-by-time palette mode switching and console dashboard theming.
 const { cfg, DEFAULTS, save } = __m1;
-const { hexToRgb, mix, rgb2hsl, hsl2hex } = __m23;
-const { DISCORD_LIGHT, isDiscordPalette } = __m18;
+const { hexToRgb, mix, rgb2hsl, hsl2hex } = __m25;
+const { DISCORD_LIGHT, isDiscordPalette } = __m20;
 
 let appliedThemeMode = null;
 
@@ -1204,13 +1207,13 @@ return { effectiveThemeMode, imagePaletteMode, syncThemeMode, checkThemeClock, a
 })();
 
 // --- src/features/theme/wallpaper.js ---
-const __m20 = (() => {
+const __m22 = (() => {
 // Image/video wallpaper fetching, video poster extraction, <video> playback,
 // and Rust/JS automatic palette derivation from background images.
 const { cfg, save } = __m1;
-const { paletteFromPixels } = __m23;
+const { paletteFromPixels } = __m25;
 const { log, toast } = __m2;
-const { effectiveThemeMode, imagePaletteMode } = __m19;
+const { effectiveThemeMode, imagePaletteMode } = __m21;
 
 const VID_KEY = 'chatKitBgVid';
 const VID_LOCAL = 'rc-vid:local';
@@ -1407,13 +1410,13 @@ return { VID_KEY, VID_LOCAL, VID_MAX, bgCache, bgVid, setSyncInputs, isVideoRef,
 })();
 
 // --- src/features/theme/page-stylesheet.js ---
-const __m21 = (() => {
+const __m23 = (() => {
 // CSP-safe adopted stylesheet generator for EduNext chat, sidebar, MUI/AntD, and glass mode.
 const { cfg } = __m1;
-const { textColorFor, hexToRgb, mix } = __m23;
-const { runHook } = __m12;
-const { effectiveThemeMode, syncThemeMode, applyDashboardTheme } = __m19;
-const { bgSrc, bgVid, autoThemeFrom } = __m20;
+const { textColorFor, hexToRgb, mix } = __m25;
+const { runHook } = __m14;
+const { effectiveThemeMode, syncThemeMode, applyDashboardTheme } = __m21;
+const { bgSrc, bgVid, autoThemeFrom } = __m22;
 
 let styleEl = null;
 
@@ -1641,6 +1644,9 @@ ${extraCss}`;
             html body #lesson-sidebar .w-lesson-item--active { background-color:${actBg} !important; }`;
   }
 
+  const afterCss = runHook('theme:pageCssAfter').filter(Boolean).join('\n');
+  if (afterCss) css += '\n' + afterCss;
+
   // Publish once to legacy style element, then exclusively via adopted stylesheet.
   if (!RC.themeSheet) styleEl.textContent = css;
   if (!RC.themeSheet) {
@@ -1655,11 +1661,11 @@ return { applyTheme };
 })();
 
 // --- src/features/theme/theme-transfer.js ---
-const __m22 = (() => {
+const __m24 = (() => {
 // Portable theme JSON export/import validation and UI wiring.
 const { cfg, DEFAULTS } = __m1;
 const { toast } = __m2;
-const { VID_KEY, VID_LOCAL, VID_MAX } = __m20;
+const { VID_KEY, VID_LOCAL, VID_MAX } = __m22;
 
 const themeKeys = [
   'primary', 'userBubble', 'botBubble', 'chatBg', 'msgBg', 'panelBg', 'pageBg',
@@ -1777,12 +1783,12 @@ const __m5 = (() => {
 // siteWide toggle, wallpaper upload, and portable theme transfer.
 const { cfg, save } = __m1;
 const { esc, toast, tgHtml } = __m2;
-const { registerAction, registerHook } = __m12;
-const { PRESETS, COLOR_KEYS } = __m18;
-const { syncThemeMode, checkThemeClock, applyDashboardTheme } = __m19;
-const { VID_KEY, VID_LOCAL, VID_MAX, bgCache, bgVid, bgSrc, ensureBgVideo, autoThemeFrom, setSyncInputs } = __m20;
-const { applyTheme } = __m21;
-const { mountThemeTransfer } = __m22;
+const { registerAction, registerHook } = __m14;
+const { PRESETS, COLOR_KEYS } = __m20;
+const { syncThemeMode, checkThemeClock, applyDashboardTheme } = __m21;
+const { VID_KEY, VID_LOCAL, VID_MAX, bgCache, bgVid, bgSrc, ensureBgVideo, autoThemeFrom, setSyncInputs } = __m22;
+const { applyTheme } = __m23;
+const { mountThemeTransfer } = __m24;
 
 const THEME_ICONS = [
   ['light', 'Sáng', 'sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'],
@@ -1968,8 +1974,67 @@ function mountThemeUI(consoleCtx) {
 return { initThemeRuntime, mountThemeUI };
 })();
 
-// --- src/features/nav-icons/index.js ---
+// --- src/features/backup/page-trigger.js ---
 const __m6 = (() => {
+// Mounts the embedded extension-origin full-settings backup iframe inside the Console Utilities tab.
+const { registerHook } = __m14;
+
+function mountBackupUI({root, $, appendSectionHtml, panel, togglePanel}) {
+  appendSectionHtml(
+    'feat',
+    '<h4 class="mt">Sao lưu cài đặt</h4><iframe id="rc-backup-frame" class="rc-backup-frame" title="Sao lưu cài đặt"></iframe>'
+  );
+
+  const frame = $('#rc-backup-frame');
+  const wrapper = root.querySelector('.w');
+  if (!frame || !wrapper) return;
+
+  const backupUrl = typeof RC !== 'undefined' && typeof RC.backupFrameUrl === 'string' ? RC.backupFrameUrl : '';
+  let backupOrigin = '';
+  if (backupUrl) {
+    try {
+      backupOrigin = new URL(backupUrl).origin;
+      frame.src = backupUrl;
+    } catch {
+      backupOrigin = '';
+    }
+  }
+
+  const syncTheme = () => {
+    if (!backupOrigin || !frame.contentWindow) return;
+    const style = getComputedStyle(wrapper);
+    const colors = Object.fromEntries(
+      ['--bg', '--fg', '--surface', '--line', '--acc', '--secondary', '--mut'].map(name => [
+        name,
+        style.getPropertyValue(name).trim(),
+      ])
+    );
+    frame.contentWindow.postMessage({rcSettingsBackup: 'theme', colors}, backupOrigin);
+  };
+
+  frame.addEventListener('load', syncTheme);
+  new MutationObserver(syncTheme).observe(wrapper, {attributes: true, attributeFilter: ['style', 'class']});
+  registerHook('console:settingChanged', syncTheme);
+
+  window.addEventListener('message', event => {
+    if (!backupOrigin || event.source !== frame.contentWindow || event.origin !== backupOrigin) return;
+    const data = event.data;
+    if (data?.rcSettingsBackup === 'resize' && Number.isFinite(data.height)) {
+      const clamped = Math.max(40, Math.min(600, Math.ceil(data.height)));
+      frame.style.height = clamped + 'px';
+    } else if (data?.rcSettingsBackup === 'imported') {
+      location.reload();
+    } else if (data?.rcSettingsBackup === 'escape' && panel?.classList.contains('open')) {
+      togglePanel(false);
+    }
+  });
+}
+
+return { mountBackupUI };
+})();
+
+// --- src/features/nav-icons/index.js ---
+const __m7 = (() => {
 // EduNext owns the original image nodes; retain them for React reconciliation
 // while replacing left-navigation icons with crisp Lucide SVGs.
 
@@ -2081,7 +2146,7 @@ return { initNavIcons };
 })();
 
 // --- src/features/source-first/fiber-reader.js ---
-const __m24 = (() => {
+const __m26 = (() => {
 // Exact React fiber message matching for original text recovery.
 // Only reads the exact assistant message owning this canvas, never beforeContent or hints.
 
@@ -2149,13 +2214,13 @@ return { CONT_SEL, containers, urlOfContainer, texCandidates, latexSourceOf, ori
 })();
 
 // --- src/features/source-first/index.js ---
-const __m7 = (() => {
+const __m8 = (() => {
 // Source-first feature: recovers exact original assistant text from React fibers
 // before falling back to local OCR. Mutually exclusive with explicit auto-OCR (`wip`).
 const { cfg } = __m1;
 const { log, toast, tgHtml } = __m2;
-const { registerAction, registerHook, runAction } = __m12;
-const { containers, urlOfContainer, texCandidates, latexSourceOf, originalResult } = __m24;
+const { registerAction, registerHook, runAction } = __m14;
+const { containers, urlOfContainer, texCandidates, latexSourceOf, originalResult } = __m26;
 
 function initSourceFirstRuntime() {
   registerAction('sourceFirst:resolveUrl', url => originalResult(url, {sourceFirst: cfg.sourceFirst}));
@@ -2207,7 +2272,7 @@ return { initSourceFirstRuntime, mountSourceFirstUI };
 })();
 
 // --- src/features/ocr/page/ocr-bubble-styles.js ---
-const __m25 = (() => {
+const __m27 = (() => {
 // Page-level CSS for OCR text boxes, question boxes, selectable tables, and SVG toolbar.
 const OCR_BUBBLE_CSS = `
             [data-rc-hidden="1"] { display:none !important; }
@@ -2235,7 +2300,7 @@ return { OCR_BUBBLE_CSS };
 })();
 
 // --- src/features/ocr/page/question-box.js ---
-const __m28 = (() => {
+const __m30 = (() => {
 // Splits recognized or recovered text into plain segments and "Câu hỏi" / "Question" boxes.
 const { cfg } = __m1;
 
@@ -2301,11 +2366,11 @@ return { splitQuestionBoxes, renderTextSeg };
 })();
 
 // --- src/features/ocr/page/ocr-bubble.js ---
-const __m27 = (() => {
+const __m29 = (() => {
 // Renders selectable OCR text, tables, inline colored glyphs, diagrams, and toolbar
 // inside an EduNext assistant message bubble without removing React's canvas container.
-const { runAction } = __m12;
-const { renderTextSeg } = __m28;
+const { runAction } = __m14;
+const { renderTextSeg } = __m30;
 
 const icon = path => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 const COPY = icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>');
@@ -2443,13 +2508,13 @@ return { renderOcrTable, applyToContainer };
 })();
 
 // --- src/features/ocr/page/ocr-queue.js ---
-const __m26 = (() => {
+const __m28 = (() => {
 // Page-side OCR job queue, image observation (PerformanceObserver + drawImage hook),
 // offscreen OCR dispatch, and bubble replacement lifecycle.
 const { cfg } = __m1;
 const { log, toast, whenBody } = __m2;
-const { runAction } = __m12;
-const { applyToContainer } = __m27;
+const { runAction } = __m14;
+const { applyToContainer } = __m29;
 
 const RES_RE = /chat-canvas|chats-artifacts/i;
 const PART_RE = /chat-assistant(?:%3A|:)([^%/:]+)(?:%3A|:)part-(\d+)/i;
@@ -2723,14 +2788,14 @@ return { RES_RE, PART_RE, groupId, partNo, createOcrQueue };
 })();
 
 // --- src/features/ocr/page/index.js ---
-const __m8 = (() => {
+const __m9 = (() => {
 // OCR page feature entrypoint: bubble styles, queue/observers, Văn bản tab settings,
 // OCR Reset button, and bottom-left #pill status/scan button.
 const { cfg, save } = __m1;
 const { log, toast, tgHtml } = __m2;
-const { registerAction, registerHook, runAction } = __m12;
-const { OCR_BUBBLE_CSS } = __m25;
-const { createOcrQueue } = __m26;
+const { registerAction, registerHook, runAction } = __m14;
+const { OCR_BUBBLE_CSS } = __m27;
+const { createOcrQueue } = __m28;
 
 let ocrQueue = null;
 let renderStatusFn = () => {};
@@ -2871,9 +2936,9 @@ return { initOcrRuntime, mountOcrUI };
 })();
 
 // --- src/features/updates/page-trigger.js ---
-const __m9 = (() => {
+const __m10 = (() => {
 // Updates console header button (#rc-open-updates) and status message.
-const { registerAction } = __m12;
+const { registerAction } = __m14;
 
 function mountUpdatesTrigger({$, tablist}) {
   const updateGroup = document.createElement('div');
@@ -2914,7 +2979,7 @@ return { mountUpdatesTrigger };
 })();
 
 // --- src/features/music/music-player.js ---
-const __m29 = (() => {
+const __m31 = (() => {
 // Floating YouTube / Spotify player widget with 48px corner minimize icon.
 const { cfg, save } = __m1;
 
@@ -3198,10 +3263,10 @@ return { musicLink, mountMusicPlayer };
 })();
 
 // --- src/features/music/index.js ---
-const __m10 = (() => {
+const __m11 = (() => {
 // Music companion panel (#rc-music-toggle launcher + #rc-music-settings popover).
-const { registerAction } = __m12;
-const { mountMusicPlayer } = __m29;
+const { registerAction } = __m14;
+const { mountMusicPlayer } = __m31;
 
 function mountMusicUI(consoleCtx) {
   const {$, panel, layoutCompanions} = consoleCtx;
@@ -3290,10 +3355,11 @@ return { mountMusicUI };
 })();
 
 // --- src/features/command/index.js ---
-const __m11 = (() => {
-// Explicit command palette for the settings companion row. User input only
-// selects handlers from this registry; it is never evaluated as JavaScript.
-const { runAction } = __m12;
+const __m12 = (() => {
+// Explicit command shell (rc-sh) for the settings companion row. User input
+// only selects handlers from this registry; it is never evaluated as JavaScript.
+const { runAction, registerHook } = __m14;
+const { cfg, save } = __m1;
 
 function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions}) {
   const commandToggle = document.createElement('button');
@@ -3311,16 +3377,31 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
   commandPanel.id = 'rc-command-panel';
   commandPanel.className = 'rc-command-panel';
   commandPanel.hidden = true;
+  commandPanel.dataset.exit = 'ok';
   commandPanel.setAttribute('data-rc-panel', 'command');
   commandPanel.setAttribute('popover', 'manual');
   commandPanel.setAttribute('aria-labelledby', 'rc-command-title');
 
+  // Titlebar chrome
   const heading = document.createElement('header');
   heading.className = 'rc-command-heading';
+  const liveDot = document.createElement('span');
+  liveDot.className = 'rc-term-dot';
+  liveDot.setAttribute('aria-hidden', 'true');
+  const icon = document.createElement('span');
+  icon.className = 'rc-terminal-icon';
+  icon.innerHTML = commandToggle.innerHTML;
+  icon.setAttribute('aria-hidden', 'true');
   const title = document.createElement('h2');
   title.id = 'rc-command-title';
-  title.textContent = 'Lệnh';
-  const kicker = document.createElement('span');
+  title.textContent = 'rc-sh';
+  const cwdBadge = document.createElement('span');
+  cwdBadge.className = 'rc-command-cwd';
+  cwdBadge.textContent = '~theme';
+  const spacer = document.createElement('span');
+  spacer.className = 'rc-command-spacer';
+  spacer.setAttribute('aria-hidden', 'true');
+  const kicker = document.createElement('kbd');
   kicker.className = 'rc-command-kicker';
   kicker.textContent = 'Alt+K';
   const close = document.createElement('button');
@@ -3328,14 +3409,27 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
   close.className = 'ui-btn ui-btn-ghost';
   close.textContent = '×';
   close.setAttribute('aria-label', 'Đóng bảng lệnh');
-  const icon = document.createElement('span');
-  icon.className = 'rc-terminal-icon';
-  icon.innerHTML = commandToggle.innerHTML;
-  icon.setAttribute('aria-hidden', 'true');
-  heading.append(icon, title, kicker, close);
+  heading.append(liveDot, icon, title, cwdBadge, spacer, kicker, close);
 
+  // Body
   const body = document.createElement('div');
   body.className = 'rc-command-body';
+
+  const transcript = document.createElement('ol');
+  transcript.id = 'rc-command-history';
+  transcript.className = 'rc-command-history';
+  transcript.setAttribute('role', 'log');
+  transcript.setAttribute('aria-live', 'polite');
+  transcript.setAttribute('aria-relevant', 'additions');
+  transcript.tabIndex = 0;
+  transcript.setAttribute('aria-label', 'Kết quả lệnh');
+
+  const suggestions = document.createElement('ul');
+  suggestions.id = 'rc-command-suggestions';
+  suggestions.className = 'rc-command-suggestions';
+  suggestions.setAttribute('aria-label', 'Lệnh gợi ý');
+  suggestions.hidden = true;
+
   const search = document.createElement('search');
   search.className = 'rc-command-search';
   const form = document.createElement('form');
@@ -3344,68 +3438,382 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
   label.className = 'rc-command-label';
   label.htmlFor = 'rc-command-input';
   label.textContent = 'Nhập lệnh';
+
+  const prompt = document.createElement('span');
+  prompt.className = 'rc-terminal-prompt';
+  prompt.setAttribute('aria-hidden', 'true');
+  const promptArrow = document.createElement('span');
+  promptArrow.className = 'rc-prompt-arrow';
+  promptArrow.textContent = '➜';
+  const promptCwd = document.createElement('span');
+  promptCwd.className = 'rc-prompt-cwd';
+  promptCwd.textContent = '~theme';
+  prompt.append(promptArrow, promptCwd);
+
+  const inputWrap = document.createElement('div');
+  inputWrap.className = 'rc-command-input-wrap';
+  const ghost = document.createElement('span');
+  ghost.className = 'rc-command-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  const ghostPrefix = document.createElement('span');
+  ghostPrefix.className = 'rc-ghost-prefix';
+  const ghostSuffix = document.createElement('span');
+  ghostSuffix.className = 'rc-ghost-suffix';
+  ghost.append(ghostPrefix, ghostSuffix);
+
   const input = document.createElement('input');
   input.id = 'rc-command-input';
   input.type = 'text';
   input.className = 'ui-input';
   input.autocomplete = 'off';
   input.spellcheck = false;
-  input.placeholder = 'Nhập lệnh...';
+  input.placeholder = 'gõ help hoặc ls...';
   input.setAttribute('aria-describedby', 'rc-command-help rc-command-status');
-  const prompt = document.createElement('span');
-  prompt.className = 'rc-terminal-prompt';
-  prompt.innerHTML = '<span>&#10140;</span><span>~</span>';
-  prompt.setAttribute('aria-hidden', 'true');
+  inputWrap.append(ghost, input);
+
   const submit = document.createElement('button');
   submit.type = 'submit';
   submit.className = 'ui-btn rc-terminal-submit';
-  submit.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-down-left preview-icon" aria-hidden="true" focusable="false"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg>';
+  submit.textContent = '↵';
   submit.setAttribute('aria-label', 'Run command');
-  form.append(label, prompt, input, submit);
+  form.append(label, prompt, inputWrap, submit);
   search.append(form);
 
-  const help = document.createElement('p');
+  // Statusline footer
+  const help = document.createElement('footer');
   help.id = 'rc-command-help';
   help.className = 'rc-command-help';
-  help.textContent = 'Enter chạy lệnh. Phím lên / xuống xem lịch sử.';
-  const suggestions = document.createElement('ul');
-  suggestions.id = 'rc-command-suggestions';
-  suggestions.className = 'rc-command-suggestions';
-  suggestions.setAttribute('aria-label', 'Lệnh gợi ý');
-  const transcript = document.createElement('ol');
-  transcript.id = 'rc-command-history';
-  transcript.className = 'rc-command-history';
-  transcript.setAttribute('role', 'log');
-  transcript.setAttribute('aria-live', 'polite');
-  transcript.setAttribute('aria-relevant', 'additions');
+  const statusLeft = document.createElement('span');
+  statusLeft.className = 'rc-statusline-left';
+  const exitBadge = document.createElement('span');
+  exitBadge.className = 'rc-exit-badge';
+  exitBadge.textContent = 'exit 0';
+  const cmdCount = document.createElement('span');
+  cmdCount.className = 'rc-cmd-count';
+  cmdCount.textContent = '0 cmds';
+  statusLeft.append(exitBadge, cmdCount);
+  const hints = document.createElement('span');
+  hints.className = 'rc-statusline-hints';
+  hints.textContent = 'Tab · ↑↓ · ^L · ^C';
+  help.append(statusLeft, hints);
+
   const status = document.createElement('p');
   status.id = 'rc-command-status';
   status.className = 'rc-command-status';
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
   status.textContent = 'Sẵn sàng.';
-  const welcome = document.createElement('li');
-  welcome.className = 'rc-command-line output';
-  welcome.textContent = 'Gõ help để xem các lệnh có sẵn.';
-  transcript.append(welcome);
-  transcript.tabIndex = 0;
-  transcript.setAttribute('aria-label', 'Kết quả lệnh');
-  body.append(transcript, search, help, suggestions, status);
+
+  const SECRET_TIP_CHANCE = 0.05;
+  const NORMAL_TIPS = Object.freeze([
+    ['Gõ ', {code: 'help'}, ' hoặc ', {code: 'help <lệnh>'}, ' để xem hướng dẫn chi tiết từng lệnh.'],
+    ['Gõ ', {code: 'ls'}, ' để liệt kê nhanh tất cả lệnh dạng lưới.'],
+    ['Nhấn ', {code: 'Alt+K'}, ' để bật/tắt nhanh bảng lệnh mọi lúc.'],
+    ['Dùng ', {code: 'Tab'}, ' hoặc ', {code: '→'}, ' để tự động điền gợi ý lệnh.'],
+    ['Ghép nhiều lệnh bằng ', {code: '&&'}, ' hoặc ', {code: ';'}, ' (vd: ', {code: 'theme pink && tab text'}, ').'],
+    ['Thử ', {code: 'theme pink'}, ' hoặc ', {code: 'help theme'}, ' để đổi bảng màu nhanh.'],
+    ['Gõ ', {code: 'mode auto'}, ' để màu giao diện tự khớp theo hình nền.'],
+    ['Gõ ', {code: 'size wide'}, ' để mở rộng bảng cài đặt.'],
+    ['Gõ ', {code: 'ocr scan'}, ' để quét lại ảnh mới nhất ngay lập tức.'],
+    ['Gõ ', {code: 'status'}, ' để xem nhanh cấu hình và bảng màu hiện tại.'],
+    ['Dùng ', {code: '^L'}, ' để xoá màn hình và ', {code: '^C'}, ' để huỷ dòng đang gõ.'],
+    ['Gõ ', {code: 'tip'}, ' bất cứ lúc nào để xem một mẹo ngẫu nhiên khác.'],
+  ]);
+  const SECRET_TIPS = Object.freeze([
+    ['Thử gõ ', {code: 'rainbow on'}, ' để biến cả trang web thành cầu vồng chuyển động...'],
+    ['Thử gõ ', {code: 'blur preset vapor'}, ' để bật kính mờ sâu vượt giới hạn UI...'],
+    ['Khẩn cấp? Gõ ', {code: 'panic'}, ' hoặc ', {code: 'panic --stealth'}, ' để ẩn sạch mọi bảng trong tích tắc...'],
+  ]);
+  const buildTipNode = () => {
+    const isSecret = Math.random() < SECRET_TIP_CHANCE;
+    const pool = isSecret ? SECRET_TIPS : NORMAL_TIPS;
+    const parts = pool[Math.floor(Math.random() * pool.length)];
+    const el = document.createElement('p');
+    el.className = 'rc-cmd-tip' + (isSecret ? ' is-secret' : '');
+    const badge = document.createElement('span');
+    badge.className = 'rc-tip-badge';
+    badge.textContent = isSecret ? 'SECRET' : 'TIP';
+    el.append(badge, ' ');
+    parts.forEach(part => {
+      if (typeof part === 'string') el.append(part);
+      else {
+        const code = document.createElement('code');
+        code.textContent = part.code;
+        el.append(code);
+      }
+    });
+    return el;
+  };
+
+  const appendWelcome = () => {
+    const welcome = document.createElement('li');
+    welcome.className = 'rc-command-line output';
+    const banner = document.createElement('div');
+    banner.className = 'rc-command-banner';
+    const bannerTitle = document.createElement('p');
+    bannerTitle.className = 'rc-banner-title';
+    const bannerTag = document.createElement('span');
+    bannerTag.className = 'rc-banner-tag';
+    bannerTag.textContent = 'rc-sh';
+    const bannerName = document.createElement('span');
+    bannerName.textContent = 'Ultimate RC Shell';
+    bannerTitle.append(bannerTag, bannerName);
+    const bannerSub = document.createElement('p');
+    bannerSub.className = 'rc-banner-sub';
+    bannerSub.append('Gõ ');
+    const cHelp = document.createElement('code');
+    cHelp.textContent = 'help';
+    const cStatus = document.createElement('code');
+    cStatus.textContent = 'status';
+    const cLs = document.createElement('code');
+    cLs.textContent = 'ls';
+    bannerSub.append(cHelp, ', ', cStatus, ' hoặc ', cLs, ' để bắt đầu.');
+    banner.append(bannerTitle, bannerSub, buildTipNode());
+    welcome.append(banner);
+    transcript.append(welcome);
+  };
+  appendWelcome();
+
+  body.append(transcript, suggestions, search, help, status);
   commandPanel.append(heading, body);
   $('.w').append(commandToggle, commandPanel);
 
+  // State
   let commandHistory = [];
   let historyIndex = -1;
+  let historyDraft = '';
+  let executedCount = 0;
+  let lastExitCode = 0;
+  let currentGhostSuffix = '';
+  let currentMatches = [];
+  let activeSuggestion = -1;
+
+  // Shell-only runtime power state (kept outside DEFAULTS to preserve backup's 41-key schema).
+  const deepBlur = {sat: null, bright: null, contrast: null, bubbles: 0, page: 0};
+  const rainbowState = {on: false, style: 'rgb', speed: 1.7, scope: 'full'};
+
+  const RAINBOW_STYLES = Object.freeze({
+    rgb: '#ff004c,#ff8c00,#ffe600,#00e676,#00b0ff,#7c4dff,#ff00aa,#ff004c',
+    neon: '#ff00ff,#00f5ff,#39ff14,#ffe600,#ff007f,#ff00ff',
+    pastel: '#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee,#84fab0,#8fd3f4,#ff9a9e',
+    cyber: '#00f5ff,#0080ff,#7c3aed,#ec4899,#f43f5e,#00f5ff',
+    aurora: '#00ff87,#60efff,#4f46e5,#a855f7,#ec4899,#00ff87',
+  });
+  const BLUR_PRESETS = Object.freeze({
+    frost: {bgBlur: 24, glass: true, glassBlur: 28, glassAlpha: 45, sat: 160, bright: 108, contrast: 105, bubbles: 14, page: 16},
+    vapor: {bgBlur: 36, glass: true, glassBlur: 32, glassAlpha: 38, sat: 200, bright: 112, contrast: 110, bubbles: 18, page: 22},
+    crystal: {bgBlur: 12, glass: true, glassBlur: 18, glassAlpha: 28, sat: 140, bright: 105, contrast: 108, bubbles: 10, page: 10},
+    obsidian: {bgBlur: 48, glass: true, glassBlur: 40, glassAlpha: 72, sat: 115, bright: 78, contrast: 118, bubbles: 20, page: 26},
+  });
+
+  const doubleStops = stops => {
+    const list = stops.split(',');
+    return list.concat(list.slice(1)).join(',');
+  };
+  const shellRootWrap = $('.w');
+  const syncRainbowChrome = () => {
+    const grad = 'linear-gradient(135deg,' + doubleStops(RAINBOW_STYLES[rainbowState.style] || RAINBOW_STYLES.rgb) + ')';
+    const aiHost = document.querySelector('.rc-answer-host');
+    if (rainbowState.on) {
+      shellRootWrap.dataset.rainbow = 'on';
+      shellRootWrap.dataset.rainbowScope = rainbowState.scope;
+      shellRootWrap.style.setProperty('--rc-rainbow-grad', grad);
+      shellRootWrap.style.setProperty('--rc-rainbow-speed', rainbowState.speed + 's');
+      if (aiHost) {
+        aiHost.dataset.rainbow = 'on';
+        aiHost.style.setProperty('--rc-rainbow-grad', grad);
+        aiHost.style.setProperty('--rc-rainbow-speed', rainbowState.speed + 's');
+      }
+    } else {
+      delete shellRootWrap.dataset.rainbow;
+      delete shellRootWrap.dataset.rainbowScope;
+      shellRootWrap.style.removeProperty('--rc-rainbow-grad');
+      shellRootWrap.style.removeProperty('--rc-rainbow-speed');
+      if (aiHost) {
+        delete aiHost.dataset.rainbow;
+        aiHost.style.removeProperty('--rc-rainbow-grad');
+        aiHost.style.removeProperty('--rc-rainbow-speed');
+      }
+    }
+  };
+
+  const hasDeepBlurOverride = () =>
+    deepBlur.sat !== null || deepBlur.bright !== null || deepBlur.contrast !== null || deepBlur.bubbles > 0 || deepBlur.page > 0;
+
+  const resetDeepBlur = () => {
+    deepBlur.sat = null;
+    deepBlur.bright = null;
+    deepBlur.contrast = null;
+    deepBlur.bubbles = 0;
+    deepBlur.page = 0;
+  };
+
+  const buildBackdropFilter = blurPx => {
+    const parts = ['blur(' + Math.max(0, blurPx) + 'px)'];
+    if (deepBlur.sat !== null) parts.push('saturate(' + deepBlur.sat + '%)');
+    if (deepBlur.bright !== null) parts.push('brightness(' + deepBlur.bright + '%)');
+    if (deepBlur.contrast !== null) parts.push('contrast(' + deepBlur.contrast + '%)');
+    return parts.join(' ');
+  };
+
+  registerHook('theme:pageCssAfter', () => {
+    const chunks = [];
+    if (hasDeepBlurOverride()) {
+      const panelBlur = deepBlur.page > 0 ? deepBlur.page : Math.max(0, +cfg.glassBlur || 0);
+      if (deepBlur.page > 0 || deepBlur.sat !== null || deepBlur.bright !== null || deepBlur.contrast !== null) {
+        const filterVal = buildBackdropFilter(panelBlur);
+        chunks.push(
+          `html body .chat-popup, html body #lesson-sidebar, html body .cl-card, html body .MuiPaper-root, html body .ant-card { backdrop-filter:${filterVal} !important; -webkit-backdrop-filter:${filterVal} !important; }`
+        );
+      }
+      if (deepBlur.bubbles > 0) {
+        const bubbleFilter = buildBackdropFilter(deepBlur.bubbles);
+        chunks.push(
+          `html body .message-container { backdrop-filter:${bubbleFilter} !important; -webkit-backdrop-filter:${bubbleFilter} !important; }`
+        );
+      }
+    }
+    if (rainbowState.on) {
+      const stops = doubleStops(RAINBOW_STYLES[rainbowState.style] || RAINBOW_STYLES.rgb);
+      const dur = Math.max(0.2, Math.min(15, +rainbowState.speed || 1.7));
+      chunks.push(`
+@keyframes rc-rainbow-flow { 0%{background-position:0px 0px} 100%{background-position:200px 200px} }
+@keyframes rc-rainbow-flow-bg { 0%{background-position:0 0,0px 0px} 100%{background-position:0 0,200px 200px} }
+@keyframes rc-rainbow-hue { 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)} }
+html body :is(.w-header-new-btn,.w-send-btn:not([disabled]),.ant-btn-primary,.ant-btn-color-primary.ant-btn-variant-solid,.w-segment--active,.cl-semester-nav__item--active,.cl-card__icon,.cl-card__badge,.cl-card__chat-btn,.cl-card__arrow,.cl-notice,.w-lesson-item--active,.w-lesson-item__index,.message-container.message-user,.MuiTabs-indicator) {
+  background-image:linear-gradient(135deg,${stops}) !important;
+  background-size:400px 400px !important;
+  background-repeat:repeat !important;
+  animation:rc-rainbow-flow ${dur}s linear infinite !important;
+  border-color:transparent !important;
+  color:#fff !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.45) !important;
+}
+html body .message-container.message-user :is(p,span,li,td,th,strong,em,code,a) { color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.35) !important; }
+html body .w-chat-input__card, html body #lesson-sidebar .w-lesson-item--active {
+  border-color:rgba(168,85,247,.75) !important;
+  box-shadow:0 0 0 1px rgba(56,189,248,.45),0 0 14px rgba(236,72,153,.28) !important;
+  animation:rc-rainbow-hue ${dur}s linear infinite !important;
+}`);
+      if (rainbowState.scope === 'full' || rainbowState.scope === 'hyper') {
+        chunks.push(`
+html, body, html body .chat-overlay, html body .chat-window, html body .chat-popup, html body .chat-body, html body .chat-content, html body .left-navigation, html body .homepage-left-container, html body .MuiBox-root:has(.MuiPaper-root) {
+  background-image:linear-gradient(135deg,${stops}) !important;
+  background-size:400px 400px !important;
+  background-repeat:repeat !important;
+  animation:rc-rainbow-flow ${dur}s linear infinite !important;
+}
+html body :is(#lesson-sidebar,#lesson-sidebar > div:first-child,.w-chat-header,.chat-footer,.w-chat-input,.w-chat-input__card,.w-chat-input__intent-panel,.w-lesson-item,.w-sidebar-btn,.w-filter-badge,.w-chat-input__tabs,.w-chat-header__tools,.message-font-size-button,.cl-card,.cl-card__footer,.cl-semester-nav,.cl-semester-nav__header,.cl-toolbar__search-input,.cl-header__right button,.MuiPaper-root,.MuiTableCell-head,.table-header,.MuiTabs-root.edu-tabs-header,.MuiMenu-paper,.dropdown-menu,.modal-content,.ant-modal-content,.ant-card,.ant-dropdown-menu,.message-container.message-assistant,.rc-ocr-bubble) {
+  background-image:linear-gradient(rgba(10,14,22,.52),rgba(10,14,22,.66)),linear-gradient(135deg,${stops}) !important;
+  background-size:100% 100%,400px 400px !important;
+  background-repeat:no-repeat,repeat !important;
+  animation:rc-rainbow-flow-bg ${dur}s linear infinite !important;
+  color:#f8fafc !important;
+  border-color:rgba(255,255,255,.22) !important;
+  backdrop-filter:blur(12px) saturate(1.25) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.25) !important;
+}
+html body :is(.message-container.message-assistant,.w-chat-header,.chat-footer,.w-chat-input,#lesson-sidebar,.cl-card,.cl-semester-nav,.cl-header,.cl-toolbar,.left-navigation,.MuiPaper-root,.ant-card,.MuiMenu-paper,.ant-dropdown-menu,.rc-ocr-bubble) :is(p,span,li,td,th,strong,em,code,a,h1,h2,h3,h4,button,label) {
+  color:#f1f5f9 !important;
+}`);
+      }
+      if (rainbowState.scope === 'hyper') {
+        chunks.push(`
+html body :is(.message-container.message-assistant,.cl-card,.MuiPaper-root,.ant-card) {
+  border:1px solid rgba(125,211,252,.8) !important;
+  box-shadow:0 0 0 1px rgba(236,72,153,.45),0 0 22px rgba(124,58,237,.45) !important;
+  animation:rc-rainbow-flow-bg ${dur}s linear infinite, rc-rainbow-hue ${dur}s linear infinite !important;
+}`);
+      }
+    }
+    return chunks.join('\n');
+  });
+
+  const syncInputValue = (key, value) => {
+    const control = root.querySelector('input[data-k="' + key + '"]');
+    if (!control) return;
+    if (control.type === 'checkbox') control.checked = Boolean(value);
+    else control.value = String(value);
+  };
+
+  const clampNum = (raw, min, max, label) => {
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num < min || num > max) {
+      throw new Error(label + ' phải nằm trong khoảng ' + min + '–' + max + '.');
+    }
+    return Math.round(num);
+  };
+
   const normalize = value => String(value || '').trim().toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+  const getCurrentTab = () => {
+    const selected = root.querySelector('[role="tab"][aria-selected="true"]');
+    return selected?.getAttribute('data-tab') || cfg.uiTab || 'theme';
+  };
+  const getCwd = () => '~' + getCurrentTab();
+  const syncCwd = () => {
+    const cwd = getCwd();
+    cwdBadge.textContent = cwd;
+    promptCwd.textContent = cwd;
+  };
+
+  const setExitCode = code => {
+    lastExitCode = code;
+    commandPanel.dataset.exit = code === 0 ? 'ok' : 'error';
+    exitBadge.textContent = 'exit ' + code;
+    exitBadge.classList.toggle('is-err', code !== 0);
+  };
+  const syncCmdCount = () => {
+    cmdCount.textContent = executedCount + (executedCount === 1 ? ' cmd' : ' cmds');
+  };
+
   const appendLine = (kind, value) => {
     const line = document.createElement('li');
     line.className = 'rc-command-line ' + kind;
     if (value instanceof Node) line.append(value);
     else line.textContent = value;
     transcript.append(line);
-    while (transcript.children.length > 32) transcript.firstElementChild.remove();
+    while (transcript.children.length > 48) transcript.firstElementChild.remove();
     transcript.scrollTop = transcript.scrollHeight;
   };
+
+  const appendEcho = (raw, cancelled = false) => {
+    const line = document.createElement('li');
+    line.className = 'rc-command-line command';
+    const arrow = document.createElement('span');
+    arrow.className = 'rc-echo-prompt' + (cancelled ? ' is-cancel' : '');
+    arrow.textContent = '➜';
+    const cwd = document.createElement('span');
+    cwd.className = 'rc-echo-cwd';
+    cwd.textContent = getCwd();
+    line.append(arrow, cwd);
+    const trimmed = String(raw || '').trim();
+    if (trimmed) {
+      const spaceIdx = trimmed.search(/\s/);
+      const cmdPart = spaceIdx < 0 ? trimmed : trimmed.slice(0, spaceIdx);
+      const argPart = spaceIdx < 0 ? '' : trimmed.slice(spaceIdx).trim();
+      const cmdSpan = document.createElement('span');
+      cmdSpan.className = 'rc-echo-cmd';
+      cmdSpan.textContent = cmdPart;
+      line.append(cmdSpan);
+      if (argPart) {
+        const argSpan = document.createElement('span');
+        argSpan.className = 'rc-echo-args';
+        argSpan.textContent = argPart;
+        line.append(argSpan);
+      }
+    }
+    if (cancelled) {
+      const ctrl = document.createElement('span');
+      ctrl.className = 'rc-echo-cancel';
+      ctrl.textContent = '^C';
+      line.append(ctrl);
+    }
+    transcript.append(line);
+    while (transcript.children.length > 48) transcript.firstElementChild.remove();
+    transcript.scrollTop = transcript.scrollHeight;
+  };
+
   const closeCommand = (focus = true) => {
     if (commandPanel.matches(':popover-open')) commandPanel.hidePopover();
     commandPanel.hidden = true;
@@ -3434,6 +3842,7 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
     theme: 'theme', appearance: 'theme', 'giao-dien': 'theme', giaodien: 'theme',
     feat: 'feat', utilities: 'feat', utility: 'feat', 'tien-ich': 'feat', tienich: 'feat',
     ocr: 'ocr', text: 'ocr', 'van-ban': 'ocr', vanban: 'ocr',
+    license: 'license', tos: 'license', 'giay-phep': 'license', giayphep: 'license', disclaimer: 'license', 'mien-tru': 'license', mientru: 'license',
   });
   const presetNames = Object.freeze({
     '0': 0, discord: 0, 'discord-dark': 0, discorddark: 0,
@@ -3442,6 +3851,16 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
     '3': 3, pink: 3, hong: 3,
     '4': 4, green: 4, rung: 4,
     '5': 5, sunset: 5, 'hoang-hon': 5, hoanghon: 5,
+  });
+  const modeNames = Object.freeze({
+    dark: 'dark', toi: 'dark',
+    light: 'light', sang: 'light',
+    auto: 'auto', 'tu-dong': 'auto', tudong: 'auto',
+  });
+  const sizeNames = Object.freeze({
+    '0': 0, compact: 0, gon: 0, small: 0,
+    '1': 1, default: 1, 'mac-dinh': 1, macdinh: 1, reset: 1, normal: 1,
+    '2': 2, wide: 2, rong: 2, large: 2,
   });
 
   const renderThemeHelp = () => {
@@ -3485,42 +3904,693 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
     return {content: section, message: 'Chọn một trong 6 bảng màu để áp dụng.'};
   };
 
+  const HELP_GROUPS = Object.freeze([
+    {id: 'ui', label: 'Giao diện & Bảng'},
+    {id: 'tools', label: 'Công cụ'},
+    {id: 'shell', label: 'Shell'},
+  ]);
+  const groupLabelById = new Map([
+    ...HELP_GROUPS.map(g => [g.id, g.label]),
+    ['power', 'Bí mật'],
+  ]);
+
+  const renderHelpList = () => {
+    const card = document.createElement('section');
+    card.className = 'rc-cmd-help-card';
+
+    HELP_GROUPS.forEach(group => {
+      const members = commandRegistry.filter(c => c.group === group.id && !c.secret);
+      if (!members.length) return;
+      const section = document.createElement('div');
+      section.className = 'rc-cmd-help-group';
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'rc-cmd-help-group-title';
+      titleEl.textContent = group.label;
+      section.append(titleEl);
+
+      members.forEach(command => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rc-cmd-help-item';
+        btn.title = 'Điền lệnh: ' + command.usage;
+        const head = document.createElement('span');
+        head.className = 'rc-cmd-help-row';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'rc-cmd-help-name';
+        nameEl.textContent = command.name;
+        head.append(nameEl);
+        const argSig = command.usage.slice(command.name.length).trim();
+        if (argSig) {
+          const usageEl = document.createElement('span');
+          usageEl.className = 'rc-cmd-help-usage';
+          usageEl.textContent = argSig;
+          head.append(usageEl);
+        }
+        const desc = document.createElement('span');
+        desc.className = 'rc-cmd-help-desc';
+        desc.textContent = command.description;
+        btn.append(head, desc);
+        btn.addEventListener('click', () => {
+          input.value = command.name + (command.args?.length || command.name === 'echo' ? ' ' : '');
+          input.focus({preventScroll: true});
+          updateAssist(true);
+        });
+        section.append(btn);
+      });
+      card.append(section);
+    });
+
+    const footer = document.createElement('div');
+    footer.className = 'rc-cmd-help-footer';
+    const shortcuts = document.createElement('p');
+    const scTokens = [
+      ['Tab', ' gợi ý · '],
+      ['→', ' nhận nhanh · '],
+      ['↑↓', ' lịch sử · '],
+      ['^L', ' xoá · '],
+      ['^C', ' huỷ · '],
+      ['^U', ' xoá dòng'],
+    ];
+    scTokens.forEach(([key, label]) => {
+      const k = document.createElement('code');
+      k.textContent = key;
+      shortcuts.append(k, label);
+    });
+    const tip = document.createElement('p');
+    const cChainAnd = document.createElement('code');
+    cChainAnd.textContent = '&&';
+    const cChainSemi = document.createElement('code');
+    cChainSemi.textContent = ';';
+    const cHelpCmd = document.createElement('code');
+    cHelpCmd.textContent = 'help <lệnh>';
+    const cHelpOcr = document.createElement('code');
+    cHelpOcr.textContent = 'help ocr';
+    const cHelpTheme = document.createElement('code');
+    cHelpTheme.textContent = 'help theme';
+    tip.append(cChainAnd, ' / ', cChainSemi, ' ghép lệnh · gõ ', cHelpCmd, ' (vd: ', cHelpOcr, ', ', cHelpTheme, ') để xem chi tiết.');
+    footer.append(shortcuts, tip, buildTipNode());
+    card.append(footer);
+
+    return {content: card, message: 'Danh sách ' + commandRegistry.filter(c => !c.secret).length + ' lệnh có sẵn (gõ help <lệnh> để xem chi tiết).'};
+  };
+
+  const renderCommandHelp = target => {
+    const card = document.createElement('section');
+    card.className = 'rc-cmd-man';
+
+    const head = document.createElement('div');
+    head.className = 'rc-man-head';
+    const nameEl = document.createElement('h3');
+    nameEl.textContent = target.name;
+    const tagEl = document.createElement('span');
+    tagEl.className = 'rc-man-tag';
+    tagEl.textContent = groupLabelById.get(target.group) || target.group;
+    head.append(nameEl, tagEl);
+
+    const descEl = document.createElement('p');
+    descEl.className = 'rc-man-desc';
+    descEl.textContent = target.description;
+
+    const addRow = (labelText, valueNode) => {
+      const row = document.createElement('div');
+      row.className = 'rc-man-row';
+      const label = document.createElement('span');
+      label.className = 'rc-man-label';
+      label.textContent = labelText;
+      row.append(label, valueNode);
+      card.append(row);
+    };
+
+    card.append(head, descEl);
+
+    const usageCode = document.createElement('code');
+    usageCode.className = 'rc-man-code';
+    usageCode.textContent = target.usage;
+    addRow('Cú pháp', usageCode);
+
+    if (target.aliases?.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'rc-man-chips';
+      target.aliases.forEach(alias => {
+        const pill = document.createElement('span');
+        pill.className = 'rc-man-chip is-static';
+        pill.textContent = alias;
+        wrap.append(pill);
+      });
+      addRow('Bí danh', wrap);
+    }
+
+    if (target.args?.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'rc-man-chips';
+      target.args.forEach(arg => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'rc-man-chip';
+        chip.textContent = arg;
+        chip.addEventListener('click', () => {
+          input.value = target.name + ' ' + arg;
+          input.focus({preventScroll: true});
+          updateAssist(false);
+        });
+        wrap.append(chip);
+      });
+      addRow('Tham số', wrap);
+    }
+
+    if (target.examples?.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'rc-man-chips';
+      target.examples.forEach(example => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'rc-man-chip is-example';
+        chip.textContent = example;
+        chip.addEventListener('click', () => {
+          input.value = example;
+          input.focus({preventScroll: true});
+          updateAssist(false);
+        });
+        wrap.append(chip);
+      });
+      addRow('Ví dụ', wrap);
+    }
+
+    return {content: card, message: target.name + ': ' + target.usage + ' — ' + target.description};
+  };
+
+  const renderStatusCard = () => {
+    const card = document.createElement('section');
+    card.className = 'rc-cmd-status-card';
+    const head = document.createElement('div');
+    head.className = 'rc-status-head';
+    const userHost = document.createElement('span');
+    userHost.textContent = 'rc@edunext';
+    const meta = document.createElement('span');
+    meta.textContent = getCwd() + ' · ' + (panel.offsetWidth || cfg.consoleWidth) + '×' + (panel.offsetHeight || cfg.consoleHeight);
+    head.append(userHost, meta);
+
+    const grid = document.createElement('div');
+    grid.className = 'rc-status-grid';
+    const rows = [
+      ['tab', getCurrentTab(), ''],
+      ['mode', cfg.imageThemeMode || 'dark', ''],
+      ['source', cfg.sourceFirst ? 'on' : 'off', cfg.sourceFirst ? 'is-on' : 'is-off'],
+      ['ocr', cfg.wip ? 'on' : 'off', cfg.wip ? 'is-on' : 'is-off'],
+      ['enter', cfg.enterSend ? 'send' : 'newline', cfg.enterSend ? 'is-on' : 'is-off'],
+      ['rainbow', rainbowState.on ? rainbowState.style + ' · ' + rainbowState.scope + ' · ' + rainbowState.speed + 's' : 'off', rainbowState.on ? 'is-on' : 'is-off'],
+      ['blur', 'bg:' + (cfg.bgBlur || 0) + ' glass:' + (cfg.glass ? (cfg.glassBlur || 0) + 'px' : 'off') + (hasDeepBlurOverride() ? ' *' : ''), hasDeepBlurOverride() || cfg.bgBlur > 0 || cfg.glass ? 'is-on' : ''],
+      ['history', commandHistory.length + ' entries', ''],
+    ];
+    rows.forEach(([k, v, cls]) => {
+      const keyEl = document.createElement('span');
+      keyEl.className = 'rc-status-key';
+      keyEl.textContent = k;
+      const valEl = document.createElement('span');
+      valEl.className = 'rc-status-val' + (cls ? ' ' + cls : '');
+      valEl.textContent = v;
+      grid.append(keyEl, valEl);
+    });
+
+    const palette = document.createElement('div');
+    palette.className = 'rc-status-palette';
+    palette.setAttribute('aria-hidden', 'true');
+    ['primary', 'userBubble', 'botBubble', 'pageBg'].forEach(colorKey => {
+      const sw = document.createElement('span');
+      sw.style.backgroundColor = cfg[colorKey] || '#334155';
+      palette.append(sw);
+    });
+
+    card.append(head, grid, palette);
+    return {content: card, message: 'Trạng thái: tab ' + getCurrentTab() + ', mode ' + (cfg.imageThemeMode || 'dark') + '.'};
+  };
+
+  const renderBlurStatusCard = () => {
+    const card = document.createElement('section');
+    card.className = 'rc-cmd-status-card';
+    const head = document.createElement('div');
+    head.className = 'rc-status-head';
+    const titleEl = document.createElement('span');
+    titleEl.textContent = 'blur · backdrop';
+    const meta = document.createElement('span');
+    meta.textContent = hasDeepBlurOverride() ? 'custom active' : 'default';
+    head.append(titleEl, meta);
+
+    const grid = document.createElement('div');
+    grid.className = 'rc-status-grid';
+    const rows = [
+      ['bgBlur', (cfg.bgBlur || 0) + 'px', (cfg.bgBlur || 0) > 20 ? 'is-on' : ''],
+      ['glass', cfg.glass ? 'on' : 'off', cfg.glass ? 'is-on' : 'is-off'],
+      ['glassBlur', (cfg.glassBlur || 0) + 'px', ''],
+      ['glassAlpha', (cfg.glassAlpha ?? 55) + '%', ''],
+      ['sat', deepBlur.sat !== null ? deepBlur.sat + '%' : 'auto', deepBlur.sat !== null ? 'is-on' : ''],
+      ['bright', deepBlur.bright !== null ? deepBlur.bright + '%' : 'auto', deepBlur.bright !== null ? 'is-on' : ''],
+      ['contrast', deepBlur.contrast !== null ? deepBlur.contrast + '%' : 'auto', deepBlur.contrast !== null ? 'is-on' : ''],
+      ['bubbles', deepBlur.bubbles > 0 ? deepBlur.bubbles + 'px' : 'off', deepBlur.bubbles > 0 ? 'is-on' : ''],
+      ['page', deepBlur.page > 0 ? deepBlur.page + 'px' : 'off', deepBlur.page > 0 ? 'is-on' : ''],
+    ];
+    rows.forEach(([k, v, cls]) => {
+      const keyEl = document.createElement('span');
+      keyEl.className = 'rc-status-key';
+      keyEl.textContent = k;
+      const valEl = document.createElement('span');
+      valEl.className = 'rc-status-val' + (cls ? ' ' + cls : '');
+      valEl.textContent = v;
+      grid.append(keyEl, valEl);
+    });
+    card.append(head, grid);
+    return {content: card, message: 'Trạng thái blur: bg ' + (cfg.bgBlur || 0) + 'px, glass ' + (cfg.glass ? 'on' : 'off') + '.'};
+  };
+
+  const renderRainbowStatusCard = () => {
+    const card = document.createElement('section');
+    card.className = 'rc-cmd-status-card';
+    const head = document.createElement('div');
+    head.className = 'rc-status-head';
+    const titleEl = document.createElement('span');
+    titleEl.textContent = 'rainbow';
+    const meta = document.createElement('span');
+    meta.textContent = rainbowState.on ? 'running' : 'stopped';
+    head.append(titleEl, meta);
+
+    const grid = document.createElement('div');
+    grid.className = 'rc-status-grid';
+    [
+      ['state', rainbowState.on ? 'on' : 'off', rainbowState.on ? 'is-on' : 'is-off'],
+      ['style', rainbowState.style, ''],
+      ['speed', rainbowState.speed + 's', ''],
+      ['scope', rainbowState.scope, ''],
+    ].forEach(([k, v, cls]) => {
+      const keyEl = document.createElement('span');
+      keyEl.className = 'rc-status-key';
+      keyEl.textContent = k;
+      const valEl = document.createElement('span');
+      valEl.className = 'rc-status-val' + (cls ? ' ' + cls : '');
+      valEl.textContent = v;
+      grid.append(keyEl, valEl);
+    });
+
+    const preview = document.createElement('div');
+    preview.className = 'rc-rainbow-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.style.backgroundImage = 'linear-gradient(135deg,' + doubleStops(RAINBOW_STYLES[rainbowState.style] || RAINBOW_STYLES.rgb) + ')';
+    card.append(head, grid, preview);
+    return {content: card, message: 'Rainbow: ' + (rainbowState.on ? 'on' : 'off') + ' (' + rainbowState.style + ', ' + rainbowState.scope + ', ' + rainbowState.speed + 's).'};
+  };
+
+  const runPanic = stealth => {
+    const stopBtn = root.querySelector('#rc-music-stop');
+    if (stopBtn) stopBtn.click();
+    const musicPanel = root.querySelector('#rc-music-settings');
+    if (musicPanel && (!musicPanel.hidden || musicPanel.matches(':popover-open'))) {
+      root.querySelector('#rc-music-settings .music-heading button')?.click();
+    }
+    const aiRoot = document.querySelector('.rc-answer-host')?.shadowRoot;
+    if (aiRoot) {
+      const aiPanel = aiRoot.querySelector('#ai-panel');
+      const aiOpen = aiPanel && (!aiPanel.hidden || aiPanel.matches(':popover-open'));
+      if (aiOpen) {
+        const aiClose = aiRoot.querySelector('#ai-close');
+        const aiToggle = aiRoot.querySelector('#ai-toggle');
+        if (aiClose) aiClose.click();
+        else if (aiToggle) aiToggle.click();
+      }
+    }
+    rainbowState.on = false;
+    resetDeepBlur();
+    syncRainbowChrome();
+    runAction('theme:apply');
+    closeCommand(false);
+    togglePanel(false);
+    if (stealth) {
+      const dock = root.querySelector('.dock');
+      if (dock) dock.hidden = true;
+    }
+    return {message: stealth ? 'Panic stealth: đã ẩn toàn bộ UI. Nhấn Alt+K hoặc Alt+C để mở lại.' : 'Panic: đã đóng toàn bộ bảng và tắt hiệu ứng.', silent: true};
+  };
+
+  const renderLsGrid = () => {
+    const grid = document.createElement('div');
+    grid.className = 'rc-cmd-ls-grid';
+    const utilNames = new Set(['clear', 'close', 'history', 'help', 'ls', 'status', 'whoami', 'echo', 'tip']);
+    const visibleCommands = commandRegistry.filter(c => !c.secret);
+    visibleCommands.forEach(command => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'rc-cmd-ls-item' + (utilNames.has(command.name) ? ' is-util' : '');
+      item.textContent = command.name;
+      item.title = command.usage + ' — ' + command.description;
+      item.addEventListener('click', () => {
+        input.value = command.name + (command.args?.length || command.name === 'echo' ? ' ' : '');
+        input.focus({preventScroll: true});
+        updateAssist(true);
+      });
+      grid.append(item);
+    });
+    return {content: grid, message: visibleCommands.map(c => c.name).join('  ')};
+  };
+
   const commandRegistry = Object.freeze([
-    {name: 'help', aliases: ['?', 'tro-giup', 'trogip'], usage: 'help [lệnh]', description: 'Xem danh sách lệnh hoặc hướng dẫn một lệnh.', run: args => { const target = commandByName.get(normalize(args[0] || '')); if (args.length && target?.name === 'theme') return renderThemeHelp(); if (args.length && target) return target.name + ': ' + target.usage + '\n' + target.description; if (args.length) throw new Error('Không có lệnh “' + args[0] + '”. Gõ help để xem danh sách.'); return commandRegistry.map(command => command.name + ' — ' + command.description).join('\n'); }},
-    {name: 'history', aliases: ['lich-su', 'lichsu'], usage: 'history', description: 'Hiện các lệnh gần đây trong phiên này.', run: args => { if (args.length) throw new Error('Dùng: history.'); return commandHistory.length > 1 ? commandHistory.slice(1).map((value, index) => (index + 1) + '. ' + value).join('\n') : 'Chưa có lệnh trước đó.'; }},
-    {name: 'settings', aliases: ['console', 'cai-dat', 'caidat'], usage: 'settings', description: 'Mở bảng cài đặt Ultimate RC.', run: args => { if (args.length) throw new Error('Dùng: settings.'); togglePanel(true); return 'Đã mở bảng cài đặt.'; }},
-    {name: 'tab', aliases: ['section'], usage: 'tab appearance|utilities|text', description: 'Chuyển sang một nhóm cài đặt.', run: args => { const tab = tabNames[normalize(args.join('-')).replace(/\s+/g, '-')]; if (!tab) throw new Error('Tab không hợp lệ. Dùng appearance, utilities hoặc text.'); setTab(tab); return 'Đã chuyển sang tab ' + tab + '.'; }},
-    {name: 'theme', aliases: ['preset', 'palette'], usage: 'theme discord|default|dark|pink|green|sunset', description: 'Áp dụng một bảng màu nhanh.', run: args => { const key = normalize(args.join('-')).replace(/\s+/g, '-'); const index = presetNames[key]; if (index === undefined) throw new Error('Bảng màu không hợp lệ. Dùng help theme để xem lựa chọn.'); clickExisting('[data-pre="' + index + '"]', 'Không tìm thấy bảng màu.'); return 'Đã áp dụng bảng màu ' + key + '.'; }},
-    {name: 'assistant', aliases: ['ai'], usage: 'assistant', description: 'Mở bảng trợ lý AI.', run: args => { if (args.length) throw new Error('Dùng: assistant.'); togglePanel(true); const control = document.querySelector('.rc-answer-host')?.shadowRoot?.querySelector('#ai-toggle'); if (!control) throw new Error('Trợ lý AI chưa sẵn sàng.'); if (control.getAttribute('aria-expanded') !== 'true') control.click(); return {message: 'Đã mở bảng trợ lý AI.'}; }},
-    {name: 'music', aliases: ['nhac'], usage: 'music', description: 'Mở bảng nhạc.', run: args => { if (args.length) throw new Error('Dùng: music.'); togglePanel(true); runAction('music:open'); return {message: 'Đã mở bảng nhạc.'}; }},
-    {name: 'ocr', aliases: [], usage: 'ocr on|off|scan|reset', description: 'Bật, tắt, quét lại hoặc đặt lại OCR.', run: args => { if (args.length !== 1) throw new Error('Dùng: ocr on, ocr off, ocr scan hoặc ocr reset.'); const action = normalize(args[0] || ''); if (action === 'on' || action === 'bat') { setToggle('wip', true); return 'Đã bật OCR tự động.'; } if (action === 'off' || action === 'tat') { setToggle('wip', false); return 'Đã tắt OCR tự động.'; } if (action === 'scan' || action === 'quet') { const pill = root.querySelector('#pill'); if (!pill) throw new Error('Không tìm thấy nút OCR.'); pill.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true})); return 'Đã quét ảnh mới nhất.'; } if (action === 'reset' || action === 'dat-lai' || action === 'datlai') { clickExisting('#rc-ocr-reset'); return 'Đã gửi yêu cầu đặt lại OCR.'; } throw new Error('Dùng: ocr on, ocr off, ocr scan hoặc ocr reset.'); }},
-    {name: 'source', aliases: ['source-first', 'nguon'], usage: 'source on|off', description: 'Bật hoặc tắt ưu tiên văn bản gốc.', run: args => { if (args.length !== 1) throw new Error('Dùng: source on hoặc source off.'); const action = normalize(args[0] || ''); if (action === 'on' || action === 'bat') { setToggle('sourceFirst', true); return 'Đã bật văn bản gốc.'; } if (action === 'off' || action === 'tat') { setToggle('sourceFirst', false); return 'Đã tắt văn bản gốc.'; } throw new Error('Dùng: source on hoặc source off.'); }},
-    {name: 'updates', aliases: ['update', 'cap-nhat', 'capnhat'], usage: 'updates', description: 'Mở kiểm tra cập nhật.', run: args => { if (args.length) throw new Error('Dùng: updates.'); runAction('updates:open'); return 'Đang mở kiểm tra cập nhật.'; }},
-    {name: 'clear', aliases: ['cls', 'xoa'], usage: 'clear', description: 'Xoá lịch sử hiển thị của bảng lệnh.', run: args => { if (args.length) throw new Error('Dùng: clear.'); transcript.replaceChildren(); return 'Đã xoá lịch sử hiển thị.'; }},
-    {name: 'close', aliases: ['esc', 'dong'], usage: 'close', description: 'Đóng bảng lệnh.', run: args => { if (args.length) throw new Error('Dùng: close.'); return {message: 'Đã đóng bảng lệnh.', close: true}; }},
+    {name: 'help', group: 'shell', aliases: ['?', 'tro-giup', 'trogip'], args: ['theme', 'palette', 'tab', 'ocr', 'source', 'mode', 'size', 'status', 'ls', 'history', 'settings', 'assistant', 'music', 'updates', 'echo', 'whoami', 'tip', 'clear', 'close'], usage: 'help [lệnh]', description: 'Xem danh sách lệnh hoặc hướng dẫn chi tiết một lệnh.', examples: ['help', 'help ocr', 'help theme'], run: args => { const target = commandByName.get(normalize(args[0] || '')); if (args.length && target?.name === 'theme') return renderThemeHelp(); if (args.length && target) return renderCommandHelp(target); if (args.length) throw new Error('Không có lệnh “' + args[0] + '”. Gõ help để xem danh sách.'); return renderHelpList(); }},
+    {name: 'status', group: 'shell', aliases: ['info', 'neofetch', 'stat'], args: [], usage: 'status', description: 'Hiển thị cấu hình hiện tại và bảng màu.', examples: ['status', 'info'], run: args => { if (args.length) throw new Error('Dùng: status.'); return renderStatusCard(); }},
+    {name: 'ls', group: 'shell', aliases: ['commands', 'list'], args: [], usage: 'ls', description: 'Liệt kê nhanh các lệnh dạng lưới.', examples: ['ls'], run: args => { if (args.length) throw new Error('Dùng: ls.'); return renderLsGrid(); }},
+    {name: 'tab', group: 'ui', aliases: ['section'], args: ['appearance', 'utilities', 'text', 'tos', 'license', 'theme', 'feat', 'ocr'], usage: 'tab appearance|utilities|text|license', description: 'Chuyển sang một nhóm cài đặt.', examples: ['tab appearance', 'tab text', 'tab license'], run: args => { const tab = tabNames[normalize(args.join('-')).replace(/\s+/g, '-')]; if (!tab) throw new Error('Tab không hợp lệ. Dùng appearance, utilities, text hoặc license.'); setTab(tab); syncCwd(); return 'Đã chuyển sang tab ' + tab + '.'; }},
+    {name: 'theme', group: 'ui', aliases: ['preset', 'palette'], args: ['discord', 'default', 'dark', 'pink', 'green', 'sunset'], usage: 'theme discord|default|dark|pink|green|sunset', description: 'Áp dụng một bảng màu nhanh.', examples: ['theme discord', 'theme pink'], run: args => { const key = normalize(args.join('-')).replace(/\s+/g, '-'); const index = presetNames[key]; if (index === undefined) throw new Error('Bảng màu không hợp lệ. Dùng help theme để xem lựa chọn.'); clickExisting('[data-pre="' + index + '"]', 'Không tìm thấy bảng màu.'); return 'Đã áp dụng bảng màu ' + key + '.'; }},
+    {name: 'mode', group: 'ui', aliases: ['theme-mode', 'che-do', 'chedo'], args: ['dark', 'light', 'auto'], usage: 'mode dark|light|auto', description: 'Đổi chế độ màu sáng, tối hoặc tự động.', examples: ['mode dark', 'mode auto'], run: args => { const key = normalize(args.join('-')).replace(/\s+/g, '-'); const mode = modeNames[key]; if (!mode) throw new Error('Chế độ không hợp lệ. Dùng dark, light hoặc auto.'); clickExisting('[data-theme-mode="' + mode + '"]', 'Không tìm thấy nút chế độ màu.'); return 'Đã chuyển chế độ màu sang ' + mode + '.'; }},
+    {name: 'size', group: 'ui', aliases: ['resize', 'kich-thuoc', 'kichthuoc'], args: ['compact', 'default', 'wide'], usage: 'size compact|default|wide', description: 'Đổi nhanh kích thước bảng cài đặt.', examples: ['size compact', 'size wide'], run: args => { const key = normalize(args.join('-')).replace(/\s+/g, '-'); const index = sizeNames[key]; if (index === undefined) throw new Error('Kích thước không hợp lệ. Dùng compact, default hoặc wide.'); clickExisting('[data-size-preset="' + index + '"]', 'Không tìm thấy preset kích thước.'); return 'Đã đổi kích thước sang ' + (index === 0 ? 'compact' : index === 1 ? 'default' : 'wide') + '.'; }},
+    {name: 'ocr', group: 'tools', aliases: [], args: ['on', 'off', 'scan', 'reset'], usage: 'ocr on|off|scan|reset', description: 'Bật, tắt, quét lại hoặc đặt lại OCR.', examples: ['ocr scan', 'ocr off'], run: args => { if (args.length !== 1) throw new Error('Dùng: ocr on, ocr off, ocr scan hoặc ocr reset.'); const action = normalize(args[0] || ''); if (action === 'on' || action === 'bat') { setToggle('wip', true); return 'Đã bật OCR tự động.'; } if (action === 'off' || action === 'tat') { setToggle('wip', false); return 'Đã tắt OCR tự động.'; } if (action === 'scan' || action === 'quet') { const pill = root.querySelector('#pill'); if (!pill) throw new Error('Không tìm thấy nút OCR.'); pill.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true})); return 'Đã quét ảnh mới nhất.'; } if (action === 'reset' || action === 'dat-lai' || action === 'datlai') { clickExisting('#rc-ocr-reset'); return 'Đã gửi yêu cầu đặt lại OCR.'; } throw new Error('Dùng: ocr on, ocr off, ocr scan hoặc ocr reset.'); }},
+    {name: 'source', group: 'tools', aliases: ['source-first', 'nguon'], args: ['on', 'off'], usage: 'source on|off', description: 'Bật hoặc tắt ưu tiên văn bản gốc.', examples: ['source on', 'source off'], run: args => { if (args.length !== 1) throw new Error('Dùng: source on hoặc source off.'); const action = normalize(args[0] || ''); if (action === 'on' || action === 'bat') { setToggle('sourceFirst', true); return 'Đã bật văn bản gốc.'; } if (action === 'off' || action === 'tat') { setToggle('sourceFirst', false); return 'Đã tắt văn bản gốc.'; } throw new Error('Dùng: source on hoặc source off.'); }},
+    {name: 'settings', group: 'ui', aliases: ['console', 'cai-dat', 'caidat'], args: [], usage: 'settings', description: 'Mở bảng cài đặt Ultimate RC.', examples: ['settings'], run: args => { if (args.length) throw new Error('Dùng: settings.'); togglePanel(true); return 'Đã mở bảng cài đặt.'; }},
+    {name: 'assistant', group: 'tools', aliases: ['ai'], args: [], usage: 'assistant', description: 'Mở bảng trợ lý AI.', examples: ['assistant', 'ai'], run: args => { if (args.length) throw new Error('Dùng: assistant.'); togglePanel(true); const control = document.querySelector('.rc-answer-host')?.shadowRoot?.querySelector('#ai-toggle'); if (!control) throw new Error('Trợ lý AI chưa sẵn sàng.'); if (control.getAttribute('aria-expanded') !== 'true') control.click(); return {message: 'Đã mở bảng trợ lý AI.'}; }},
+    {name: 'music', group: 'tools', aliases: ['nhac'], args: [], usage: 'music', description: 'Mở bảng nhạc.', examples: ['music'], run: args => { if (args.length) throw new Error('Dùng: music.'); togglePanel(true); runAction('music:open'); return {message: 'Đã mở bảng nhạc.'}; }},
+    {name: 'updates', group: 'tools', aliases: ['update', 'cap-nhat', 'capnhat'], args: [], usage: 'updates', description: 'Mở kiểm tra cập nhật.', examples: ['updates'], run: args => { if (args.length) throw new Error('Dùng: updates.'); runAction('updates:open'); return 'Đang mở kiểm tra cập nhật.'; }},
+    {name: 'history', group: 'shell', aliases: ['lich-su', 'lichsu'], args: [], usage: 'history', description: 'Hiện các lệnh gần đây trong phiên này.', examples: ['history'], run: args => { if (args.length) throw new Error('Dùng: history.'); return commandHistory.length > 1 ? commandHistory.slice(1).map((value, index) => (index + 1) + '. ' + value).join('\n') : 'Chưa có lệnh trước đó.'; }},
+    {name: 'echo', group: 'shell', aliases: [], args: [], usage: 'echo <text>', description: 'In văn bản ra terminal.', examples: ['echo hello rc-sh'], run: args => args.join(' ') },
+    {name: 'whoami', group: 'shell', aliases: ['id'], args: [], usage: 'whoami', description: 'Hiển thị phiên và trang hiện tại.', examples: ['whoami'], run: args => { if (args.length) throw new Error('Dùng: whoami.'); return 'rc@' + (location.hostname || 'edunext') + ' (' + getCwd() + ')'; }},
+    {name: 'tip', group: 'shell', aliases: ['tips', 'meo'], args: [], usage: 'tip', description: 'Hiển thị một mẹo ngẫu nhiên.', examples: ['tip'], run: args => { if (args.length) throw new Error('Dùng: tip.'); const node = buildTipNode(); return {content: node, message: node.textContent}; }},
+    {name: 'clear', group: 'shell', aliases: ['cls', 'xoa'], args: [], usage: 'clear', description: 'Xoá lịch sử hiển thị của bảng lệnh.', examples: ['clear', 'cls'], run: args => { if (args.length) throw new Error('Dùng: clear.'); transcript.replaceChildren(); return {message: 'Đã xoá lịch sử hiển thị.', silent: true}; }},
+    {name: 'close', group: 'shell', aliases: ['esc', 'dong', 'exit', 'quit'], args: [], usage: 'close', description: 'Đóng bảng lệnh.', examples: ['close', 'exit'], run: args => { if (args.length) throw new Error('Dùng: close.'); return {message: 'Đã đóng bảng lệnh.', close: true}; }},
+    {name: 'panic', secret: true, group: 'power', aliases: ['killall', 'kill', 'stealth', 'nuke'], args: ['--stealth'], usage: 'panic [--stealth]', description: 'Đóng khẩn cấp mọi bảng, dừng nhạc và tắt rainbow/blur.', examples: ['panic', 'panic --stealth'], run: args => { if (args.length > 1) throw new Error('Dùng: panic [--stealth].'); const flag = normalize(args[0] || ''); if (flag && flag !== '--stealth' && flag !== 'stealth' && flag !== '--hard') throw new Error('Cờ không hợp lệ. Dùng: panic hoặc panic --stealth.'); return runPanic(Boolean(flag)); }},
+    {name: 'blur', secret: true, group: 'power', aliases: ['glass', 'backdrop'], args: ['status', 'preset', 'bg', 'glass', 'sat', 'bright', 'contrast', 'bubbles', 'page', 'off'], usage: 'blur status|preset|bg|glass|sat|bright|contrast|bubbles|page|off', description: 'Tuỳ chỉnh sâu độ mờ, bão hoà, tương phản và kính mờ.', examples: ['blur preset vapor', 'blur bg 45', 'blur off'], run: args => {
+      if (!args.length) return renderBlurStatusCard();
+      const sub = normalize(args[0]);
+      if (sub === 'status') return renderBlurStatusCard();
+      if (sub === 'off' || sub === 'reset') {
+        resetDeepBlur();
+        cfg.bgBlur = 0;
+        cfg.glass = false;
+        syncInputValue('bgBlur', 0);
+        syncInputValue('glass', false);
+        save();
+        runAction('theme:apply');
+        return 'Đã tắt deep blur và đặt lại kính mờ.';
+      }
+      if (sub === 'preset') {
+        const name = normalize(args[1] || '');
+        if (name === 'off' || name === 'reset') {
+          resetDeepBlur();
+          cfg.bgBlur = 0;
+          cfg.glass = false;
+          syncInputValue('bgBlur', 0);
+          syncInputValue('glass', false);
+          save();
+          runAction('theme:apply');
+          return 'Đã tắt preset blur.';
+        }
+        const preset = BLUR_PRESETS[name];
+        if (!preset) throw new Error('Preset không hợp lệ. Dùng: frost, vapor, crystal, obsidian hoặc off.');
+        cfg.bgBlur = preset.bgBlur;
+        cfg.glass = preset.glass;
+        cfg.glassBlur = preset.glassBlur;
+        cfg.glassAlpha = preset.glassAlpha;
+        deepBlur.sat = preset.sat;
+        deepBlur.bright = preset.bright;
+        deepBlur.contrast = preset.contrast;
+        deepBlur.bubbles = preset.bubbles;
+        deepBlur.page = preset.page;
+        syncInputValue('bgBlur', cfg.bgBlur);
+        syncInputValue('glass', cfg.glass);
+        syncInputValue('glassBlur', cfg.glassBlur);
+        syncInputValue('glassAlpha', cfg.glassAlpha);
+        save();
+        runAction('theme:apply');
+        return 'Đã áp dụng blur preset ' + name + '.';
+      }
+      if (sub === 'bg') {
+        if (args.length !== 2) throw new Error('Dùng: blur bg <0..80>.');
+        cfg.bgBlur = clampNum(args[1], 0, 80, 'bgBlur');
+        syncInputValue('bgBlur', cfg.bgBlur);
+        save();
+        runAction('theme:apply');
+        return 'Đã đặt bgBlur = ' + cfg.bgBlur + 'px.';
+      }
+      if (sub === 'glass') {
+        if (args.length < 2 || args.length > 3) throw new Error('Dùng: blur glass <0..80> [alpha 5..98].');
+        cfg.glass = true;
+        cfg.glassBlur = clampNum(args[1], 0, 80, 'glassBlur');
+        if (args.length === 3) cfg.glassAlpha = clampNum(args[2], 5, 98, 'glassAlpha');
+        syncInputValue('glass', true);
+        syncInputValue('glassBlur', cfg.glassBlur);
+        if (args.length === 3) syncInputValue('glassAlpha', cfg.glassAlpha);
+        save();
+        runAction('theme:apply');
+        return 'Đã đặt glass = ' + cfg.glassBlur + 'px (alpha ' + cfg.glassAlpha + '%).';
+      }
+      if (sub === 'sat') {
+        if (args.length !== 2) throw new Error('Dùng: blur sat <0..300>.');
+        deepBlur.sat = clampNum(args[1], 0, 300, 'sat');
+        runAction('theme:apply');
+        return 'Đã đặt saturate = ' + deepBlur.sat + '%.';
+      }
+      if (sub === 'bright') {
+        if (args.length !== 2) throw new Error('Dùng: blur bright <30..200>.');
+        deepBlur.bright = clampNum(args[1], 30, 200, 'bright');
+        runAction('theme:apply');
+        return 'Đã đặt brightness = ' + deepBlur.bright + '%.';
+      }
+      if (sub === 'contrast') {
+        if (args.length !== 2) throw new Error('Dùng: blur contrast <50..200>.');
+        deepBlur.contrast = clampNum(args[1], 50, 200, 'contrast');
+        runAction('theme:apply');
+        return 'Đã đặt contrast = ' + deepBlur.contrast + '%.';
+      }
+      if (sub === 'bubbles') {
+        if (args.length !== 2) throw new Error('Dùng: blur bubbles <0..40>.');
+        deepBlur.bubbles = clampNum(args[1], 0, 40, 'bubbles');
+        runAction('theme:apply');
+        return 'Đã đặt bubble blur = ' + deepBlur.bubbles + 'px.';
+      }
+      if (sub === 'page') {
+        if (args.length !== 2) throw new Error('Dùng: blur page <0..40>.');
+        deepBlur.page = clampNum(args[1], 0, 40, 'page');
+        runAction('theme:apply');
+        return 'Đã đặt page blur = ' + deepBlur.page + 'px.';
+      }
+      throw new Error('Tham số không hợp lệ. Gõ help blur để xem cú pháp.');
+    }},
+    {name: 'rainbow', secret: true, group: 'power', aliases: ['rgb', 'prism', 'rave'], args: ['on', 'off', 'status', 'style', 'speed', 'scope', 'rgb', 'neon', 'pastel', 'cyber', 'aurora', 'accent', 'full', 'hyper'], usage: 'rainbow [on|off|status|style|speed|scope]', description: 'Bật theme gradient cầu vồng chuyển động.', examples: ['rainbow neon', 'rainbow scope full', 'rainbow off'], run: args => {
+      if (!args.length) {
+        rainbowState.on = !rainbowState.on;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return rainbowState.on ? 'Đã bật rainbow (' + rainbowState.style + ', ' + rainbowState.scope + ', ' + rainbowState.speed + 's).' : 'Đã tắt rainbow.';
+      }
+      const sub = normalize(args[0]);
+      if (sub === 'status') return renderRainbowStatusCard();
+      if (sub === 'on' || sub === 'bat') {
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã bật rainbow (' + rainbowState.style + ', ' + rainbowState.scope + ', ' + rainbowState.speed + 's).';
+      }
+      if (sub === 'off' || sub === 'tat') {
+        rainbowState.on = false;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã tắt rainbow.';
+      }
+      if (sub === 'style') {
+        const styleName = normalize(args[1] || '');
+        if (!RAINBOW_STYLES[styleName]) throw new Error('Style không hợp lệ. Dùng: rgb, neon, pastel, cyber hoặc aurora.');
+        rainbowState.style = styleName;
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã bật rainbow style ' + styleName + '.';
+      }
+      if (RAINBOW_STYLES[sub]) {
+        rainbowState.style = sub;
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã bật rainbow style ' + sub + '.';
+      }
+      if (sub === 'speed') {
+        if (args.length !== 2) throw new Error('Dùng: rainbow speed <0.2..15>.');
+        const speedNum = Number(args[1]);
+        if (!Number.isFinite(speedNum) || speedNum < 0.2 || speedNum > 15) {
+          throw new Error('speed phải nằm trong khoảng 0.2–15.');
+        }
+        rainbowState.speed = Math.round(speedNum * 10) / 10;
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã đặt tốc độ rainbow = ' + rainbowState.speed + 's.';
+      }
+      if (sub === 'scope') {
+        const scopeName = normalize(args[1] || '');
+        if (!['accent', 'full', 'hyper'].includes(scopeName)) throw new Error('Scope không hợp lệ. Dùng: accent, full hoặc hyper.');
+        rainbowState.scope = scopeName;
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã đặt phạm vi rainbow = ' + scopeName + '.';
+      }
+      if (['accent', 'full', 'hyper'].includes(sub)) {
+        rainbowState.scope = sub;
+        rainbowState.on = true;
+        syncRainbowChrome();
+        runAction('theme:apply');
+        return 'Đã đặt phạm vi rainbow = ' + sub + '.';
+      }
+      throw new Error('Tham số không hợp lệ. Gõ help rainbow để xem cú pháp.');
+    }},
   ]);
 
   const commandByName = new Map();
   commandRegistry.forEach(command => [command.name, ...command.aliases].forEach(alias => commandByName.set(normalize(alias), command)));
 
-  const renderSuggestions = value => {
+  // Autocomplete & ghost text
+  const computeCompletions = raw => {
+    const value = String(raw || '');
+    const leadingTrimmed = value.trimStart();
+    if (!leadingTrimmed) {
+      return {matches: [], ghostSuffix: '', mode: 'none'};
+    }
+    const endsWithSpace = /\s$/.test(value);
+    const tokens = leadingTrimmed.split(/\s+/);
+    if (tokens.length === 1 && !endsWithSpace) {
+      const term = normalize(tokens[0]);
+      const matches = commandRegistry
+        .filter(cmd => !cmd.secret && [cmd.name, ...cmd.aliases].some(alias => normalize(alias).startsWith(term)))
+        .slice(0, 6)
+        .map(cmd => ({
+          insert: cmd.name + (cmd.args?.length ? ' ' : ''),
+          label: cmd.name,
+          desc: cmd.description,
+          plain: cmd.name,
+        }));
+      const top = matches.find(m => m.plain.toLowerCase().startsWith(tokens[0].toLowerCase()));
+      const ghostSuffix = top && top.plain.length > tokens[0].length ? top.plain.slice(tokens[0].length) : '';
+      return {matches, ghostSuffix, mode: 'cmd'};
+    }
+    const cmd = commandByName.get(normalize(tokens[0]));
+    if (!cmd || !cmd.args?.length) {
+      return {matches: [], ghostSuffix: '', mode: 'arg'};
+    }
+    const argPrefixRaw = endsWithSpace ? '' : tokens[tokens.length - 1];
+    const argTerm = normalize(argPrefixRaw);
+    const prefixBeforeArg = endsWithSpace ? value : value.slice(0, value.length - argPrefixRaw.length);
+    const matches = cmd.args
+      .filter(arg => !argTerm || normalize(arg).startsWith(argTerm))
+      .slice(0, 6)
+      .map(arg => ({
+        insert: prefixBeforeArg + arg,
+        label: cmd.name + ' ' + arg,
+        desc: 'tham số',
+        plain: arg,
+      }));
+    const top = matches.find(m => m.plain.toLowerCase().startsWith(argPrefixRaw.toLowerCase()));
+    const ghostSuffix = argPrefixRaw && top && top.plain.length > argPrefixRaw.length ? top.plain.slice(argPrefixRaw.length) : '';
+    return {matches, ghostSuffix, mode: 'arg'};
+  };
+
+  const renderSuggestions = (showDock = false) => {
     suggestions.replaceChildren();
-    const term = normalize(value).split(/\s+/)[0] || '';
-    const matches = commandRegistry.filter(command => !term || [command.name, ...command.aliases].some(alias => normalize(alias).startsWith(term))).slice(0, 6);
-    matches.forEach(command => {
+    if (!showDock || !currentMatches.length) {
+      suggestions.hidden = true;
+      return;
+    }
+    currentMatches.forEach((match, index) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'rc-command-suggestion';
+      button.className = 'rc-command-suggestion' + (index === activeSuggestion ? ' is-active' : '');
       const usage = document.createElement('code');
-      usage.textContent = command.usage;
+      usage.textContent = match.label;
       const desc = document.createElement('span');
-      desc.textContent = command.description;
+      desc.textContent = match.desc;
       button.append(usage, desc);
-      button.addEventListener('click', () => { input.value = command.name + (command.usage.includes(' ') ? ' ' : ''); input.focus(); renderSuggestions(input.value); });
+      button.addEventListener('click', () => {
+        input.value = match.insert;
+        input.focus({preventScroll: true});
+        updateAssist(match.insert.endsWith(' '));
+      });
       item.append(button);
       suggestions.append(item);
     });
+    suggestions.hidden = false;
+  };
+
+  const updateAssist = (showDock = false) => {
+    const {matches, ghostSuffix: suffix} = computeCompletions(input.value);
+    currentMatches = matches;
+    activeSuggestion = -1;
+    currentGhostSuffix = suffix;
+    ghostPrefix.textContent = input.value;
+    ghostSuffix.textContent = suffix;
+    renderSuggestions(showDock && matches.length > 0);
+  };
+
+  const clearAssist = () => {
+    currentMatches = [];
+    activeSuggestion = -1;
+    currentGhostSuffix = '';
+    ghostPrefix.textContent = '';
+    ghostSuffix.textContent = '';
+    suggestions.replaceChildren();
+    suggestions.hidden = true;
+  };
+
+  // Split chained commands on `;` or `&&`
+  const parseChain = raw => {
+    const segments = [];
+    let current = '';
+    let opBefore = null;
+    for (let i = 0; i < raw.length; i++) {
+      if (raw[i] === '&' && raw[i + 1] === '&') {
+        const cmd = current.trim();
+        if (cmd) segments.push({cmd, opBefore});
+        current = '';
+        opBefore = '&&';
+        i++;
+      } else if (raw[i] === ';') {
+        const cmd = current.trim();
+        if (cmd) segments.push({cmd, opBefore});
+        current = '';
+        opBefore = ';';
+      } else {
+        current += raw[i];
+      }
+    }
+    const tail = current.trim();
+    if (tail) segments.push({cmd: tail, opBefore});
+    return segments;
+  };
+
+  const executeSingle = segment => {
+    const trimmed = String(segment || '').trim();
+    if (!trimmed) return {ok: true, close: false};
+    appendEcho(trimmed);
+    const parts = trimmed.split(/\s+/);
+    const command = commandByName.get(normalize(parts[0]));
+    if (!command) {
+      const message = 'Không nhận ra lệnh “' + parts[0] + '”. Gõ help để xem danh sách.';
+      appendLine('error', message);
+      status.textContent = message;
+      setExitCode(127);
+      return {ok: false, close: false};
+    }
+    try {
+      const result = command.run(parts.slice(1));
+      const message = typeof result === 'string' ? result : result?.message || 'Đã chạy lệnh.';
+      if (result?.content instanceof Node) appendLine('output', result.content);
+      else if (message && !result?.silent) appendLine('output', message);
+      status.textContent = message;
+      setExitCode(0);
+      syncCwd();
+      if (result?.close) {
+        closeCommand();
+        return {ok: true, close: true};
+      }
+      return {ok: true, close: false};
+    } catch (error) {
+      const message = error?.message || String(error);
+      appendLine('error', message);
+      status.textContent = message;
+      setExitCode(1);
+      return {ok: false, close: false};
+    }
   };
 
   const execute = raw => {
@@ -3528,55 +4598,144 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
     if (!trimmed) { status.textContent = 'Nhập lệnh hoặc gõ help.'; return; }
     commandHistory = [trimmed, ...commandHistory.filter(item => item !== trimmed)].slice(0, 25);
     historyIndex = -1;
-    appendLine('command', '$ ' + trimmed);
-    const parts = trimmed.split(/\s+/);
-    const command = commandByName.get(normalize(parts[0]));
-    if (!command) {
-      const message = 'Không nhận ra lệnh “' + parts[0] + '”. Gõ help để xem danh sách.';
-      appendLine('error', message);
-      status.textContent = message;
-      return;
-    }
-    try {
-      const result = command.run(parts.slice(1));
-      const message = typeof result === 'string' ? result : result?.message || 'Đã chạy lệnh.';
-      if (result?.content instanceof Node) appendLine('output', result.content);
-      else if (message) appendLine('output', message);
-      status.textContent = message;
-      if (result?.close) closeCommand();
-    } catch (error) {
-      const message = error?.message || String(error);
-      appendLine('error', message);
-      status.textContent = message;
+    historyDraft = '';
+    const segments = parseChain(trimmed);
+    let lastOk = true;
+    for (const seg of segments) {
+      if (seg.opBefore === '&&' && !lastOk) break;
+      executedCount++;
+      syncCmdCount();
+      const outcome = executeSingle(seg.cmd);
+      lastOk = outcome.ok;
+      if (outcome.close) break;
     }
   };
 
+  const restoreDock = () => {
+    const dock = root.querySelector('.dock');
+    if (dock && dock.hidden) dock.hidden = false;
+  };
+
   const openCommand = () => {
+    restoreDock();
     if (!panel.classList.contains('open')) togglePanel(true);
     commandPanel.hidden = false;
+    const bannerTip = transcript.querySelector('.rc-command-banner .rc-cmd-tip');
+    if (bannerTip) bannerTip.replaceWith(buildTipNode());
+    syncCwd();
     positionCommand();
     if (!commandPanel.matches(':popover-open')) commandPanel.showPopover();
     commandToggle.setAttribute('aria-expanded', 'true');
-    renderSuggestions(input.value);
+    updateAssist(false);
     input.focus({preventScroll: true});
     input.select();
   };
 
   commandToggle.addEventListener('click', () => (commandPanel.matches(':popover-open') ? closeCommand() : openCommand()));
   close.addEventListener('click', () => closeCommand());
-  form.addEventListener('submit', event => { event.preventDefault(); const value = input.value; input.value = ''; execute(value); renderSuggestions(''); });
-  input.addEventListener('input', () => renderSuggestions(input.value));
+
+  // Click empty area of transcript to focus prompt (preserve text selection & buttons).
+  transcript.addEventListener('click', event => {
+    if (event.target.closest('button, a, input, select')) return;
+    const sel = window.getSelection?.();
+    if (sel && String(sel).trim().length > 0) return;
+    input.focus({preventScroll: true});
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const value = input.value;
+    input.value = '';
+    clearAssist();
+    execute(value);
+  });
+
+  input.addEventListener('input', () => {
+    historyIndex = -1;
+    updateAssist(Boolean(input.value.trim()));
+  });
+
   input.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      if (!input.value.trim()) {
+        currentMatches = commandRegistry.slice(0, 6).map(cmd => ({
+          insert: cmd.name + (cmd.args?.length ? ' ' : ''),
+          label: cmd.name,
+          desc: cmd.description,
+          plain: cmd.name,
+        }));
+      } else if (!currentMatches.length) {
+        const result = computeCompletions(input.value);
+        currentMatches = result.matches;
+      }
+      if (!currentMatches.length) return;
+      if (currentMatches.length === 1) {
+        input.value = currentMatches[0].insert;
+        updateAssist(currentMatches[0].insert.endsWith(' '));
+        return;
+      }
+      const delta = event.shiftKey ? -1 : 1;
+      activeSuggestion = activeSuggestion < 0
+        ? (event.shiftKey ? currentMatches.length - 1 : 0)
+        : (activeSuggestion + delta + currentMatches.length) % currentMatches.length;
+      const chosen = currentMatches[activeSuggestion];
+      input.value = chosen.insert;
+      ghostPrefix.textContent = input.value;
+      ghostSuffix.textContent = '';
+      currentGhostSuffix = '';
+      renderSuggestions(true);
+      return;
+    }
+
+    if (event.key === 'ArrowRight' && currentGhostSuffix && input.selectionStart === input.value.length && input.selectionEnd === input.value.length) {
+      event.preventDefault();
+      input.value += currentGhostSuffix;
+      updateAssist(true);
+      return;
+    }
+
+    if (event.ctrlKey && !event.altKey && !event.metaKey) {
+      const lower = event.key.toLowerCase();
+      if (lower === 'l') {
+        event.preventDefault();
+        transcript.replaceChildren();
+        setExitCode(0);
+        status.textContent = 'Đã xoá lịch sử hiển thị.';
+        return;
+      }
+      if (lower === 'c' && input.selectionStart === input.selectionEnd) {
+        event.preventDefault();
+        appendEcho(input.value, true);
+        input.value = '';
+        historyIndex = -1;
+        historyDraft = '';
+        clearAssist();
+        setExitCode(130);
+        status.textContent = 'Đã huỷ lệnh (^C).';
+        return;
+      }
+      if (lower === 'u') {
+        event.preventDefault();
+        const pos = input.selectionStart ?? input.value.length;
+        input.value = input.value.slice(pos);
+        input.setSelectionRange(0, 0);
+        updateAssist(Boolean(input.value.trim()));
+        return;
+      }
+    }
+
     if (event.key === 'ArrowUp' && commandHistory.length) {
       event.preventDefault();
+      if (historyIndex === -1) historyDraft = input.value;
       historyIndex = Math.min(commandHistory.length - 1, historyIndex + 1);
       input.value = commandHistory[historyIndex];
-      renderSuggestions(input.value);
+      updateAssist(false);
     } else if (event.key === 'ArrowDown' && historyIndex >= 0) {
       event.preventDefault();
       historyIndex--;
-      input.value = historyIndex >= 0 ? commandHistory[historyIndex] : '';
-      renderSuggestions(input.value);
+      input.value = historyIndex >= 0 ? commandHistory[historyIndex] : historyDraft;
+      updateAssist(false);
     }
   });
 
@@ -3585,6 +4744,8 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
       event.preventDefault();
       if (commandPanel.matches(':popover-open')) closeCommand();
       else openCommand();
+    } else if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === 'KeyC') {
+      restoreDock();
     } else if (event.key === 'Escape' && commandPanel.matches(':popover-open')) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -3592,15 +4753,52 @@ function mountCommandUI({root, $, panel, setTab, togglePanel, layoutCompanions})
     }
   }, true);
 
+  const tablist = root.querySelector('.tabs');
+  if (tablist) {
+    new MutationObserver(syncCwd).observe(tablist, {subtree: true, attributes: true, attributeFilter: ['aria-selected']});
+  }
   new ResizeObserver(positionCommand).observe(panel);
   panel.addEventListener('animationend', positionCommand);
   panel.addEventListener('transitionend', positionCommand);
   new MutationObserver(positionCommand).observe(panel, {attributes: true, attributeFilter: ['class', 'style']});
   window.addEventListener('resize', positionCommand);
+  syncCwd();
   positionCommand();
 }
 
 return { mountCommandUI };
+})();
+
+// --- src/features/license/index.js ---
+const __m13 = (() => {
+// Isolated Vietnamese ToS, disclaimer & GPL-3.0 license tab for the main settings console.
+const HUB_VER = "5.0.0";
+
+function mountLicenseUI({appendSectionHtml}) {
+  appendSectionHtml('license', `
+<h4>Không phải công cụ gian lận</h4>
+<p class="rc-license-text"><strong>Ultimate RC tools không phải là công cụ gian lận</strong> và không được thiết kế để hỗ trợ, khuyến khích hay tiếp tay cho bất kỳ hành vi gian lận học tập, thi cử nào.</p>
+
+<h4>Mục đích sử dụng</h4>
+<ul class="rc-license-list">
+  <li><strong>Kiểm tra bảo mật (Security check):</strong> Hỗ trợ kiểm tra, quan sát và đánh giá kỹ thuật phía trình duyệt.</li>
+  <li><strong>Nâng cao UI/UX &amp; sự tiện lợi:</strong> Cải thiện trải nghiệm đọc, tương tác, bố cục và thao tác nhanh gọn hơn.</li>
+  <li><strong>Cá nhân hóa (Personalization):</strong> Tùy biến bảng màu, chế độ sáng/tối, hình nền, phông chữ, kích thước bảng và tiện ích theo sở thích cá nhân.</li>
+</ul>
+
+<h4>Miễn trừ trách nhiệm</h4>
+<div class="rc-license-warn" role="note">
+  <strong>Nhà phát triển (dev) hoàn toàn không chịu trách nhiệm</strong> đối với mọi hành động người dùng đã làm, đang làm hoặc sẽ làm khi sử dụng tiện ích này. Nếu có bất kỳ sự cố hay hậu quả nào xảy ra (như người dùng tự ý gian lận, vi phạm quy chế và bị xử phạt, cảnh cáo, đình chỉ, khóa tài khoản hoặc các hình thức kỷ luật khác), <strong>người dùng tự chịu hoàn toàn trách nhiệm</strong>.
+</div>
+
+<h4>Giấy phép GPL-3.0 &amp; Điều khoản</h4>
+<p class="rc-license-text"><strong>Ultimate RC tools</strong> được phát hành theo giấy phép <strong>GNU General Public License v3.0 (GPL-3.0)</strong>: bạn có quyền sử dụng, tìm hiểu, chia sẻ và chỉnh sửa mã nguồn. Mọi bản chỉnh sửa hoặc phân phối lại phải tiếp tục giữ giấy phép GPL-3.0 và công khai mã nguồn. Xem toàn văn tại <a class="rc-license-link" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.</p>
+<p class="rc-license-text">Tiện ích được cung cấp nguyên trạng (<em>&ldquo;as-is&rdquo;</em>), không kèm theo bất kỳ bảo đảm nào. Việc tiếp tục cài đặt hoặc sử dụng đồng nghĩa với việc bạn đã đọc, hiểu rõ và đồng ý tự chịu trách nhiệm hoàn toàn cho cách sử dụng của mình.</p>
+<p class="rc-license-meta">Ultimate RC tools · v${HUB_VER} · GPL-3.0</p>
+`);
+}
+
+return { mountLicenseUI };
 })();
 
 // --- src/entries/app.js ---
@@ -3610,14 +4808,16 @@ const { log, whenBody } = __m2;
 const { mountConsoleShell } = __m3;
 const { initChatUxEarly, initChatUxRuntime, mountChatUxUI } = __m4;
 const { initThemeRuntime, mountThemeUI } = __m5;
-const { initNavIcons } = __m6;
-const { initSourceFirstRuntime, mountSourceFirstUI } = __m7;
-const { initOcrRuntime, mountOcrUI } = __m8;
-const { mountUpdatesTrigger } = __m9;
-const { mountMusicUI } = __m10;
-const { mountCommandUI } = __m11;
+const { mountBackupUI } = __m6;
+const { initNavIcons } = __m7;
+const { initSourceFirstRuntime, mountSourceFirstUI } = __m8;
+const { initOcrRuntime, mountOcrUI } = __m9;
+const { mountUpdatesTrigger } = __m10;
+const { mountMusicUI } = __m11;
+const { mountCommandUI } = __m12;
+const { mountLicenseUI } = __m13;
 
-const HUB_VER = "4.6.0";
+const HUB_VER = "5.0.0";
 
 // Register document-start capture guards immediately before async storage resolves.
 initChatUxEarly();
@@ -3637,8 +4837,10 @@ async function boot() {
       mountUpdatesTrigger(consoleCtx);
       mountChatUxUI(consoleCtx);
       mountThemeUI(consoleCtx);
+      mountBackupUI(consoleCtx);
       mountSourceFirstUI(consoleCtx);
       mountOcrUI(consoleCtx);
+      mountLicenseUI(consoleCtx);
       mountMusicUI(consoleCtx);
       mountCommandUI(consoleCtx);
     });
